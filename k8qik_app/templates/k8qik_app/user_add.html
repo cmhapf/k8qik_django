@@ -1,0 +1,18 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+  Add User
+{% endblock %}
+{% block content %}
+<div><h2>Add New User</h2></div>
+
+<div>
+  <form  method="post" action="{% url 'user_add' %}">
+  {% csrf_token %}
+  {{ form }}
+   <br/><br/>
+  <button type="submit" class="btn btn-secondary">Add</button>
+
+</form>
+</div>
+
+{% endblock content %}

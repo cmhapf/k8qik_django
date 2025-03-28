@@ -1,0 +1,110 @@
+<nav class="navbar navbar-expand-sm" style="background-color: #b6d6ed;">
+	<div class="container-fluid">
+		<a class="navbar-brand" href="/">K8QIK.org</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+			data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a class="nav-link active" aria-current="page" href="/">Home</a>
+				</li>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+						aria-expanded="false">
+						Club Information
+					</a>
+					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
+						<li><a class="dropdown-item" href="/club_info/silent_keys">Silent Keys</a></li>
+						<li>
+							<a class="dropdown-item" href="/club_info/docs">
+								Documents
+							</a>
+						</li>
+						<li>
+							<a class="dropdown-item" href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >
+								Brochure
+							</a>
+						</li>
+						<li>
+							<a class="dropdown-item" href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >Membership</a>
+						</li>
+						<li>
+							<a class="dropdown-item" href="/club_info/rag_chewer_year">Rag Chewer</a></li>
+						</li>
+					</ul>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/radio_ops/radio_operations">
+						Radio Operations
+					</a>
+				</li>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+						aria-expanded="false">
+						Learning Center
+					</a>
+					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
+						<li><a class="dropdown-item" href="/learning_center/training">Training </a></li>
+						<li><a class="dropdown-item" href="/learning_center/exam_sessions">Exam Session</a></li>
+					</ul>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/radio_links">
+						Amateur Radio Links
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/swap_meet">
+						Swap Meet
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/contact_us">Contact Us
+					</a>
+				</li>
+        {% if user.is_authenticated %}
+					<li class="nav-item dropdown" style="background-color: #b6d6ed;">
+						<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+							aria-expanded="false">
+							Member Menu
+						</a>
+						<ul class="dropdown-menu" style="background-color: #b6d6ed;">
+							<li><a class="dropdown-item" href="/member_menu/roster">Roster</a></li>
+							<li><a class="dropdown-item" href="/member_menu/update_profile">Update Profile</a></li>
+							<li><a class="dropdown-item" href="/member_menu/change_password">Change Password</a></li>
+							<li><a class="dropdown-item" href="/member_menu/net_scripts"> K8QIK Net Scripts</a></li>
+						</ul>
+					</li>
+					{% if user.is_superuser %}
+						<li class="nav-item dropdown" style="background-color: #b6d6ed;">
+							<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+								aria-expanded="false">
+								Administration Menu
+							</a>
+							<ul class="dropdown-menu" style="background-color: #b6d6ed;">
+								<li><a class="dropdown-item" href="/admin_menu/roster">Roster</a></li>
+								<li><a class="dropdown-item" href="{% url 'user_add' %} ">Add Member</a></li>
+								<li><a class="dropdown-item" href="/admin_menu/delete_member">Delete Member</a></li>
+								<li><a class="dropdown-item" href="/admin_menu/change_officers">Change Position</a></li>
+								<li><a class="dropdown-item" href="/admin_menu/load_ragchewer">Load Rag Chewer</a></li>
+							</ul>
+						</li>
+					{% endif %}
+
+          <form id="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link">Logout</button>
+          </form>
+        {% else %}
+          <li><a href=" {% url 'login' %}">Login</a></li>
+        {% endif %}
+
+
+			</ul>
+		</div>
+	</div>
+</nav>
