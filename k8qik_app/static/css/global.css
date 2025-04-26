@@ -1,7 +1,4 @@
-.silent-keys p {
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
+
 
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -10,6 +7,10 @@ body {
 
 #content {
     background-color: #FFF;
+    border-style: solid;
+    border-width: 2px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
 }
 
 h1, h2, h3, h4 {
@@ -72,7 +73,7 @@ border-style: solid;
 border-width: 2px;
 }
 
-.panel-other 
+.panel-other
 {
 background: #ffffff; color: #334bea;
 border-style: solid;
@@ -88,6 +89,10 @@ border-color: #024aff;
 #bkheader {
     background-image: url("bk1px.jpg");
     background-repeat: repeat-x;
+    -webkit-text-stroke:1px black;
+    font-family: sans-serif;
+    font-size: 30pt;
+    color: #FFFFFF;
 }
 
 p {
@@ -118,7 +123,7 @@ hr.rounded {
 }
 
 .accordion:hover {
-  background-color: #ccc; 
+  background-color: #ccc;
 }
 
 .accordion_panel {

@@ -1,0 +1,40 @@
+{% extends "veSessions_app/base.html" %}
+{% block title %}
+  ve Retrieval Form
+{% endblock title %}
+{% block content %}
+
+<div>
+
+  <h2>Volunteer Examiner</h2>
+  <b>First Name:</b> {{ ve.veFirstName }} &nbsp; &nbsp;<b>Last Name:</b> {{ ve.veLastName }} <br>
+  <b>Call Sign:</b> {{ ve.veCall }} &nbsp; &nbsp; <b>Class:</b> {{ ve.veLicenseClass }}  &nbsp; &nbsp;<b>Expiration:</b> {{ ve.veLicenseExpiration }} &nbsp; &nbsp; <b>FRN:</b> {{ ve.veFRN }}<br>
+  <b>Sessions::</b> {{ ve.veSessionCount }} &nbsp; &nbsp; <b>Signed:</b>  &nbsp; &nbsp; {{ ve.veSignCount }} &nbsp; &nbsp; <b>Member ID:</b> {{ ve.MembeId }} &nbsp; &nbsp; <b>Number:</b> {{ ve.Number }}<br>
+  <b>Address:</b> {{ ve.veAddress }} <br>
+  <b>Phone:</b> {{ ve.vePhone }} &nbsp; &nbsp; <b>Bat Phone:</b> {{ ve.batPhone }} &nbsp; &nbsp; <b>HamShack Hotline:</b> {{ ve.hhline }} &nbsp; &nbsp; <b>Hams Over IP:</b> {{ ve.hoip }} <br>
+  <b>Email:</b> {{ ve.veEmail }} &nbsp; &nbsp; <b>Affiliation:</b> {{ ve.veAffilication }}  &nbsp; &nbsp; <b>Date Joined:</b> {{ ve.DateJoined }} &nbsp; &nbsp; <b>Club Member:</b> {{ ve.clubMember }} <br>
+  <b>Notes:</b> {{ veNotes }}<br>
+  <b>Anchorage:</b> {{ ve.veAnchorage }} &nbsp; &nbsp; <b> ARRL:</b>  {{ ve.veARRL }} &nbsp; &nbsp;  <b>Central Alabama:</b>  {{ ve.veCentralAlabama }} <br>
+  <b>GEARS:</b>  {{ ve.veGEARS }} &nbsp; &nbsp; <b> GLAARG:</b>  {{ ve.veGLAARG }} &nbsp; &nbsp;  <b>Jefferson:</b>  {{ ve.veJefferson }}<br>
+  <b>Laurel: </b> {{ ve.veLaurel }} &nbsp; &nbsp;  <b> MRAC: </b> {{ ve.veMRAC }} &nbsp; &nbsp;  <b>MoKAN:</b> {{ ve.veMoKAN }} <br>
+  <b>Sandarc:</b>  {{ ve.veSandarc }} &nbsp; &nbsp;  <b> Sunnyvale:</b>  {{ ve.veSunnyvale }} &nbsp; &nbsp;   <b>W4veC:</b> {{ ve.veW4veC }}<br>
+  <b> W5YI:</b>  {{ ve.veW5YI }} &nbsp; &nbsp; <b> WCAR:</b>  {{ ve.veWCAR }} <br><br>
+</div>
+
+<div>
+  <form action="{% url 've_update' ve.id %}">
+    {% csrf_token %}
+    <br>
+    <button type="submit" class="btn btn-secondary">Update</button>
+    <br><br>
+  </form>
+</div>
+<br><br>
+<div>
+  <form action="{% url 've_delete' ve.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <br><br>
+  </form>
+</div>
+{% endblock content %}

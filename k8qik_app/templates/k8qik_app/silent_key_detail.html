@@ -1,0 +1,15 @@
+
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+Silent Key
+{% endblock %}
+{% block content %}
+
+<h2>  {{ silentkeys.name }} {{ silentkeys.passed_date}}</h2>
+
+  <img  src="/static/images/sk/{{ silentkeys.image_name }}" alt="No Image Available" style=" float: left; height: 205px; display:block; margin-left: 10px; margin-right: 20px; margin-top: 10px"/>
+
+
+{{ silentkeys.narrative}}
+
+{% endblock content%}

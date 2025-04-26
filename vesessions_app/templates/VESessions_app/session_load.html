@@ -1,0 +1,17 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+  VE Session Load
+{% endblock %}
+{% block content %}
+
+<h1>Load ExamTools Session  File</h1>
+
+<form  enctype="multipart/form-data" method="post" action="{% url 'session_load' %}">
+  {% csrf_token %}
+  {{ form }}
+  <br>
+  <button type="submit" class="btn btn-secondary">Submit</button>
+  <br><br>
+</form>
+
+{% endblock content %}

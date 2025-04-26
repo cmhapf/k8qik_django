@@ -1,0 +1,17 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+  Rag Chewer Load
+{% endblock %}
+{% block content %}
+
+<h1>Load Rag Chewer File</h1>
+
+<form  enctype="multipart/form-data" method="post" action="{% url 'load_ragchewer' %}">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <br>
+  <button type="submit" class="btn btn-secondary">Submit</button>
+  <br><br>
+</form>
+
+{% endblock content %}

@@ -1,0 +1,30 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %} Home {% endblock title %}
+{% block content %}
+
+<div >
+  <h2>VE Search Results</h2>
+</div>
+<div>
+  {% if veFN %}
+    {% for f in veFN %}
+      <li><b>First Name:</b>  {{ f.veFirstName }}&nbsp;&nbsp; <b>Last Name:</b><a href="{% url 've_retrieve' f.pk %}">{{ f.veLastName }} </a>&nbsp;&nbsp;<b>FRN:</b> {{ f.veFRN }}</li>
+    {% endfor %}
+  {% else %}
+    {% if veLN %}
+      {% for f in veLN %}
+        <li><b>First Name:</b>  {{ f.veFirstName }}&nbsp;&nbsp; <b>Last Name:</b><a href="{% url 've_retrieve' f.pk %}">{{ f.veLastName }} </a>&nbsp;&nbsp;<b>FRN:</b> {{ f.veFRN }}</li>
+      {% endfor %}
+    {% else %}
+
+      {% if veC %}
+        {% for f in veC %}
+          <li><b>First Name:</b>  {{ f.veFirstName }}&nbsp;&nbsp; <b>Last Name:</b><a href="{% url 've_retrieve' f.pk %}">{{ f.veLastName }} </a>&nbsp;&nbsp;<b>FRN:</b> {{ f.veFRN }}</li>
+        {% endfor %}
+      {% else %}
+        <li> No VE on file for input {{ searched }}</li>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock content %}

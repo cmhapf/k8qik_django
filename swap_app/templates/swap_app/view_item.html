@@ -1,0 +1,21 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}View Item{% endblock %}
+{% block content %}
+
+{% load static %}
+
+<h2>{{ vitem.item_name }}</h2>
+<div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+  <img class="card-img-top" src="{{ vitem.image.url }}" alt="..." />
+  </br>
+  <h2>
+  {{ vitem.item_description}}</br>
+  Asking Price $ {{ price }}</br></br>
+Contact {{ vitem.contact_name }}:</br>
+{{ vitem.contact_email }}, &nbsp;  &nbsp;{{ vitem.contact_phone}}</br>
+Listed: {{ vitem.create_date }}</br>
+ {% if vitem.sold %}
+    Sold
+  {% endif %}
+  </h2>
+{% endblock content %}

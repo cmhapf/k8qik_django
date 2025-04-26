@@ -1,4 +1,9 @@
-# Django #
+*.pyc
+__pycache__
+db.sqlite3
+/env
+*.env
+.vscode# Django #
 *.log
 *.pot
 *.pyc
@@ -85,9 +90,6 @@ coverage.xml
 *.cover
 .hypothesis/
 
-
-MyCommands.txt
-
 # Jupyter Notebook
 .ipynb_checkpoints
 
@@ -108,9 +110,6 @@ venv/
 ENV/
 env.bak/
 venv.bak/
-.env.local
-.env.prod
-
 
 # mkdocs documentation
 /site
@@ -142,3 +141,9 @@ GitHub.sublime-settings
 !.vscode/launch.json
 !.vscode/extensions.json
 .history
+k8qik_app/__pycache__/forms.cpython-312.pyc
+k8qik_app/__pycache__/forms.cpython-312.pyc
+k8qik_app/__pycache__/models.cpython-312.pyc
+.env.prod
+
+ToDo.txt

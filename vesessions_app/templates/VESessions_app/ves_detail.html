@@ -1,0 +1,26 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+Retrieve VE Record
+{% endblock title %}
+{% block content %}
+
+<h1>Retrieve VE Record</h1>
+
+<div id="content">
+  <h2><p>{{ VE.veCall }} {{ VE.veFirstName }} {{ VE.veLastName }}</p></h2>
+
+  <p> {{ VE.veFrn }} {{ VE.veLicenseClass }}  Expires: {{ VE.veaLicenseExpiration }} Sessions: {{ VE.veSessionCount }} Signed: {{ VE.veSignCount }}</p>
+  <p>Member ID: {{ VE.memberID }} Number: {{ VE.veNumber }}</p>
+  <p>Address: {{ VE.veAddress }} </p>
+  <p>Email: {{ VE.veEmail }}</p>
+  <p>Phone: {{ VE.vePhone }} Bat Phone: {{ VE.vebatPhone }} HamShackHotline: {{ VE.hhline }} HamsOverIP: {{ VE.hoip }}</p>
+  <p>Club Member: {{ VE.clubMember }}  Added to ExamTools: {{ VE.veAddedExamTools }} Active: {{ VE.veActive }}</p>
+  <p>Notes: {{ VE.veNotes }} </p>
+  <p>Anchorage: {{ VE.veAnchorage }} ARRL: {{ VE.veARRL }} Central Alabama: {{ VE.veCentralAlabama }} </p>
+  <p>GEARS: {{ VE.veGEARS }} GLAARG: {{ VE.veGLAARG }} Jefferson: {{ VE.veJefferson }}</p>
+  <p>Laurel: {{ VE.veLaurel }} MRAC: {{ VE.veMRAC }} MoKAN: {{ VE.veMoKAN }} </p>
+  <p>Sandarc: {{ VE.veSandarc }} Sunnyvale: {{ VE.veSunnyvale }} W4VEC: {{ VE.veW4VEC }}</p>
+  <p> W5YI: {{ VE.veW5YI }} WCAR: {{ VE.veWCAR }} </p>
+
+</div>
+{% endblock content %}

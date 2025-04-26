@@ -1,0 +1,92 @@
+{% extends "VESessions_app/base.html" %}
+{% block title%}
+Session Retrieval Form
+{% endblock %}
+{% block content%}
+
+
+    <div class="container-fluid mt-4">
+      {% for session in sessions %}
+        Date: {{session.dateTime}} &nbsp; &nbsp; &nbsp;
+        Team ID: {{session.teamId}} &nbsp; &nbsp; &nbsp;
+        Team Name: {{session.teamName}}<br />
+
+        Contact Email: {{session.contactEmail}} &nbsp; &nbsp; &nbsp;
+        Team Lead Call: {{session.teamLeadCall}}   &nbsp;  &nbsp;  &nbsp;
+        Team Lead Name: {{session.teamLeadName}}<br />
+
+        Total New: {{session.totalNew}} &nbsp;  &nbsp;  &nbsp;
+        Total Upgrades: {{session.totalUpgrade}} &nbsp;  &nbsp;  &nbsp; <br />
+
+        New Technican: {{session.newTechCount}}  &nbsp;  &nbsp;  &nbsp;
+        Technican Upgrades: {{session.upgradeTechCount}}  &nbsp;  &nbsp;  &nbsp;
+        Technican Passed: {{session.techPassed}}&nbsp;  &nbsp;  &nbsp;
+        Technican Failed: {{session.techFaile}} <br />
+
+        New Generals: {{session.newGeneralCount}} &nbsp;  &nbsp;  &nbsp;
+        General Upgrade: {{session.upgradeGeneralCount}} &nbsp;  &nbsp;  &nbsp;
+        General Passed: {{session.generalPassed}}&nbsp;  &nbsp;  &nbsp;
+        General Failed: {{session.generalFaile}} <br />
+
+        New Extras: {{session.newExtraCount}} &nbsp;  &nbsp;  &nbsp;
+        Extra Upgrade: {{session.upgradeExtraCount}} &nbsp;  &nbsp;  &nbsp;
+        Extra Passed: {{session.extraPassed}} &nbsp;  &nbsp;  &nbsp;
+        Extra Failed: {{session.extraFaile}} <br />
+
+        Uploaded to VEC? {{session.uploadedVEC}} &nbsp;  &nbsp;  &nbsp;
+        Results in ULS? {{session.resultInULS}}<br /><br />
+
+        {% for applicant in session.applicants %}
+          Applicant ***** <br />
+          FRN: {{applicant.frn }} <br />
+          {{applicant.first_name }} {{applicant.middle_initial }} {{applicant.last_name}}
+          {% if applicant.suffix %}
+            {{applicant.suffix}}
+          {% endif %}
+          <br />
+
+          {{applicant.address1}}<br />
+          {{applicant.city}}, {{applicant.state}} {{applicant.zip_code}}<br />
+          Phone: {{applicant.phone}}  &nbsp;  &nbsp;  &nbsp;
+          Email {{applicant.email}} <br />
+          Call Sign: {{applicant.callsign}} &nbsp; &nbsp; &nbsp; License Class: {{applicant.licenseClass}}<br /><br />
+          {% for exam in applicant.exams %}
+            {% if exam.sessionDateTime == session.dateTime %}
+              Exam ******* <br />
+              Type: {{ exam.type }}  &nbsp;  &nbsp;  &nbsp;
+              Test Pool: {{ exam.testPool }}  &nbsp;  &nbsp;  &nbsp;
+              Test ID: {{exam.testId}}  &nbsp;  &nbsp;  &nbsp;
+              Element: {{ exam.element }} <br />
+              Started By: {{ exam.startedBy }}  &nbsp;  &nbsp;  &nbsp;
+              Started At: {{ exam.startedAt }}  &nbsp;  &nbsp;  &nbsp;
+              Stopped By: {{ exam.stoppedBy }}  &nbsp;  &nbsp;  &nbsp;
+              Stopped At: {{ exam.stoppedAt }} <br />
+              Passed? {{ exam.passed }}  &nbsp;  &nbsp;  &nbsp;
+              Signed? {{ exam.signed }}  &nbsp;  &nbsp;  &nbsp;
+              Closed? {{ exam.closed }}  &nbsp;  &nbsp;  &nbsp;
+              Change Call? {{ exam.change_call }}  &nbsp;  &nbsp;  &nbsp;
+              Change Name? {{ exam.change_name }}  &nbsp;  &nbsp;  &nbsp;
+              Change Address? {{ exam.change_address }} <br />
+              Has Felony? {{ exam.has_felony }}  &nbsp;  &nbsp;  &nbsp;
+              Should Renew? {{ exam.should_renew }} <br />
+              Signing VE's:   &nbsp;  &nbsp;  &nbsp;
+              {{ exam.veSignCall1 }} {{ exam.veSignName1 }}   &nbsp;  &nbsp;  &nbsp;
+              {{ exam.veSignCall2 }} {{ exam.veSignName2 }}  &nbsp;  &nbsp;  &nbsp;
+              {{ exam.veSignCall3 }} {{ exam.veSignName3 }} <br />
+              Uploaded to VEC? {{ exam.uploadedVEC }}  &nbsp;  &nbsp;  &nbsp;
+              Results in ULS? {{ exam.resultInULS }}<br />
+
+
+
+            {% endif %}
+          <br />
+          {% endfor %}
+        {% endfor %}
+        *****************************************************************<br />
+
+
+
+      {% endfor %}
+    </div>
+
+{% endblock content %}

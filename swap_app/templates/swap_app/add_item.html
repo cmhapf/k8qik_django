@@ -1,0 +1,20 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+  Add Item to Swap Meet
+{% endblock %}
+
+{% block content %}
+
+<div><h2> Add Item to Swap Meet</h2></div>
+<div>
+  <form  method="post" action="{% url 'add_item' %}" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+   <br/><br/>
+  <button type="submit" class="btn btn-secondary">Add</button>
+
+</form>
+</div>
+
+{% endblock content %}

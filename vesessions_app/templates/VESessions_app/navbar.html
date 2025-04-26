@@ -1,0 +1,61 @@
+
+<ul class="sidebar-nav">
+{% if user.is_authenticated %}
+    <li><b>User: {{ user.get_username }}</b></li>
+
+    {% if user.is_superuser %}
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'k8qik' %}">K8QIK Home</a></li>
+
+        ---------------
+        <li><a href="{% url 'session_list' %} ">Session List</a></li>
+        <li><a href="{% url 'session_load' %} ">Load Session json</a></li>
+        <li>
+          <form class="d-flex" method=Post action="{% url 'session_search' %}">
+            {% csrf_token %}
+            <input class="form-control me-2"
+            type="search" placeholder="Search" aria-label="search" name="searched">
+
+          </form>
+        </li>
+        ---------------
+        <li><a href="{% url 'applicant_list' %} ">Applicant List</a></li>
+
+        <li><a href="{% url 'applicant_load' %} ">Load Applicant json</a></li>
+        <li>
+          <form class="d-flex" method=Post action="{% url 'applicant_search' %}">
+            {% csrf_token %}
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="search" name="searched">
+          </form>
+        </li>
+        ---------------
+        <li><a href="{% url 've_list' %} ">VE List</a></li>
+        <li><a href="{% url 've_add' %} ">Add VE </a></li>
+
+        <li><a href="{% url 've_load_csv' %} ">Load VE CSV</a></li>
+        <li>
+          <form class="d-flex" method=Post action="{% url 've_search' %}">
+            {% csrf_token %}
+            <input class="form-control me-2"
+            type="search" placeholder="Search" aria-label="search" name="searched">
+          </form>
+        </li>
+        ---------------
+        <li><a href="{% url 've_stats' %} ">VE Stats</a></li>
+        ---------------
+        <li><a href="{% url 'user_add' %} ">Add User </a></li>
+
+    {% else %}
+      <li><a href="{% url 've_stats' %} ">VE Stats</a></li>
+    {% endif %}
+     ---------------
+      <form id="logout-form" method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-link">Logout</button>
+      </form>
+
+{% else %}
+   <li><a href=" {% url 'login' %}">Login</a></li>
+
+{% endif %}
+</ul>

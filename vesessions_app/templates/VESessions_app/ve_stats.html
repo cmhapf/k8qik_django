@@ -1,0 +1,22 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+  VE CSV Load
+{% endblock title %}
+{% block content %}
+
+<h1> Volunteer Examiner Stats </h1>
+
+<form  method="post" action="{% url 've_stats' %}">
+  {% csrf_token %}
+
+  {% if ve %}
+    <b>Call Sign:&nbsp;</b>{{ ve.veCall }}<br>
+    <b>Sessions:&nbsp;</b>{{ ve.veSessionCount }} &nbsp; &nbsp;&nbsp; <b>Signed:&nbsp;</b> {{ ve.veSignCount }}<br>
+  {% else %}
+    {{ form }}<br>
+    <input type="submit" value="Submit">
+  {% endif %}
+
+</form>
+
+{% endblock content %}

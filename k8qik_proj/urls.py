@@ -15,27 +15,36 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
-from django.views.generic import RedirectView
+#### to serve media files in development
+from django.conf import settings
+from django.conf.urls.static import static
+
+
+## For django-debug-toolbar
+from debug_toolbar.toolbar import debug_toolbar_urls
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('k8qik_app.urls')),
+    path('VESessions/', include('vesessions_app.urls')),
+    path('', include('swap_app.urls')),
 
 ]
 
-urlpatterns += [
-  path('K8QIK/', include('k8qik_app.urls'))
-]
-
-# Add URL maps to redirect the base URL to our application
-
-urlpatterns += [
-    path('', RedirectView.as_view(url='/K8QIK/', permanent=True)),
-]
 
 # Add Django site authentication urls (for login, logout, password management)
 urlpatterns += [
     path('accounts/', include('django.contrib.auth.urls')),
 ]
+
+if not settings.TESTING:
+    urlpatterns = [
+        *urlpatterns,
+    ] + debug_toolbar_urls()
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

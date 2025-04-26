@@ -1,0 +1,11 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}LAFCARC Home{% endblock %}
+{% block content %}
+{{ ragchewer.rag_file_name.url }}
+<div class="container container-fluid">
+
+  <object data={{ ragchewer.rag_file_name.url }} type="application/pdf" width="100%" height="900px">
+        <p>Unable to display {{filename}} PDF file.</p>
+      </object>
+</div>
+{%endblock%}

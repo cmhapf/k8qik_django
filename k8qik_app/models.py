@@ -1,0 +1,97 @@
+from django.contrib.auth.models import User
+from django.db import models
+
+
+
+
+####################
+#  Custom user model
+####################
+
+class Member(models.Model):
+  class pos(models.TextChoices):
+    President = "President",
+    Vice_President = "Vice-President",
+    Secretary = "Secretary",
+    Treasurer = "Treasurer",
+    Activities_Manage = "Activities Manage",
+    Trustee = "Trustee",
+    Exam_Lead = "Exam Lead",
+    Instructor = "Instructor",
+    Editor = "Editor",
+    Engineer = "Engineer",
+    Public_Relations_Coordinator = "Public Relations Coordinator",
+    Webmaster = "Webmaster"
+
+  user = models.OneToOneField(User, on_delete=models.CASCADE)
+  slug = models.SlugField(max_length=250)
+  address1 = models.CharField(max_length=30, blank=True, null=True)
+  address2 = models.CharField(max_length=30, blank=True, null=True)
+  city = models.CharField(max_length=30, blank=True, null=True)
+  state = models.CharField(max_length=30, blank=True, null=True)
+  zip_code = models.CharField(max_length=10, blank=True, null=True)
+  home_phone = models.CharField(max_length=12, blank=True, null=True)
+  cell_phone = models.CharField(max_length=12, blank=True, null=True)
+  position = models.CharField(choices=pos.choices, max_length=40, blank=True, null=True)
+  ve = models.BooleanField(default=False)
+
+  def __str__(self):
+   return self.user.username
+
+#######################################
+# Silent Key
+#####################################
+class SilentKeys(models.Model):
+  name = models.CharField(max_length=50)
+  slug = models.SlugField(max_length=50)
+  passed_date = models.DateField()
+  image_name = models.CharField(null=True, max_length=50, blank=True)
+  narrative = models.TextField(max_length=5000)
+
+  class Meta:
+    verbose_name_plural = 'Silent Keys'
+
+
+#####################################
+# Amatuer Radio Links
+####################################
+# Choice variables
+
+
+class Links(models.Model):
+  class cats(models.TextChoices):
+    gov = "Government/Regulatory",
+    soft = "Ham Radio Software",
+    builders = "Maker / Builders",
+    groups = "Ham Radio Groups",
+    pubs = "Publications",
+    weather = "Weather",
+    arrl = "American Radio Relay League (ARRL)",
+    safety = "Saftey",
+    morse = "Morse Code",
+    sdr = "SDR Hardware / Software",
+    special = "Specialty Ham Links",
+    dealer = "Dealers / Maufacturers",
+    suggested = "Suggested by Site Users"
+
+  classification = models.CharField(choices=cats.choices, max_length=50)
+  slug = models.SlugField(max_length=50)
+  description = models.CharField(max_length=50, null=True, blank=True)
+  link_url = models.CharField(max_length=100)
+  date_added = models.DateField()
+
+  class Meta:
+    verbose_name_plural = 'Links'
+
+
+####################################
+# Rag Chewer
+####################################
+class RagChewer(models.Model):
+  date = models.DateField()
+  slug = models.SlugField(max_length=50)
+  #rag_file_name = models.CharField(("File Name"), max_length=50)
+  rag_file_name = models.FileField(upload_to='uploads/swap/date.year')
+
+  class Meta:
+    verbose_name_plural = 'Rag Chewers'

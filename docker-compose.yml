@@ -16,6 +16,7 @@ services:
       - db
     volumes:
       - ./static:/app/staticfiles
+      - ./media:/app/media/  # Ensure this path reflects where Django expects media files
     env_file:
       - .env.prod
 

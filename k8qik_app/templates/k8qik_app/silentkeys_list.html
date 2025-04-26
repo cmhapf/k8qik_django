@@ -1,0 +1,23 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+Silent Keys
+{% endblock %}
+{% block content %}
+
+<div>
+<h1> Silent Keys</h1>
+</div>
+<div class="content">
+<ul>
+  {% for object in object_list %}
+    <div>
+      <li>  <a href="{% url 'silent_key_detail' object.id %}">{{ object.name }}  </a>{{ object.passed_date}}</li>
+
+    </div>
+  {% empty %}
+    <li> No Silent Key on file yet.</li>
+  {% endfor %}
+</ul>
+</div>
+
+{% endblock content %}

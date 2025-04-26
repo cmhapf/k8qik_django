@@ -1,0 +1,18 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+  Applicant Update Form
+{% endblock title %}
+
+{% block content %}
+
+<h1> Update Applicant Record </h1>
+
+<form  method="post" ">
+  {% csrf_token %}
+  {{ form }}
+   <br><br>
+  <button type="submit" class="btn btn-secondary">Update</button>
+  <br><br>
+</form>
+
+{% endblock content %}

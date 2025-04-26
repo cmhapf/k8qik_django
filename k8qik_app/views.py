@@ -1,26 +1,254 @@
-from django.shortcuts import render, redirect
+import os
+from django.shortcuts import render, redirect, HttpResponse
+from django.views.generic.list import ListView
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
+
+##############################
+# Signin with Google
+##############################
+from django.views.decorators.csrf import csrf_exempt
+from google.oauth2 import id_token
+from google.auth.transport import requests
 
 # Import forms
-from .forms import SignUpForm
+from .forms import MemberForm, UserForm,LoadRagChewerForm
+
+# Import Models
+from django.contrib.auth.models import User
+from .models import Member, SilentKeys, Links, RagChewer
+from swap_app.models import SwapMeet
+
 
 # Create your views here.
 def home(request):
   return render(request, 'k8qik_app/home.html')
 
+###############################################################
+#
+# User Authentication
+#
+###############################################################
 
-def user_add(request):
-    """ Add user """
-    form = SignUpForm()
-    if request.method == "POST":
-        form = SignUpForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, ("User added successfully..."))
-            return redirect('home')
+
+
+##############################
+# Signin with Google
+##############################
+@csrf_exempt
+def sign_in(request):
+    return render(request, 'sign_in.html')
+
+@csrf_exempt
+def auth_receiver(request):
+    """
+    Google calls this URL after the user has signed in with their Google account.
+    """
+    print('Inside')
+    token = request.POST['credential']
+
+    try:
+        user_data = id_token.verify_oauth2_token(
+            token, requests.Request(), os.environ['GOOGLE_OAUTH_CLIENT_ID']
+        )
+    except ValueError:
+        return HttpResponse(status=403)
+
+    # In a real app, I'd also save any new user here to the database.
+    # You could also authenticate the user here using the details from Google (https:/docs.djangoproject.com/en/4.2/topics/auth/default/#how-to-log-a-user-in)
+    request.session['user_data'] = user_data
+
+    return redirect('sign_in')
+
+######################################
+# Club Info Menu
+######################################
+def docs(request):
+    """ Documents Route"""
+    return render(request, "k8qik_app/club_info/docs.html")
+
+class SilentKeysList(ListView):
+    model = SilentKeys
+    ordering = "-passed_date"
+
+
+def silent_key_detail(request, id):
+    silentkeys = SilentKeys.objects.get(pk=id)
+    return render(request, "k8qik_app/silent_key_detail.html", {"silentkeys":silentkeys})
+
+class RagChewerList(ListView):
+    model = RagChewer
+    ordering = '-date'
+    paginate_by = 30
+
+def ragchewer_detail(request, id):
+    ragchewer = RagChewer.objects.get(pk=id)
+    return render(request, 'k8qik_app/ragchewer_detail.html', {'ragchewer':ragchewer})
+
+
+@login_required
+def load_ragchewer(request):
+    if request.method == 'POST':
+        form = LoadRagChewerForm(request.POST, request.FILES)
+#        filename = request.FILES["file"].name#
+        datein = str(form['date'])
+        if request.user.is_staff:
+            if form.is_valid():
+
+
+ #               if filename.endswith('.pdf'):
+                ragchewer = RagChewer.objects.get.filter(date=datein)
+                if ragchewer:
+                    messages.error(request, "There is already a record on file for " + str(datein) + ".  Please try again")
+                    return render(request, 'k8qik_app/load_ragchewer')
+                else:
+                    ragchewer=RagChewer()
+                    ragchewer.rag_date = form.cleaned_data['date']
+                    ragchewer.rag_file_name=form.cleaned_data["rag_file_name"]
+                    ragchewer.save()
+                    messages.success(request, "Ragchewer for "+str(datein) + ' stored.')
+                    return render(request, "k8qik_app/home.html")
+            else:
+                messages.error(request, 'Could not find the file to upload' )
+                return render(request, "k8qik_app/load_ragchewer.html")
         else:
-            messages.error(request, ("Form not valid, please try again..."))
-            return render(request, "k8qik_app/user_add.html", { })
+                messages.error(request, 'Form did not validate' )
+                return render(request, "k8qik_app/load_ragchewer.html", {'form':form})
+  #      else:
+#            messages.error(request, "You are not authorized to upload Rag Chewers")
+#            return render(request, "k8qik_app/home.html")
     else:
-        return render(request, "k8qik_app/user_add.html", {'form':form})
+        form = LoadRagChewerForm()
+        return render(request, 'k8qik_app/load_ragchewer.html', {'form':form})
+
+######################################
+# Radio Operations Menu
+######################################
+def repeaters(request):
+    return render(request, "k8qik_app/radio_ops/repeaters.html")
+
+def equipment(request):
+    return render(request, "k8qik_app/radio_ops/equipment.html")
+
+def rep147(request):
+    return render(request, "k8qik_app/radio_ops/rep147.html")
+
+def rep146(request):
+    return render(request,"k8qik_app/radio_ops/rep146.html")
+
+def rep443(request):
+    return render(request,"k8qik_app/radio_ops/rep443.html")
+
+def aprs(request):
+    return render(request,"k8qik_app/radio_ops/aprs.html")
+
+def frequencies(request):
+    return render(request,"k8qik_app/radio_ops/frequencies.html")
+
+def nets(request):
+    return render(request,"k8qik_app/radio_ops/nets.html")
+
+def echolink(request):
+    return render(request,"k8qik_app/radio_ops/echolink.html")
+
+def radio_operations(request):
+    return render(request,"k8qik_app/radio_ops/radio_operations.html")
+
+def packet_freq(request):
+    return render(request,"k8qik_app/radio_ops/packet_freq.html")
+
+def packet_software(request):
+    return render(request,"k8qik_app/radio_ops/packet_software.html")
+
+def wiresx(request):
+    return render(request,"k8qik_app/radio_ops/wiresx.html")
+
+
+
+
+######################################
+# Get Your License
+######################################
+
+def exam_sessions(request):
+    return render(request,"k8qik_app/get_license/exam_sessions.html")
+
+def training(request):
+    return render(request,"k8qik_app/get_license/training.html")
+
+######################################
+# Amatuer Radio Links
+######################################
+
+def radio_links(request):
+    links = Links.objects.all()
+    return render(request, "k8qik_app/radio_links.html", {'links':links})
+
+######################################
+# Swap Meet
+######################################
+
+def swap_meet(request):
+    swap = SwapMeet.objects.all()
+
+    return render(request, "swap_app/index.html", {'swap':swap})
+
+######################################
+# Member Menu
+######################################
+
+@login_required
+@transaction.atomic
+def update_profile(request):
+    if request.method == "POST":
+        user_form = UserForm(request.POST, instance=request.user)
+        member_form = MemberForm(request.POST, instance=request.user.member)
+        if user_form.is_valid() and member_form.is_valid():
+            user_form.save()
+            member_form.save()
+            messages.success(request, "Member profile successfully updated")
+            return render(request, 'k8qik_app/home.html')
+        else:
+            messages.error(request, "The data on the form did not validate.")
+            return render(request, 'k8qik_app/home.html')
+    else:
+        user_form = UserForm(instance=request.user)
+        member_form = MemberForm(instance=request.user.member)
+        return render(request, 'k8qik_app/update_profile.html', {'user_form':user_form, 'member_form':member_form})
+
+class MemberList(ListView):
+    model = Member
+    paginate_by = 30
+
+def member_view(request, id):
+    member = Member.objects.get(pk=id)
+    return render(request, 'k8qik_app/member_view.html', {'member':member})
+
+def net_scripts(request):
+    return render(request, 'k8qik_app/net_scripts.html')
+
+
+######################################
+# Administration Menu
+######################################
+@login_required
+@transaction.atomic
+def member_add(request):
+    """ Add member """
+    if User.is_staff:
+        return redirect( '/admin/auth/user/add/')
+    else:
+        messages.error(request, "You are not authorized to add members to the database.")
+        return redirect('home')
+
+
+
+
+
+######################################
+# Contact Us
+######################################
+def contact_us(request):
+    mem = Member.objects.all()
+    return render(request, 'k8qik_app/contact_us.html', {'mem':mem})

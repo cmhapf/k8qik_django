@@ -13,28 +13,13 @@
 					<a class="nav-link active" aria-current="page" href="/">Home</a>
 				</li>
 				<li class="nav-item dropdown">
-					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-						aria-expanded="false">
-						Club Information
-					</a>
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Club Information</a>
 					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
-						<li><a class="dropdown-item" href="/club_info/silent_keys">Silent Keys</a></li>
-						<li>
-							<a class="dropdown-item" href="/club_info/docs">
-								Documents
-							</a>
-						</li>
-						<li>
-							<a class="dropdown-item" href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >
-								Brochure
-							</a>
-						</li>
-						<li>
-							<a class="dropdown-item" href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >Membership</a>
-						</li>
-						<li>
-							<a class="dropdown-item" href="/club_info/rag_chewer_year">Rag Chewer</a></li>
-						</li>
+						<li><a class="dropdown-item" href="/silentkeys_list/">Silent Keys</a></li>
+						<li><a class="dropdown-item" href="/club_info/docs">Documents</a></li>
+						<li><a class="dropdown-item" href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >Brochure</a></li>
+						<li><a class="dropdown-item" href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >Membership</a></li>
+						<li><a class="dropdown-item" href="/ragchewer_list">Rag Chewer</a></li>
 					</ul>
 				</li>
 				<li class="nav-item">
@@ -45,11 +30,11 @@
 				<li class="nav-item dropdown">
 					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
 						aria-expanded="false">
-						Learning Center
+						Get Your License!
 					</a>
 					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
-						<li><a class="dropdown-item" href="/learning_center/training">Training </a></li>
-						<li><a class="dropdown-item" href="/learning_center/exam_sessions">Exam Session</a></li>
+						<li><a class="dropdown-item" href="/get_license/training">Training </a></li>
+						<li><a class="dropdown-item" href="/get_license/exam_sessions">Exam Session</a></li>
 					</ul>
 				</li>
 				<li class="nav-item">
@@ -58,7 +43,7 @@
 					</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link" href="/swap_meet">
+					<a class="nav-link" href="/swap_app/index">
 						Swap Meet
 					</a>
 				</li>
@@ -73,27 +58,22 @@
 							Member Menu
 						</a>
 						<ul class="dropdown-menu" style="background-color: #b6d6ed;">
-							<li><a class="dropdown-item" href="/member_menu/roster">Roster</a></li>
-							<li><a class="dropdown-item" href="/member_menu/update_profile">Update Profile</a></li>
+							<li><a class="dropdown-item" href="/member_list">Roster</a></li>
+							<li><a class="dropdown-item" href="{% url 'update_profile' %}">Update Profile</a></li>
 							<li><a class="dropdown-item" href="/member_menu/change_password">Change Password</a></li>
-							<li><a class="dropdown-item" href="/member_menu/net_scripts"> K8QIK Net Scripts</a></li>
+							<li><a class="dropdown-item" href="/net_scripts"> K8QIK Net Scripts</a></li>
+
+							{% if user.is_staff %}
+								</br>
+								<li><a class="dropdown-item" href="/load_ragchewer">Load Rag Chewer</a></li>
+								<li><a class="dropdown-item" href="{% url 'member_add' %} ">Add Member</a></li>
+								<li><a class="dropdown-item" href="/admin/">Administrator</a></li>
+							{% endif %}
 						</ul>
 					</li>
-					{% if user.is_superuser %}
-						<li class="nav-item dropdown" style="background-color: #b6d6ed;">
-							<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-								aria-expanded="false">
-								Administration Menu
-							</a>
-							<ul class="dropdown-menu" style="background-color: #b6d6ed;">
-								<li><a class="dropdown-item" href="/admin_menu/roster">Roster</a></li>
-								<li><a class="dropdown-item" href="{% url 'user_add' %} ">Add Member</a></li>
-								<li><a class="dropdown-item" href="/admin_menu/delete_member">Delete Member</a></li>
-								<li><a class="dropdown-item" href="/admin_menu/change_officers">Change Position</a></li>
-								<li><a class="dropdown-item" href="/admin_menu/load_ragchewer">Load Rag Chewer</a></li>
-							</ul>
-						</li>
-					{% endif %}
+        {% if user.is_authenticated %}
+					{{ request.user.username }}
+				{% endif %}
 
           <form id="logout-form" method="post" action="{% url 'logout' %}">
             {% csrf_token %}

@@ -1,0 +1,43 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+  Applicant Retrieval
+{% endblock title %}
+{% block content %}
+
+<h2>Applicant Record</h2>
+<div>
+    <b>Name:</b>{{ applicant.first_name }} {{ applicant.middle_initial }} {{ applicant.last_name }}
+    {% if applicant.suffix != "None" %}
+        {{ applicant.suffix }}
+    {% endif %}
+    <br>
+    <b> Address 1:</b>{{ applicant.address1 }}<br>
+    <b> Address 2:</b>{{ applicant.address2 }}<br>
+    <b>City:</b>{{ applicant.city }} &nbsp; &nbsp;<b>State</b> {{ applicant.state }}  &nbsp; &nbsp;<b>Zip Code:</b> {{ applicant.zip_code }}<br>
+    <b>Phone:</b> {{ applicant.phone }}&nbsp; &nbsp; <b>Email:</b> {{ applicant.email }}<br>
+    <b>Call Sign:</b> {{ applicant.callsign }}&nbsp; &nbsp; <b>License Class:</b> {{ applicant.licenseClass }}&nbsp; &nbsp; <b>FRN:</b> {{ applicant.frn }}<br>
+    <br>
+    <h2>Exams</h2>
+    {% for exam in exams %}
+      <b>Type:</b> {{ exam.type }}&nbsp; &nbsp; <b>Test Pool:</b> {{ exam.testPool }} &nbsp; &nbsp;<b>Test ID: </b>{{ exam.testID }}&nbsp; &nbsp; <b>Element:</b> {{ exam.element }}<br>
+      <b>Started At:</b> {{ exam.startedAt }} &nbsp; &nbsp;<b>Started By: </b> {{ exam.startedBy }} &nbsp; &nbsp;<b>Stopped At: </b> {{ exam.stoppedAt }}&nbsp; &nbsp; <b>Stopped By:</b> {{ exam.stoppedBy }}<br>
+      <b>Passed?</b> {{ exam.passed }}&nbsp; &nbsp; <b>Signed?</b> {{ exam.signed }} &nbsp; &nbsp;<b>Closed:</b> {{ exam.closed }}<br>
+      <b>Name Change?</b> {{ exam.change_name }}&nbsp; &nbsp; <b>Address Change?</b> {{ exam.change_address}}<br>
+      <b>Has Felony?</b> {{ exam.has_felony }}&nbsp; &nbsp; <b>Should Renew?</b> {{ exam.should_renew }}<br>
+      <b>Signing VE's</b><br>
+      &nbsp; &nbsp;&nbsp; &nbsp;{{ exam.veSignName1 }}&nbsp; &nbsp{{ exam.veSignCall1 }}  <br>
+      &nbsp; &nbsp;&nbsp; &nbsp;{{ exam.veSignName2 }}&nbsp; &nbsp{{ exam.veSignCall2 }}  <br>
+      &nbsp; &nbsp;&nbsp; &nbsp;{{ exam.veSignName3 }}&nbsp; &nbsp{{ exam.veSignCall3 }}  <br>
+      <b>Uploaded to VEC?</b> {{ exam.uploadedVEC }}&nbsp; &nbsp; <b>Result In ULS?</b> {{ exam.resultInULS }} &nbsp; &nbsp;<b>Session Date/time:</b> {{ exam.sessionDateTime }}<br><br>
+      *********************************************************** <br><br>
+    {% endfor %}
+</div>
+<div>
+  <form action="{% url 'applicant_update' applicant.pk %}">
+    {% csrf_token %}
+
+      <button type="submit" class="btn btn-secondary">Update</button>
+  <br><br>
+  </form>
+</div>
+{% endblock content %}

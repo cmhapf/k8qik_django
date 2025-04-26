@@ -1,0 +1,36 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+  Session Retrieval Form
+{% endblock title %}
+{% block content %}
+
+<div>
+  <h2>Session: {{ session.dateTime }} </h2>
+  <b>Team ID:</b> {{ session.teamId }}&nbsp; &nbsp; <b>Team Name:</b> {{ session.teamName }}<br>
+  <b>Team Lead:</b> {{ session.teamLeadName }}&nbsp; &nbsp; <b>Team Lead Call:</b> {{ session.teamLeadCall }}&nbsp; &nbsp; <b>Contact Email:</b> {{ session.contactEmail }}<br>
+  <b>Total New:</b> {{ session.totalNew }}&nbsp; &nbsp; <b>Total Upgrades:</b> {{ session.totalUpgrade }} <br>
+  <b>New Technicans:</b> {{ session.newTechCount }} &nbsp; &nbsp;<b>New Generals:</b> {{ session.newGeneralCount }} &nbsp; &nbsp;<b>New Extras:</b> {{ session.newExtraCount }}<br>
+  <b>Upgraded Technicans:</b> {{ session.upgradeTechCount }} &nbsp; &nbsp;<b>Upgraded Generals: </b>{{ session.upgradeGeneralCount }} &nbsp; &nbsp;<b>Upgrade Extras:</b> {{ session.upgradeExtraCount }}<br>
+  <b>Passed Tech Exam: </b>{{ session.techPassed }} &nbsp; &nbsp;<b>Passsed General Exam: </b>{{ session.generalPassed }}&nbsp; &nbsp; <b>Passed Extra Exam:</b> {{ extraPassed }}<br>
+  <b>Failed  Tech Exam: </b>{{ session.techFailed }}&nbsp; &nbsp; <b>Failed General Exam: </b>{{ session.generalFailed }} &nbsp; &nbsp;<b>Failed Extra Exam:</b> {{ session.extraFailed }}<br>
+</div>
+
+<div>
+  <h2>Applicants:</h2>
+  {% for applicant in applicants %}
+    <b>Name:</b>{{ applicant.first_name }} {{ applicant.middle_initial }} {{ applicant.last_name }}
+    {% if applicant.suffix != "None" %}
+        {{ applicant.suffix }}
+    {% endif %}
+    <br>
+    <b> Address 1:</b>{{ applicant.address1 }}<br>
+    <b> Address 2:</b>{{ applicant.address2 }}<br>
+    <b>City:</b>{{ applicant.city }} &nbsp; &nbsp;<b>State</b> {{ applicant.state }} &nbsp; &nbsp; <b>Zip Code:</b> {{ applicant.zip_code }}<br>
+    <b>Phone:</b> {{ applicant.phone }}&nbsp; &nbsp; <b>Email:</b> {{ applicant.email }}<br>
+    <b>Call Sign:</b> {{ applicant.callsign }}&nbsp; &nbsp; <b>License Class:</b> {{ applicant.licenseClass }}&nbsp; &nbsp; <b>FRN:</b> {{ applicant.frn }}<br>
+    <br>
+  {% endfor %}
+</div>
+
+
+{% endblock content %}
