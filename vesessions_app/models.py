@@ -11,7 +11,6 @@ class Session(models.Model):
     """ Session Table Definition """
     dateTime = models.CharField('Date Time', max_length=40,
                                 unique=True)
-    slug = models.SlugField(max_length=50)
     teamId = models.CharField('Team ID',
                               max_length=50)
     teamName = models.CharField('Team Name',
@@ -78,7 +77,6 @@ class Applicant(models.Model):
                            max_length=10,
                            unique=True,
                            primary_key=True)
-    slug = models.SlugField(max_length=50)
     first_name = models.CharField('First Name',
                                   max_length=25,
                                   default=' ')
@@ -261,7 +259,6 @@ class Exam(models.Model):
 class ves(models.Model):
     """VE Table"""
     veCall = models.CharField('Call Sign', max_length=6, unique=True)
-    slug = models.SlugField(max_length=50)
     veLicenseClass = models.CharField(
         'License Class', null=True, max_length=15)
     veLicenseExpiration = models.CharField(

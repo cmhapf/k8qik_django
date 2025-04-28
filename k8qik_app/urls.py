@@ -3,7 +3,7 @@ from . import views
 from .views import SilentKeysList, MemberList, RagChewerList
 from django.contrib.auth.views import PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView,  PasswordResetCompleteView
 
-
+app_nam = 'k8qik_app'
 
 
 urlpatterns = [

@@ -25,6 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+
 # SECURITY WARNING: keep the secret key used in production secret!
 DEBUG = bool(os.getenv("DEBUG", default=0))
 
@@ -34,15 +35,19 @@ CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "https://127.0.0
 # Application definition
 
 INSTALLED_APPS = [
+    "colorfield",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_extensions',
+    'easy_thumbnails',
     'k8qik_app',
     'vesessions_app',
     'swap_app',
+
 ]
 
 MIDDLEWARE = [
@@ -156,3 +161,6 @@ if not TESTING:
         "debug_toolbar.middleware.DebugToolbarMiddleware",
         *MIDDLEWARE,
     ]
+
+#Iframe
+X_FRAME_OPTIONS = 'SAMEORIGIN'

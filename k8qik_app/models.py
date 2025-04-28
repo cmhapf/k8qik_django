@@ -24,7 +24,6 @@ class Member(models.Model):
     Webmaster = "Webmaster"
 
   user = models.OneToOneField(User, on_delete=models.CASCADE)
-  slug = models.SlugField(max_length=250)
   address1 = models.CharField(max_length=30, blank=True, null=True)
   address2 = models.CharField(max_length=30, blank=True, null=True)
   city = models.CharField(max_length=30, blank=True, null=True)
@@ -43,7 +42,6 @@ class Member(models.Model):
 #####################################
 class SilentKeys(models.Model):
   name = models.CharField(max_length=50)
-  slug = models.SlugField(max_length=50)
   passed_date = models.DateField()
   image_name = models.CharField(null=True, max_length=50, blank=True)
   narrative = models.TextField(max_length=5000)
@@ -75,7 +73,6 @@ class Links(models.Model):
     suggested = "Suggested by Site Users"
 
   classification = models.CharField(choices=cats.choices, max_length=50)
-  slug = models.SlugField(max_length=50)
   description = models.CharField(max_length=50, null=True, blank=True)
   link_url = models.CharField(max_length=100)
   date_added = models.DateField()
@@ -89,9 +86,31 @@ class Links(models.Model):
 ####################################
 class RagChewer(models.Model):
   date = models.DateField()
-  slug = models.SlugField(max_length=50)
-  #rag_file_name = models.CharField(("File Name"), max_length=50)
-  rag_file_name = models.FileField(upload_to='uploads/swap/date.year')
+  rag_file_name = models.FileField(upload_to='uploads/ragchewer/')
 
   class Meta:
     verbose_name_plural = 'Rag Chewers'
+
+###################################
+# Equipment Photos
+###################################
+class Equipment(models.Model):
+  name = models.CharField(max_length=25)
+  create_date = models.DateField()
+  photo = models.ImageField()
+  description = models.TextField(max_length=200)
+
+  class Meta:
+    verbose_name_plural = "Equipment"
+
+###################################
+# Event Photos
+###################################
+class Event(models.Model):
+  name = models.CharField(max_length=25)
+  create_date = models.DateField()
+  photo = models.ImageField()
+  description = models.TextField(max_length=200)
+
+  class Meta:
+    verbose_name_plural = "Events"

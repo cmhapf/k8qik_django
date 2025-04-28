@@ -7,7 +7,6 @@ from django.db import models
 
 class SwapMeet(models.Model):
   call_sign = models.CharField(max_length=6)
-  slug = models.SlugField(max_length=50)
   contact_name = models.CharField(max_length=50)
   contact_email = models.EmailField()
   contact_phone = models.CharField(max_length=12)

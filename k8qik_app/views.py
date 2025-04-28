@@ -17,7 +17,7 @@ from .forms import MemberForm, UserForm,LoadRagChewerForm
 
 # Import Models
 from django.contrib.auth.models import User
-from .models import Member, SilentKeys, Links, RagChewer
+from .models import Member, SilentKeys, Links, RagChewer, Equipment
 from swap_app.models import SwapMeet
 
 
@@ -91,23 +91,23 @@ def ragchewer_detail(request, id):
 def load_ragchewer(request):
     if request.method == 'POST':
         form = LoadRagChewerForm(request.POST, request.FILES)
-#        filename = request.FILES["file"].name#
-        datein = str(form['date'])
+        datein = form['date']
+
         if request.user.is_staff:
             if form.is_valid():
 
 
  #               if filename.endswith('.pdf'):
-                ragchewer = RagChewer.objects.get.filter(date=datein)
+                ragchewer = RagChewer.objects.filter(date=datein.data)
                 if ragchewer:
-                    messages.error(request, "There is already a record on file for " + str(datein) + ".  Please try again")
-                    return render(request, 'k8qik_app/load_ragchewer')
+                    messages.error(request, "There is already a record on file for " + str(datein.data) + ".  Please try again")
+                    return render(request, 'k8qik_app/load_ragchewer.html')
                 else:
                     ragchewer=RagChewer()
-                    ragchewer.rag_date = form.cleaned_data['date']
+                    ragchewer.date = datein.data
                     ragchewer.rag_file_name=form.cleaned_data["rag_file_name"]
                     ragchewer.save()
-                    messages.success(request, "Ragchewer for "+str(datein) + ' stored.')
+                    messages.success(request, "Ragchewer for "+str(datein.data) + ' stored.')
                     return render(request, "k8qik_app/home.html")
             else:
                 messages.error(request, 'Could not find the file to upload' )
@@ -129,7 +129,8 @@ def repeaters(request):
     return render(request, "k8qik_app/radio_ops/repeaters.html")
 
 def equipment(request):
-    return render(request, "k8qik_app/radio_ops/equipment.html")
+    photos= Equipment.objects.all()
+    return render(request, "k8qik_app/radio_ops/equipment.html", {'photos':photos})
 
 def rep147(request):
     return render(request, "k8qik_app/radio_ops/rep147.html")
