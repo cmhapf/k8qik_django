@@ -1,9 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
 
-
-
-
 ####################
 #  Custom user model
 ####################
@@ -24,8 +21,8 @@ class Member(models.Model):
     Webmaster = "Webmaster"
 
   user = models.OneToOneField(User, on_delete=models.CASCADE)
-  address1 = models.CharField(max_length=30, blank=True, null=True)
-  address2 = models.CharField(max_length=30, blank=True, null=True)
+  address1 = models.CharField(max_length=50, blank=True, null=True)
+  address2 = models.CharField(max_length=50, blank=True, null=True)
   city = models.CharField(max_length=30, blank=True, null=True)
   state = models.CharField(max_length=30, blank=True, null=True)
   zip_code = models.CharField(max_length=10, blank=True, null=True)
@@ -74,7 +71,7 @@ class Links(models.Model):
 
   classification = models.CharField(choices=cats.choices, max_length=50)
   description = models.CharField(max_length=50, null=True, blank=True)
-  link_url = models.CharField(max_length=100)
+  link_url = models.URLField(max_length=100)
   date_added = models.DateField()
 
   class Meta:
@@ -107,10 +104,14 @@ class Equipment(models.Model):
 # Event Photos
 ###################################
 class Event(models.Model):
-  name = models.CharField(max_length=25)
-  create_date = models.DateField()
-  photo = models.ImageField()
-  description = models.TextField(max_length=200)
+  name = models.CharField(max_length=100)
+  event_date = models.DateField( null=True, blank=True)
+  description = models.TextField(max_length=2000, null=True, blank=True)
+  create_date = models.DateTimeField(auto_now=True)
 
   class Meta:
     verbose_name_plural = "Events"
+
+class EventImages(models.Model):
+  event=models.ForeignKey(Event, on_delete=models.CASCADE)
+  photo = models.ImageField(upload_to='uploads/events/')

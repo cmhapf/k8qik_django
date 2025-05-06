@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Member, RagChewer
+from .models import Member, RagChewer, Event, EventImages
 
 
 class UserForm(forms.ModelForm):
@@ -58,8 +58,48 @@ class LoadRagChewerForm(forms.ModelForm):
 		model = RagChewer
 		fields = ("date", "rag_file_name")
 		widgets = {
-      'date': DateInput()
+      'date': forms.DateInput(attrs={'type': 'date'})
         }
 
 	def __init__(self, *args, **kwargs):
 		super(LoadRagChewerForm, self).__init__(*args, **kwargs)
+
+	def clean_rag_file_name(self):
+		rag_file_name = self.cleaned_data['rag_file_name']
+		valid_extensions = ['pdf']
+		extension = rag_file_name.rsplit('.', 1)[1].lower()
+		if extension not in valid_extensions:
+			raise forms.ValidationError('The given file name is not a pdf file.')
+		return rag_file_name
+
+class MultipleFileInput(forms.ClearableFileInput):
+	allow_multiple_selected = True
+
+class MultipleFileField(forms.FileField):
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("widget", MultipleFileInput())
+        super().__init__(*args, **kwargs)
+
+    def clean(self, data, initial=None):
+        single_file_clean = super().clean
+        if isinstance(data, (list, tuple)):
+            result = [single_file_clean(d, initial) for d in data]
+        else:
+            result = single_file_clean(data, initial)
+        return result
+
+class EventPhotosForm(forms.Form):
+		files = MultipleFileField()
+
+class EventLoadForm(forms.ModelForm):
+	class	Meta:
+		model = Event
+		fields = ("name", "event_date", "description")
+		widgets = {
+      'event_date': forms.DateInput(attrs={'type': 'date'})
+    }
+
+
+class LoadMembershipForm(forms.Form):
+    """ Form prompts for Membership CSV  file to load Session Data"""
+    file = forms.FileField(label="Membership  File")

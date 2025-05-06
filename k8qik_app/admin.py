@@ -46,12 +46,12 @@ class SilentKeysAdmin(admin.ModelAdmin):
 @admin.register(Links)
 class LinksAdmin(admin.ModelAdmin):
   model = Links
-  list_display=['description']
+  list_display=['classification', 'link_url', 'description',]
 
 @admin.register(RagChewer)
 class RagChewerAdmin(admin.ModelAdmin):
   model = RagChewer
-  list_display =['date']
+  list_display =['date', 'rag_file_name']
 
 @admin.register(Equipment)
 class EquipmentAdmin(admin.ModelAdmin):

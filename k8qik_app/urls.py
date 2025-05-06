@@ -1,12 +1,13 @@
-from django.urls import path
+from django.urls import path, include
 from . import views
 from .views import SilentKeysList, MemberList, RagChewerList
-from django.contrib.auth.views import PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView,  PasswordResetCompleteView
 
-app_nam = 'k8qik_app'
+
+
 
 
 urlpatterns = [
+    path('', include('django.contrib.auth.urls')),
     path('', views.home, name="home"),
 
     # Radio operations
@@ -42,12 +43,20 @@ urlpatterns = [
     # Contact us
     path("contact_us/", views.contact_us, name="contact_us"),
 
+    # Events
+
+
+    path("event_detail/<int:id>/", views.event_detail, name="event_detail"),
+
+
     # Member Menu
     path("member_add/", views.member_add, name= "member_add"),
     path("member_list", MemberList.as_view(), name="member_list"),
     path('member_view/<int:id>/', views.member_view, name='member_view'),
     path("net_scripts", views.net_scripts, name= "net_scripts"),
     path("load_ragchewer", views.load_ragchewer, name='load_ragchewer'),
+    path("event_load", views.event_load, name="event_load"),
+    path("membership_load/", views.membership_load, name = "membership_load"),
 
 
     path("swap_app/index", views.swap_meet, name="swap_meet"),
@@ -57,19 +66,5 @@ urlpatterns = [
     path("update_profile/", views.update_profile, name='update_profile'),
 
 
-
-
-    path('accounts/password_reset',
-        PasswordResetView.as_view(template_name='registation/password_reset.html'),
-        name='password-reset'),
-    path('password-reset/done/',
-        PasswordResetDoneView.as_view(template_name='registation/password_reset_done.html'),
-        name='password_reset_done'),
-    path('password-reset-confirm/<uidb64>/<token>/',
-        PasswordResetConfirmView.as_view(template_name='registation/password_reset_confirm.html'),
-        name='password_reset_confirm'),
-    path('password-reset-complete/',
-        PasswordResetCompleteView.as_view(template_name='registation/password_reset_complete.html'),
-        name='password_reset_complete'),
 
 ]

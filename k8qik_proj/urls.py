@@ -32,14 +32,12 @@ urlpatterns = [
     path('', include('k8qik_app.urls')),
     path('VESessions/', include('vesessions_app.urls')),
     path('', include('swap_app.urls')),
+    path('', include('calendar_integration.urls')),
+    path('social-auth/', include('social_django.urls', namespace='social')),
 
 ]
 
 
-# Add Django site authentication urls (for login, logout, password management)
-urlpatterns += [
-    path('accounts/', include('django.contrib.auth.urls')),
-]
 
 if not settings.TESTING:
     urlpatterns = [

@@ -17,6 +17,8 @@ Rag Chewers
   {% empty %}
     <li> No Rag Chewers on file yet.</li>
   {% endfor %}
+    </br>
+  {% include "pagination.html" with page=page_obj %}
 </ul>
 </div>
 

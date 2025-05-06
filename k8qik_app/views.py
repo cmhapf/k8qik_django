@@ -1,7 +1,10 @@
 import os
+import csv
+import datetime
 from django.shortcuts import render, redirect, HttpResponse
 from django.views.generic.list import ListView
 from django.contrib import messages
+from django.contrib.auth import authenticate, get_user_model,login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 
@@ -13,17 +16,35 @@ from google.oauth2 import id_token
 from google.auth.transport import requests
 
 # Import forms
-from .forms import MemberForm, UserForm,LoadRagChewerForm
+from .forms import (
+    MemberForm,
+    UserForm,
+    LoadRagChewerForm,
+    EventLoadForm,
+    EventPhotosForm,
+    LoadMembershipForm,
+)
 
 # Import Models
 from django.contrib.auth.models import User
-from .models import Member, SilentKeys, Links, RagChewer, Equipment
+from .models import (
+    Member,
+    SilentKeys,
+    Links,
+    RagChewer,
+    Equipment,
+    Event,
+    EventImages,
+)
+
 from swap_app.models import SwapMeet
 
+User = get_user_model()
 
 # Create your views here.
 def home(request):
-  return render(request, 'k8qik_app/home.html')
+  events = Event.objects.all()
+  return render(request, 'k8qik_app/home.html', {"events":events})
 
 ###############################################################
 #
@@ -80,7 +101,7 @@ def silent_key_detail(request, id):
 class RagChewerList(ListView):
     model = RagChewer
     ordering = '-date'
-    paginate_by = 30
+    paginate_by = 25
 
 def ragchewer_detail(request, id):
     ragchewer = RagChewer.objects.get(pk=id)
@@ -220,7 +241,9 @@ def update_profile(request):
 
 class MemberList(ListView):
     model = Member
-    paginate_by = 30
+    paginate_by = 25
+    ordering = 'user_id'
+
 
 def member_view(request, id):
     member = Member.objects.get(pk=id)
@@ -243,13 +266,108 @@ def member_add(request):
         messages.error(request, "You are not authorized to add members to the database.")
         return redirect('home')
 
-
-
-
-
 ######################################
 # Contact Us
 ######################################
 def contact_us(request):
     mem = Member.objects.all()
     return render(request, 'k8qik_app/contact_us.html', {'mem':mem})
+
+######################################
+# Events
+######################################
+
+
+@login_required
+def event_load(request):
+    if request.method == 'POST':
+        eventform = EventLoadForm(request.POST)
+        imageform = EventPhotosForm(request.POST, request.FILES)
+        if eventform.is_valid():
+            newevent = Event.objects.create(
+            name = eventform.cleaned_data['name'],
+            event_date =eventform.cleaned_data['event_date'],
+            description=eventform.cleaned_data['description'],
+            )
+            eventpk = newevent.pk
+
+            for uploaded_file in request.FILES.getlist('files'):
+                eventimage = EventImages()
+                eventimage.event=newevent
+                eventimage.photo=uploaded_file
+                eventimage.save()
+            messages.success(request, "Your event and photos have been stored.")
+            return render(request, 'k8qik_app/event_load.html')
+        else:
+            messages.error(request, "The form did not validate, please try again.")
+            return render(request, 'k8qik_app/event_load.html', {'eventform':eventform, 'imageform':imageform})
+    else:
+        eventform = EventLoadForm()
+        imageform = EventPhotosForm()
+        return render(request, 'k8qik_app/event_load.html', {'eventform':eventform, 'imageform':imageform})
+
+
+    return render(request, 'k8qik_app/event_load.html', {})
+
+def event_list(request):
+    events = Event.objects.all()
+    return render(request, 'k8qik_app/home.html', {"events":events})
+
+def event_detail(request, id):
+    event = Event.objects.get(pk=id)
+    photos = EventImages.objects.filter(event=event.pk)
+    return render(request, 'k8qik_app/event_detail.html', {'event':event, 'photos':photos})
+
+
+################################################
+# Load Membership
+###############################################E
+@login_required
+@transaction.atomic
+def membership_load(request):
+    "Route to loading ExamTools Session file"
+    if request.method == 'POST':
+        form = LoadMembershipForm(request.POST, request.FILES)
+        if form.is_valid():
+            f = request.FILES["file"]
+            filename= f.name
+            if filename.endswith('.csv'):
+                file = f.read().decode('utf-8').splitlines()
+                reader = csv.DictReader(file)
+                # Create a user and member record for each row in the file
+                for row in reader:
+                    user =User.objects.filter(username = row['Call'])
+                    if user:
+                        messages.error(request, str(row['Call']) + ' already on file.')
+                    else:
+                        user=User.objects.create(
+                            username = row['Call'],
+                            password = ("K8QIK" + str(row['Call'])),
+                        )
+                        user.first_name = row['First']
+                        user.last_name = row['Last']
+                        user.email = row['E-mail']
+                        user.active = True
+                        user.save()
+
+                        member=Member.objects.create(
+                            user_id = user.pk,
+                            address1 = row['Address1'],
+                            address2 = row['Address2'],
+                            city = row['City'],
+                            state = row['State'],
+                            zip_code = row['Zip'],
+                            home_phone = row['HomePhone'],
+                            cell_phone = row['CellPhone'],
+                            position = '',
+                            ve = False
+
+                        )
+                        messages.success(request, 'Record created for ' + str(row['Call']) )
+                return render(request, 'k8qik_app/home.html' , {})
+            else:
+                messages.error(request, "File is not a json")
+                return render(request, "k8qik_app/membership_load.html", {"form": form})
+    else:
+        form=LoadMembershipForm()
+    return render(request, "k8qik_app/membership_load.html", {"form": form})

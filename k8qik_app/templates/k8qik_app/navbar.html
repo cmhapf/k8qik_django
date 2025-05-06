@@ -47,6 +47,7 @@
 						Swap Meet
 					</a>
 				</li>
+
 				<li class="nav-item">
 					<a class="nav-link" href="/contact_us">Contact Us
 					</a>
@@ -66,15 +67,18 @@
 							{% if user.is_staff %}
 								</br>
 								<li><a class="dropdown-item" href="/load_ragchewer">Load Rag Chewer</a></li>
+								<li><a class="dropdown-item" href="/event_load">Store New Event</a></li>
 								<li><a class="dropdown-item" href="{% url 'member_add' %} ">Add Member</a></li>
 								<li><a class="dropdown-item" href="/admin/">Administrator</a></li>
 							{% endif %}
+							{% if user.is_superuser %}
+								</br>
+								<li><a class="dropdown-item" href="/membership_load">Load Membership</a></li>
+							{% endif %}
 						</ul>
 					</li>
-        {% if user.is_authenticated %}
-					{{ request.user.username }}
-				{% endif %}
 
+					{{ request.user.username }}
           <form id="logout-form" method="post" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit" class="btn btn-link">Logout</button>
