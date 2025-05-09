@@ -1,0 +1,17 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+  Question CSV Load
+{% endblock title %}
+{% block content %}
+
+<h1>Load Question Spreadsheet File</h1>
+
+<form  enctype="multipart/form-data" method="post" action="{% url 'question_load' %} ">
+  {% csrf_token %}
+  {{ form }}
+  <br>
+  <button type="submit" class="btn btn-secondary">Submit</button>
+  <br><br>
+</form>
+
+{% endblock content %}

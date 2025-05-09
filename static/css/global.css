@@ -1,4 +1,7 @@
-
+.silent-keys p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
 
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -6,11 +9,7 @@ body {
 }
 
 #content {
-    background-color: #FFF;
-    border-style: solid;
-    border-width: 2px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 20px;
+    background-color: #d19d2b;
 }
 
 h1, h2, h3, h4 {
@@ -89,10 +88,6 @@ border-color: #024aff;
 #bkheader {
     background-image: url("bk1px.jpg");
     background-repeat: repeat-x;
-    -webkit-text-stroke:1px black;
-    font-family: sans-serif;
-    font-size: 30pt;
-    color: #FFFFFF;
 }
 
 p {

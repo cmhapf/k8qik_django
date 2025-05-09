@@ -3,6 +3,7 @@ __pycache__
 db.sqlite3
 /env
 *.env
+.env
 .vscode# Django #
 *.log
 *.pot
@@ -11,6 +12,10 @@ __pycache__
 db.sqlite3
 media
 cert.*
+cert.crt
+cert.key
+.dockeringnore
+.gitignore
 
 # Backup files #
 *.bak

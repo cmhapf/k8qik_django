@@ -115,3 +115,42 @@ class Event(models.Model):
 class EventImages(models.Model):
   event=models.ForeignKey(Event, on_delete=models.CASCADE)
   photo = models.ImageField(upload_to='uploads/events/')
+
+class TechQuestions(models.Model):
+  quesion_id= models.CharField(max_length=6)
+  correct=models.IntegerField()
+  question=models.CharField(max_length=400)
+  a=models.CharField(max_length=200)
+  b=models.CharField(max_length=200)
+  c=models.CharField(max_length=200)
+  d=models.CharField(max_length=200)
+  refs=models.CharField(max_length=100)
+
+  class Meta:
+    verbose_name_plural = "Tech Questions"
+
+class GeneralQuestions(models.Model):
+  quesion_id= models.CharField(max_length=6)
+  correct=models.IntegerField()
+  question=models.CharField(max_length=400)
+  a=models.CharField(max_length=200)
+  b=models.CharField(max_length=200)
+  c=models.CharField(max_length=200)
+  d=models.CharField(max_length=200)
+  refs=models.CharField(max_length=100)
+
+  class Meta:
+    verbose_name_plural = "General Questions"
+
+class ExtraQuestions(models.Model):
+  quesion_id= models.CharField(max_length=6)
+  correct=models.IntegerField()
+  question=models.CharField(max_length=400)
+  a=models.CharField(max_length=200)
+  b=models.CharField(max_length=200)
+  c=models.CharField(max_length=200)
+  d=models.CharField(max_length=200)
+  refs=models.CharField(max_length=200)
+
+  class Meta:
+    verbose_name_plural = "Extra Questions"

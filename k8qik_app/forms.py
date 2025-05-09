@@ -101,5 +101,16 @@ class EventLoadForm(forms.ModelForm):
 
 
 class LoadMembershipForm(forms.Form):
-    """ Form prompts for Membership CSV  file to load Session Data"""
-    file = forms.FileField(label="Membership  File")
+  """ Form prompts for Membership CSV  file to load Session Data"""
+  file = forms.FileField(label="Membership File")
+
+License_Choices=(
+	("Technician", "Technician"),
+	("General", "General"),
+	("Extra", "Extra"),
+)
+
+class LoadQuestionForm(forms.Form):
+  """ Form prompts for Question CSV  file to load Session Data"""
+  file = forms.FileField(label="Question Pool File")
+  license_class=forms.ChoiceField(choices=License_Choices)

@@ -57,7 +57,7 @@ urlpatterns = [
     path("load_ragchewer", views.load_ragchewer, name='load_ragchewer'),
     path("event_load", views.event_load, name="event_load"),
     path("membership_load/", views.membership_load, name = "membership_load"),
-
+    path("question_load/", views.question_load, name = "question_load"),
 
     path("swap_app/index", views.swap_meet, name="swap_meet"),
 

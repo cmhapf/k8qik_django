@@ -62,13 +62,14 @@
 
 				<div class="container-fluid">
 					<hr class="rounded">
+					{% block content %}
 
-					{% block content %} {% endblock %}
-
+					{% endblock content%}
+					<hr class="rounded">
 				</div>
 
 				<footer>
-					<hr class="rounded">
+
 					<div class="container-fluid" id="footer">
 						<div class="row-fluid">
 							<div class="col-sm-12 panel" id="content">

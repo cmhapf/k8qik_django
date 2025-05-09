@@ -1,6 +1,7 @@
 import os
 import csv
 import datetime
+from random import choice
 from django.shortcuts import render, redirect, HttpResponse
 from django.views.generic.list import ListView
 from django.contrib import messages
@@ -23,6 +24,7 @@ from .forms import (
     EventLoadForm,
     EventPhotosForm,
     LoadMembershipForm,
+    LoadQuestionForm,
 )
 
 # Import Models
@@ -35,16 +37,26 @@ from .models import (
     Equipment,
     Event,
     EventImages,
+    TechQuestions,
+    GeneralQuestions,
+    ExtraQuestions,
 )
 
 from swap_app.models import SwapMeet
 
 User = get_user_model()
 
-# Create your views here.
+
 def home(request):
   events = Event.objects.all()
-  return render(request, 'k8qik_app/home.html', {"events":events})
+  swapitems = SwapMeet.objects.all()
+  techquestions = TechQuestions.objects.all().order_by('?')[:1]
+  randomtech = choice(techquestions)
+  generalquestions = GeneralQuestions.objects.all().order_by('?')[:1]
+  randomgeneral = choice(generalquestions)
+  extraquestions = ExtraQuestions.objects.all().order_by('?')[:1]
+  randomextra = choice(extraquestions)
+  return render(request, 'k8qik_app/home.html', {"events":events, 'swapitems':swapitems, 'randomtech':randomtech, 'randomgeneral':randomgeneral, 'randomextra':randomextra})
 
 ###############################################################
 #
@@ -371,3 +383,68 @@ def membership_load(request):
     else:
         form=LoadMembershipForm()
     return render(request, "k8qik_app/membership_load.html", {"form": form})
+
+###################################################
+# Load Question Pools
+###################################################
+@login_required
+@transaction.atomic
+def question_load(request):
+    "Route to loading ExamTools Session file"
+    if request.method == 'POST':
+        form = LoadQuestionForm(request.POST, request.FILES)
+        if form.is_valid():
+            f = request.FILES["file"]
+            filename= f.name
+            if filename.endswith('.csv'):
+                file = f.read().decode('utf-8').splitlines()
+                reader = csv.DictReader(file)
+                fc =request.POST['license_class']
+
+                print(fc)
+                if fc == 'Technician':
+                    for row in reader:
+                        techquestion=TechQuestions.objects.create(
+                            quesion_id = row['id'],
+                            correct = row['correct'],
+                            question= row['question'],
+                            a = row['a'],
+                            b = row['b'],
+                            c = row['c'],
+                            d = row['d'],
+                            refs = row['refs'],
+                        )
+                    messages.success(request,  "Technician questions stored successfully.")
+                if fc == 'General':
+                    for row in reader:
+                        genealquestion=GeneralQuestions.objects.create(
+                            quesion_id = row['id'],
+                            correct = row['correct'],
+                            question= row['question'],
+                            a = row['a'],
+                            b = row['b'],
+                            c = row['c'],
+                            d = row['d'],
+                            refs = row['refs'],
+                        )
+                    messages.success(request,  "General questions stored successfully.")
+                if fc == 'Extra':
+                    for row in reader:
+                        extraquestion=ExtraQuestions.objects.create(
+                            quesion_id = row['id'],
+                            correct = row['correct'],
+                            question= row['question'],
+                            a = row['a'],
+                            b = row['b'],
+                            c = row['c'],
+                            d = row['d'],
+                            refs = row['refs'],
+                        )
+                    messages.success(request,  "Extra  questions stored successfully.")
+                return render(request, 'k8qik_app/home.html' , {})
+            else:
+                messages.error(request, "File is not a json")
+                return render(request, "k8qik_app/question_load.html", {"form": form})
+    else:
+        form=LoadQuestionForm()
+    return render(request, "k8qik_app/question_load.html", {"form": form})
