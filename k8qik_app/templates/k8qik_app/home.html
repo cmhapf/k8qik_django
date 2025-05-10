@@ -117,20 +117,41 @@
             <div class="row"><!-- Row 3 -->
                 <div class="panel panel-other"  id="center-row-3">
                     <div class="panel-heading other-header" style="text-align: center;">Random Exam Questions!</div>
-                       <div class="column">
+                        <div class="column">
                             <div class="card">
                                 <div style="text-align: center">
                                     <h3>Technician</h3>
                                 </div>
-
                                 <div class="question">
                                     {{randomtech.question}}</br></br>
-                                    <ol type="A">
-                                        <li> {{ randomtech.a}}</li>
-                                        <li> {{ randomtech.b}}</li>
-                                        <li> {{ randomtech.c}}</li>
-                                        <li> {{ randomtech.d}}</li>
-                                    </ol>
+                                        {% if randomtech.correct == 0 %}
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">A.</button>
+                                            {{ randomtech.a }} </br>
+                                        {% else %}
+                                            <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">A.</button>
+                                            {{ randomtech.a }} </br>
+                                        {% endif %}
+                                        {% if randomtech.correct == 1 %}
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">B.</button>
+                                            {{ randomtech.b }} </br>
+                                        {% else %}
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">B.</button>
+                                            {{ randomtech.b }} </br>
+                                        {% endif %}
+                                        {% if randomtech.correct == 2 %}
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">C.</button>
+                                            {{ randomtech.c }} </br>
+                                        {% else %}
+                                            <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">C.</button>
+                                            {{ randomtech.c }} </br>
+                                        {% endif %}
+                                        {% if randomtech.correct == 3 %}
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">D.</button>
+                                            {{ randomtech.d }} </br>
+                                        {% else %}
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">D.</button>
+                                            {{ randomtech.d }} </br>
+                                        {% endif %}
                                 </div>
                             </div>
                         </div>
@@ -141,12 +162,34 @@
                                 </div>
                                 <div class="question" >
                                     {{randomgeneral.question}}</br></br>
-                                    <ol type="A">
-                                        <li> {{ randomgeneral.a}}</li>
-                                        <li> {{ randomgeneral.b}}</li>
-                                        <li> {{ randomgeneral.c}}</li>
-                                        <li> {{ randomgeneral.d}}</li>
-                                    </ol>
+                                    {% if randomgeneral.correct == 0 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">A.</button>
+                                        {{ randomgeneral.a }} </br>
+                                    {% else %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">A.</button>
+                                        {{ randomgeneral.a }} </br>
+                                    {% endif %}
+                                    {% if randomgeneral.correct == 1 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">B.</button>
+                                        {{ randomgeneral.b }} </br>
+                                    {% else %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">B.</button>
+                                        {{ randomgeneral.b }} </br>
+                                    {% endif %}
+                                    {% if randomgeneral.correct == 2 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">C.</button>
+                                        {{ randomgeneral.c }} </br>
+                                    {% else %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">C.</button>
+                                        {{ randomgeneral.c }} </br>
+                                    {% endif %}
+                                    {% if randomgeneral.correct == 3 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">D.</button>
+                                        {{ randomgeneral.d }} </br>
+                                    {% else %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">D.</button>
+                                        {{ randomgeneral.d }} </br>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
@@ -155,14 +198,36 @@
                                 <div style="text-align: center">
                                     <h3>Extra</h3>
                                 </div>
-                                <div class="question">
+                                <div class="question" >
                                     {{randomextra.question}}</br></br>
-                                    <ol type="A">
-                                        <li> {{ randomextra.a}}</li>
-                                        <li> {{ randomextra.b}}</li>
-                                        <li> {{ randomextra.c}}</li>
-                                        <li> {{ randomextra.d}}</li>
-                                    </ol>
+                                    {% if randomextra.correct == 0 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">A.</button>
+                                        {{ randomextra.a }}</br>
+                                    {% else %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">A.</button>
+                                        {{ randomextra.a }} </br>
+                                    {% endif %}
+                                    {% if randomextra.correct == 1 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">B.</button>
+                                        {{ randomextra.b }} </br>
+                                    {% else %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">B.</button>
+                                        {{ randomextra.b }} </br>
+                                    {% endif %}
+                                    {% if randomextra.correct == 2 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">C.</button>
+                                        {{ randomextra.c }} </br>
+                                    {% else %}
+                                        <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">C.</button>
+                                        {{ randomextra.c }} </br>
+                                    {% endif %}
+                                    {% if randomextra.correct == 3 %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">D.</button>
+                                        {{ randomextra.d }} </br>
+                                    {% else %}
+                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">D.</button>
+                                        {{ randomextra.d }} </br>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
@@ -223,11 +288,233 @@
                     </div>
                 </div>
             </div>
-
-
     </div>
     <!-- End right column -->
 </div>
+
+
+<!-- Technician Correct Modal -->
+<div class="modal fade" id="techcorrectModal" tabindex="-1" aria-labelledby="techcorrectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="techkcorrectModalLabel">Technician Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {{randomtech.question}}
+                <ol type="A">
+                    <li> {{ randomtech.a}}</li>
+                    <li> {{ randomtech.b}}</li>
+                    <li> {{ randomtech.c}}</li>
+                    <li> {{ randomtech.d}}</li>
+                </ol>
+                <p class="text-success"> You are correct!</p>
+                {% if randomtech.correct == 0 %}
+                    A. {{ randomtech.a }}
+                {% endif %}
+                {% if randomtech.correct == 1 %}
+                    B. {{ randomtech.b }}
+                {% endif %}
+                {% if randomtech.correct == 2 %}
+                    C. {{ randomtech.c }}
+                {% endif %}
+                {% if randomtech.correct == 3 %}
+                    D. {{ randomtech.d }}
+                {% endif %}
+            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-{% endblock content %}
+<!-- Technician Incorrect Modal -->
+<div class="modal fade" id="techincorrectModal" tabindex="-1" aria-labelledby="techincorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="techincorrectModal">Technician Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ol type="A">
+                    <li> {{ randomtech.a}}</li>
+                    <li> {{ randomtech.b}}</li>
+                    <li> {{ randomtech.c}}</li>
+                    <li> {{ randomtech.d}}</li>
+                </ol>
+                <p class="text-danger">You are incorrect!</p>
+                </p>The correct answer is:</p>
+                {% if randomtech.correct == 0 %}
+                    A. {{ randomtech.a }}
+                {% endif %}
+                {% if randomtech.correct == 1 %}
+                    B. {{ randomtech.b }}
+                {% endif %}
+                {% if randomtech.correct == 2 %}
+                    C. {{ randomtech.c }}
+                {% endif %}
+                {% if randomtech.correct == 3 %}
+                    D. {{ randomtech.d }}
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gneral Correct Modal -->
+<div class="modal fade" id="generalcorrectModal" tabindex="-1" aria-labelledby="generalcorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="generalcorrectModal">General Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {{randomtech.question}}
+                <ol type="A">
+                    <li> {{ randomgeneral.a}}</li>
+                    <li> {{ randomgeneral.b}}</li>
+                    <li> {{ randomgeneral.c}}</li>
+                    <li> {{ randomgeneral.d}}</li>
+                </ol>
+                <p class="text-success"> You are correct!</p>
+                {% if randomgeneral.correct == 0 %}
+                A. {{ randomgeneral.a }}
+                {% endif %}
+                {% if randomgeneral.correct == 1 %}
+                    B. {{ randomgeneral.b }}
+                {% endif %}
+                {% if randomgeneral.correct == 2 %}
+                    C. {{ randomgeneral.c }}
+                {% endif %}
+                {% if randomgeneral.correct == 3 %}
+                    D. {{ randomgeneral.d }}
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General Incorrect Modal -->
+<div class="modal fade" id="generalincorrectModal" tabindex="-1" aria-labelledby="generalincorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="generalincorrectModal">General Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ol type="A">
+                    <li> {{ randomgeneral.a}}</li>
+                    <li> {{ randomgeneral.b}}</li>
+                    <li> {{ randomgeneral.c}}</li>
+                    <li> {{ randomgeneral.d}}</li>
+                </ol>
+                <p class="text-danger">You are incorrect!</p>
+                </p>The correct answer is:</p>
+                {% if randomgeneral.correct == 0 %}
+                    A. {{ randomgeneral.a }}
+                {% endif %}
+                {% if randomgeneral.correct == 1 %}
+                    B. {{ randomgeneral.b }}
+                {% endif %}
+                {% if randomgeneral.correct == 2 %}
+                    C. {{ randomgeneral.c }}
+                {% endif %}
+                {% if randomgeneral.correct == 3 %}
+                    D. {{ randomgeneral.d }}
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Extra Correct Modal -->
+<div class="modal fade" id="extracorrectModal" tabindex="-1" aria-labelledby="extracorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="extracorrectModal">Extra Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {{randomtech.question}}
+                <ol type="A">
+                    <li> {{ randomextra.a}}</li>
+                    <li> {{ randomextra.b}}</li>
+                    <li> {{ randomextra.c}}</li>
+                    <li> {{ randomextra.d}}</li>
+                </ol>
+                <p class="text-success"> You are correct!</p>
+                {% if randomextra.correct == 0 %}
+                    A. {{ randomextra.a }}
+                {% endif %}
+                {% if randomextra.correct == 1 %}
+                    B. {{ randomextra.b }}
+                {% endif %}
+                {% if randomextra.correct == 2 %}
+                    C. {{ randomextra.c }}
+                {% endif %}
+                {% if randomextra.correct == 3 %}
+                    D. {{ randomextra.d }}
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General Incorrect Modal -->
+<div class="modal fade" id="extraincorrectModal" tabindex="-1" aria-labelledby="extraincorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="extraincorrectModal">Extra Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ol type="A">
+                    <li> {{ randomextra.a}}</li>
+                    <li> {{ randomextra.b}}</li>
+                    <li> {{ randomextra.c}}</li>
+                    <li> {{ randomextra.d}}</li>
+                </ol>
+                <p class="text-danger">You are incorrect!</p>
+
+                </p>The correct answer is:</p>
+                {% if randomextra.correct == 0 %}
+                    A. {{ randomextra.a }}
+                {% endif %}
+                {% if randomextra.correct == 1 %}
+                    B. {{ randomextra.b }}
+                {% endif %}
+                {% if randomextra.correct == 2 %}
+                    C. {{ randomextra.c }}
+                {% endif %}
+                {% if randomextra.correct == 3 %}
+                    D. {{ randomextra.d }}
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content%}
