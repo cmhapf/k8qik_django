@@ -39,7 +39,8 @@ if not GOOGLE_OAUTH_CLIENT_ID:
 GOOGLE_CLIENT_SECRETS_FILE = os.path.join(BASE_DIR, 'client_secret.json')
 GOOGLE_API_SCOPES = ['https://www.googleapis.com/auth/calendar']
 REDIRECT_URI = 'http://localhost:8000/oauth2callback'  # Or your production URL
-
+GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
+GOOGLE_TOKEN_FILE = 'client_secret.json'
 
 # We need these lines below to allow the Google sign in popup to work.
 SECURE_REFERRER_POLICY = 'no-referrer-when-downgrade'
@@ -56,10 +57,12 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 # SECURITY WARNING: keep the secret key used in production secret!
 DEBUG = bool(os.getenv("DEBUG", default=0))
 
-ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
+#ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
+ALLOWED_HOSTS =['w8alt.com', 'localhost', '127.0.0.1']
 
-CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "https://127.0.0.1").split(".")
 
+#CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "https://127.0.0.1").split(".")
+CSRF_TRUSTED_ORIGINS = ["https://w8alt.com", 'https://localhost']
 # Application definition
 
 INSTALLED_APPS = [
@@ -77,6 +80,7 @@ INSTALLED_APPS = [
     'vesessions_app',
     'swap_app',
     'calendar_integration',
+    'oauth2_provider',
 
 ]
 
@@ -160,6 +164,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
+#STATICFILES_DIRS = [
+#    os.path.join(BASE_DIR, 'static')
+#]
+#STATIC_ROOT = os.path.join(BASE_DIR, 'static_cdn')
+
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = 'media/'
@@ -182,15 +191,15 @@ INTERNAL_IPS =[
 
 TESTING = "test" in sys.argv
 
-if not TESTING:
-    INSTALLED_APPS = [
-        *INSTALLED_APPS,
-        "debug_toolbar",
-    ]
-    MIDDLEWARE = [
-        "debug_toolbar.middleware.DebugToolbarMiddleware",
-        *MIDDLEWARE,
-    ]
+#if not TESTING:
+#    INSTALLED_APPS = [
+#        *INSTALLED_APPS,
+#        "debug_toolbar",
+#    ]
+#    MIDDLEWARE = [
+#        "debug_toolbar.middleware.DebugToolbarMiddleware",
+#        *MIDDLEWARE,
+#    ]
 
 #Iframe
 X_FRAME_OPTIONS = 'SAMEORIGIN'
@@ -198,6 +207,7 @@ X_FRAME_OPTIONS = 'SAMEORIGIN'
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
     'k8qik_app.authentication.EmailAuthBackend',
+    'social_core.backends.google.GoogleOAuth2',
 ]
 
 ABSOLUTE_URL_OVERRIDES = {
@@ -216,3 +226,6 @@ SOCIAL_AUTH_PIPELINE = [
     'social_core.pipeline.social_auth.load_extra_data',
     'social_core.pipeline.user.user_details',
 ]
+
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.environ.get('GOOGLE_OAUTH2_KEY')
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.environ.get('GOOGLE_OAUTH2_SECRET')

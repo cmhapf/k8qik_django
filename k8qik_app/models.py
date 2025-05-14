@@ -40,7 +40,7 @@ class Member(models.Model):
 class SilentKeys(models.Model):
   name = models.CharField(max_length=50)
   passed_date = models.DateField()
-  image_name = models.CharField(null=True, max_length=50, blank=True)
+  image_name = models.ImageField(null=True, blank=True)
   narrative = models.TextField(max_length=5000)
 
   class Meta:
