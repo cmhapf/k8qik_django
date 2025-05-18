@@ -135,33 +135,112 @@
                                     <div class="question__card__content">
                                             {{randomtech.question}}</br></br>
                                             {% if randomtech.correct == 0 %}
-
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">A.</button>
-                                                {{ randomtech.a }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">A.</button>
-                                                {{ randomtech.a }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomtech.correct == 1 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">B.</button>
-                                                {{ randomtech.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">B.</button>
-                                                {{ randomtech.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomtech.correct == 2 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">C.</button>
-                                                {{ randomtech.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">C.</button>
-                                                {{ randomtech.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomtech.correct == 3 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">D.</button>
-                                                {{ randomtech.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">D.</button>
-                                                {{ randomtech.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
 
                                     </div>
@@ -171,32 +250,116 @@
                                     <div class="question__card__content" >
                                             {{randomgeneral.question}}</br></br>
                                             {% if randomgeneral.correct == 0 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">A.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">A.</button>
-                                            {{ randomgeneral.a }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomgeneral.correct == 1 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">B.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">B.</button>
-                                                {{ randomgeneral.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomgeneral.correct == 2 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">C.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">C.</button>
-                                                {{ randomgeneral.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomgeneral.correct == 3 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">D.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">D.</button>
-                                                {{ randomgeneral.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                     </div>
                                 </div>
@@ -205,33 +368,116 @@
                                     <div class="question__card__content" >
                                             {{randomextra.question}}</br></br>
                                             {% if randomextra.correct == 0 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">A.</button>
-                                                {{ randomextra.a }}</br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.a }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">A.</button>
-                                                {{ randomextra.a }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomextra.correct == 1 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">B.</button>
-                                                {{ randomextra.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.b }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">B.</button>
-                                                {{ randomextra.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomextra.correct == 2 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">C.</button>
-                                                {{ randomextra.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.c }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">C.</button>
-                                                {{ randomextra.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomextra.correct == 3 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">D.</button>
-                                                {{ randomextra.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.d }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">D.</button>
-                                                {{ randomextra.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
+
+
+
                                     </div>
                                 </div>
                             </div>

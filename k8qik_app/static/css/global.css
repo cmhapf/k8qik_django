@@ -425,6 +425,35 @@ body {
   min-height: 30rem;
 }
 
+.answer__container {
+  display: flex;
+  background-color: #f1f1f1;
+  border: none;
+  gap: 4px
+}
+
+.answer__choice {
+  flex-basis: 2%;
+}
+
+.answer__narrative {
+  flex-basis: 100%;
+}
+
+.answer__choice__content {
+  font-size: 16px;
+  background-color: #f1f1f1;
+
+  padding: .3rem .3rem;
+}
+
+.answer__narrative__content {
+  font-size: 16px;
+  background-color: #f1f1f1;
+
+  padding: .3rem .3rem;
+}
+
 /* ==========================  */
 /* Main Right Container        */
 /* ==========================  */
