@@ -1,3 +1,5 @@
+{% load allauth %}
+
 <nav class="navbar navbar-expand-sm" style="background-color: #b6d6ed;">
 	<div class="container-fluid">
 		<a class="navbar-brand" href="/">K8QIK.org</a>
@@ -61,7 +63,6 @@
 						<ul class="dropdown-menu" style="background-color: #b6d6ed;">
 							<li><a class="dropdown-item" href="/member_list">Roster</a></li>
 							<li><a class="dropdown-item" href="{% url 'update_profile' %}">Update Profile</a></li>
-							<li><a class="dropdown-item" href="/member_menu/change_password">Change Password</a></li>
 							<li><a class="dropdown-item" href="/net_scripts"> K8QIK Net Scripts</a></li>
 
 							{% if user.is_staff %}
@@ -81,12 +82,10 @@
 					<a class="nav-link">
 						{{ request.user.username }}
 					</a>
-          <form id="logout-form" method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-link">Logout</button>
-          </form>
+          <a href="{% url 'account_logout' %}" class="btn btn-danger btn-sm">Sign Out</a>
         {% else %}
-          <li class="nav-item "><a class="nav-link" href=" {% url 'login' %}">Login</a></li>
+          <li class="nav-item "><a class="btn btn-primary btn-sm" href=" {% url 'account_login' %}">Sign In</a></li>
+          <li  <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#signinModal">Sign-in Modal</button></li>
         {% endif %}
 
 
@@ -94,3 +93,21 @@
 		</div>
 	</div>
 </nav>
+
+
+<!-- Sign-internet. Modal -->
+<div class="modal fade" id="signinModal" tabindex="-1" aria-labelledby="signinModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="signinModal">Sign-in</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" >
+Test again..
+              <div data-bs-target="url 'account_login' as login_url %}"></div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -22,6 +22,13 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 
+### For django-allauth
+from django.views.generic.base import TemplateView
+from allauth.account.decorators import secure_admin_login
+admin.autodiscover()
+admin.site.login = secure_admin_login(admin.site.login)
+
+
 ## For django-debug-toolbar
 from debug_toolbar.toolbar import debug_toolbar_urls
 
@@ -33,7 +40,7 @@ urlpatterns = [
     path('VESessions/', include('vesessions_app.urls')),
     path('', include('swap_app.urls')),
     path('', include('calendar_integration.urls')),
-    path('social-auth/', include('social_django.urls', namespace='social')),
+    path('accounts/', include('allauth.urls')),
 
 ]
 

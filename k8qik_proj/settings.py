@@ -22,6 +22,8 @@ load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+
 ###################################
 # For Google Signon to this app
 #################################
@@ -37,8 +39,9 @@ if not GOOGLE_OAUTH_CLIENT_ID:
 ##################################
 
 GOOGLE_CLIENT_SECRETS_FILE = os.path.join(BASE_DIR, 'client_secret.json')
-GOOGLE_API_SCOPES = ['https://www.googleapis.com/auth/calendar']
-REDIRECT_URI = 'http://localhost:8000/oauth2callback'  # Or your production URL
+GOOGLE_API_SCOPES = ['https://www.googleapis.com/auth/calendar', 'https://www.googleapis.com/auth/profile', 'https://www.googleapis.com/auth/email']
+
+#REDIRECT_URI = 'http://localhost:8000/oauth2callback'  # Or your production URL
 GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
 GOOGLE_TOKEN_FILE = 'client_secret.json'
 
@@ -75,13 +78,18 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_extensions',
     'easy_thumbnails',
-    'social_django',
     'k8qik_app',
     'vesessions_app',
     'swap_app',
     'calendar_integration',
     'oauth2_provider',
-
+    ########### for django-allauth
+    "django.contrib.humanize",
+    "allauth",
+    "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
+    "allauth.usersessions",
 ]
 
 MIDDLEWARE = [
@@ -92,6 +100,9 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    ###########  Added for django-allauth
+    "django.middleware.locale.LocaleMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
 ]
 
 ROOT_URLCONF = 'k8qik_proj.urls'
@@ -99,7 +110,9 @@ ROOT_URLCONF = 'k8qik_proj.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [
+            BASE_DIR / "templates"
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -107,6 +120,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                # `allauth` needs this from django
+                'django.template.context_processors.request',
             ],
         },
     },
@@ -154,7 +169,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'EST'
+TIME_ZONE = 'America/New_York'
 
 USE_I18N = True
 
@@ -204,28 +219,69 @@ TESTING = "test" in sys.argv
 #Iframe
 X_FRAME_OPTIONS = 'SAMEORIGIN'
 
-AUTHENTICATION_BACKENDS = [
-    'django.contrib.auth.backends.ModelBackend',
-    'k8qik_app.authentication.EmailAuthBackend',
-    'social_core.backends.google.GoogleOAuth2',
-]
-
 ABSOLUTE_URL_OVERRIDES = {
     'auth.user': lambda u: reverse_lazy('user_detail', args=[u.username])
 }
 
-SOCIAL_AUTH_PIPELINE = [
-    'social_core.pipeline.social_auth.social_details',
-    'social_core.pipeline.social_auth.social_uid',
-    'social_core.pipeline.social_auth.auth_allowed',
-    'social_core.pipeline.social_auth.social_user',
-    'social_core.pipeline.user.get_username',
-    'social_core.pipeline.user.create_user',
-    'account.authentication.create_profile',
-    'social_core.pipeline.social_auth.associate_user',
-    'social_core.pipeline.social_auth.load_extra_data',
-    'social_core.pipeline.user.user_details',
+################################################
+# The following is for django allauth
+
+ADMINS = (
+    # ('Walter Callahan', 'w8alt.oh@gmail.com'),
+)
+
+MANAGERS = ADMINS
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+SITE_ID = 1
+
+# If you set this to False, Django will make some optimizations so as not
+# to load the internationalization machinery.
+USE_I18N = False
+
+# If you set this to False, Django will not format dates, numbers and
+# calendars according to the current locale
+USE_L10N = True
+
+AUTHENTICATION_BACKENDS = [
+  # Needed to login by username in Django admin, regardless of `allauth`
+  'django.contrib.auth.backends.ModelBackend',
+
+  # `allauth` specific authentication methods, such as login by email
+  'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
-SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.environ.get('GOOGLE_OAUTH2_KEY')
-SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.environ.get('GOOGLE_OAUTH2_SECRET')
+# Provider specific settings
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        # For each OAuth based provider, either add a ``SocialApp``
+        # (``socialaccount`` app) containing the required client
+        # credentials, or list them here:
+        'APP': {
+          'client_id': os.environ.get('GOOGLE_OAUTH_CLIENT_ID'),
+          'secret': os.environ.get('GOOGLE_OAUTH2_SECRET'),
+          'key': os.environ.get('GOOGLE_API_KEY'),
+        },
+        'SCOPE': [
+         'profile',
+         'email',
+
+        ],
+        'AUTH_PARAMS': {
+          'access_type': 'offline',
+
+        },
+
+          'EMAIL_AUTHENTICATION': True,
+          'SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT': True,
+          'SOCIALACCOUNT_EMAIL_REQUIRED':"email",
+
+    }
+}
+
+ACCOUNT_LOGIN_BY_CODE_ENABLED = True
+#ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+#ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_METHODS = { "username", "email"}
+ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED = True

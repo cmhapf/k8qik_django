@@ -23,11 +23,11 @@ class Member(models.Model):
   user = models.OneToOneField(User, on_delete=models.CASCADE)
   address1 = models.CharField(max_length=50, blank=True, null=True)
   address2 = models.CharField(max_length=50, blank=True, null=True)
-  city = models.CharField(max_length=30, blank=True, null=True)
+  city = models.CharField(max_length=50, blank=True, null=True)
   state = models.CharField(max_length=30, blank=True, null=True)
   zip_code = models.CharField(max_length=10, blank=True, null=True)
-  home_phone = models.CharField(max_length=12, blank=True, null=True)
-  cell_phone = models.CharField(max_length=12, blank=True, null=True)
+  home_phone = models.CharField(max_length=15, blank=True, null=True)
+  cell_phone = models.CharField(max_length=15, blank=True, null=True)
   position = models.CharField(choices=pos.choices, max_length=40, blank=True, null=True)
   ve = models.BooleanField(default=False)
 
@@ -40,7 +40,7 @@ class Member(models.Model):
 class SilentKeys(models.Model):
   name = models.CharField(max_length=50)
   passed_date = models.DateField()
-  image_name = models.ImageField(null=True, blank=True)
+  image_name = models.ImageField(upload_to='uploads/sk/', null=True, blank=True)
   narrative = models.TextField(max_length=5000)
 
   class Meta:
@@ -94,7 +94,7 @@ class RagChewer(models.Model):
 class Equipment(models.Model):
   name = models.CharField(max_length=25)
   create_date = models.DateField()
-  photo = models.ImageField()
+  photo = models.ImageField(upload_to='uploads/equipment/')
   description = models.TextField(max_length=200)
 
   class Meta:

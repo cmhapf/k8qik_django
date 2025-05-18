@@ -8,6 +8,9 @@ class UserForm(forms.ModelForm):
 		model = User
 		fields = ("first_name", "last_name", "email")
 
+
+
+
 	def __init__(self, *args, **kwargs):
 		super(UserForm, self).__init__(*args, **kwargs)
 
@@ -19,6 +22,7 @@ class UserForm(forms.ModelForm):
 
 		self.fields['email'].widget.attrs['class'] = 'form-control'
 		self.fields['email'].help_text = '<span class="form-text text-muted"><small>150 characters or fewer. Letters only.</small></span>'
+		self.fields['email']
 
 
 class MemberForm(forms.ModelForm):
@@ -64,13 +68,7 @@ class LoadRagChewerForm(forms.ModelForm):
 	def __init__(self, *args, **kwargs):
 		super(LoadRagChewerForm, self).__init__(*args, **kwargs)
 
-	def clean_rag_file_name(self):
-		rag_file_name = self.cleaned_data['rag_file_name']
-		valid_extensions = ['pdf']
-		extension = rag_file_name.rsplit('.', 1)[1].lower()
-		if extension not in valid_extensions:
-			raise forms.ValidationError('The given file name is not a pdf file.')
-		return rag_file_name
+
 
 class MultipleFileInput(forms.ClearableFileInput):
 	allow_multiple_selected = True

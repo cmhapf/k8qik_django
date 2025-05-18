@@ -16,6 +16,12 @@ cert.crt
 cert.key
 .dockeringnore
 .gitignore
+credentials.json
+token.json
+
+client_secret.json
+*alter_*
+*_extra*
 
 # Backup files #
 *.bak

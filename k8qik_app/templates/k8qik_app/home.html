@@ -20,29 +20,6 @@
 			<div class="main__container">
 				<div class="main__left">
 					<div class="main__left__container">
-						<div class="main__left__freq">
-							<div class="freq__panel">
-								<div class="freq__panel__heading">Repeater Frequency and Tones</div>
-								<div class="freq__panel_content">
-									<ul>
-                                        <li>146.700 - MHZ CTCSS 94.8 Hz </br>(FM Analog)</li>
-                                        <li>147.030 + MHz CTCSS 71.9 Hz </br>(FM Analog)</li>
-                                        <li>443.875 + MHz CTCSS 71.9 Hz </br>(FM Analog, C4FM Digital)</li>
-                                        <li>443.300 + MHZ (C4FM Digital Ohio Link)</li>
-                                        <li>147.555 MHz Simplex</li>
-                                        <li>146.520 MHz Simplex</li>
-                                        <li>Via EchoLink K8QIK-R NODE:405426 </br> (147.030 Repeater)&nbsp;
-                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
-                                target="_blank">NODE STATUS</a>
-                                        </li>
-                                        <li>Via EchoLink K8QIK-L NODE:526398 </br> (146.700 Repeater)&nbsp;
-                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
-                                target="_blank">NODE STATUS</a>
-                                        </li>
-                	                </ul>
-								</div>
-							</div>
-						</div>
 
 						<div class="main__left__activities">
 							<div class="activities__panel">
@@ -62,6 +39,29 @@
                                         8:00 PM Radio Newsline 147.030 <br>
                                         9:00 PM Club Net 147.030 <br>
                                     </ul>
+								</div>
+							</div>
+						</div>
+						<div class="main__left__freq">
+							<div class="freq__panel">
+								<div class="freq__panel__heading">Club Repeaters</div>
+								<div class="freq__panel_content">
+									<ul>
+                                        <li>146.700 - MHZ CTCSS 94.8 Hz </br>(FM Analog)</li>
+                                        <li>147.030 + MHz CTCSS 71.9 Hz </br>(FM Analog)</li>
+                                        <li>443.875 + MHz CTCSS 71.9 Hz </br>(FM Analog, C4FM Digital)</li>
+                                        <li>443.300 + MHZ (C4FM Digital Ohio Link)</li>
+                                        <li>147.555 MHz Simplex</li>
+                                        <li>146.520 MHz Simplex</li>
+                                        <li>Via EchoLink K8QIK-R NODE:405426 </br> (147.030 Repeater)&nbsp;
+                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
+                                target="_blank">NODE STATUS</a>
+                                        </li>
+                                        <li>Via EchoLink K8QIK-L NODE:526398 </br> (146.700 Repeater)&nbsp;
+                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
+                                target="_blank">NODE STATUS</a>
+                                        </li>
+                	                </ul>
 								</div>
 							</div>
 						</div>
@@ -88,7 +88,7 @@
                                     volunteer their communications skills to Police,
                                     Fire and other Local, State and Federal agencies
                                     during these times of emergency. During such an
-                                    event, Amateur Radio is often the onlyworking
+                                    event, Amateur Radio is often the only working
                                     form of communication still available as storms,
                                     floods, fires and other disasters can quickly take
                                      down the public communication infrastructure
@@ -112,18 +112,25 @@
                             <div class="coming__events__panel">
                                 <div class="coming__events__heading" >Upcoming Events:</div>
                                 <div class="coming__events_content">
-                                    Row 2</br>
-                                    Row 2</br>
-                                    Row 2</br>
-                                    Row 2</br>
-                                    Row 2</br>
+<!---                                   {% for comingevent in comingevents%}
+                                        {{ comingevent.start.dateTime }}
+                                        {{ comingevent.summary }}</br></br>
+                                    {% endfor %}
+-->
 
+                                    <iframe src="https://calendar.google.com/calendar/embed?title=K8QIK%20Events%20Calendar&amp;mode=AGENDA&showTitle=0&amp;height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&amp;color=%23182C57&amp;ctz=America%2FNew_York" style="border-width:0;" width="100%" height="300" frameborder="0" scrolling="no">
+                                    </iframe>
+                                    <div>
+                                        <a href="https://calendar.google.com/calendar/embed?src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&ctz=America/New_York"
+                                        style="text-align: center;" target="_blank">[Full Sized Calendar]
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <div class="center__questions__panel">
                             <div class="question__container">
-                                <div class="question__card">
+                                <div class="tech__question__card">
                                     <div class="question__card__heading">Technician</div>
                                     <div class="question__card__content">
                                             {{randomtech.question}}</br></br>
@@ -159,7 +166,7 @@
 
                                     </div>
                                 </div>
-                                <div class="question__card">
+                                <div class="general__question__card">
                                     <div class="question__card__heading">General</div>
                                     <div class="question__card__content" >
                                             {{randomgeneral.question}}</br></br>
@@ -193,7 +200,7 @@
                                             {% endif %}
                                     </div>
                                 </div>
-                                <div class="question__card">
+                                <div class="extra__question__card">
                                     <div class="question__card__heading">Extra</div>
                                     <div class="question__card__content" >
                                             {{randomextra.question}}</br></br>
@@ -252,22 +259,24 @@
                         </div>
                         <div class=<"main__right__swapmeet">
                             <div class="swap__meet__panel">
-                                <div class="swap__meet__heading">Swap Meet</div>
+                                <div class="swap__meet__heading" >Swap Meet</div>
                                 <div class="swap__meet__content">
                                     <div id="myCarousel" class="carousel slide carousel-fade align-items-center" data-ride="carousel" data-interfal="800" data-pause="false" data-bs-wrap="true">
                                         <div class="carousel-inner " data-interfal="500" data-pause="false" data-wrap="true">
                                             {% for swapitem in swapitems %}
                                                 <div class="carousel-item {% if forloop.counter == 1  %}active{% endif %} ">
-                                                    <div class="col text-center" >
+                                                    <div style="image__center" >
                                                         <a href=' {{ swapitem.image.url }}'>
                                                             <img src = "{% thumbnail swapitem.image 150x0 %}" class="image-detail d-none d-md-block "  alt="Slide {{forloop.counter}} ">
                                                         </a>
-                                                    </div>
-                                                    <p style="text-center">
+
+                                                        <p class="text-center">
                                                         Asking Price: $ {{ swapitem.asking_price }}
-                                                    </p>
+                                                        </p>
+                                                    </div>
                                                     <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="{% url 'view_item' swapitem.id %}">{{ swapitem.item_name }}</a></div>
                                                     </p>
+
                                                 </div>
                                             {% endfor %}
                                         </div>
@@ -275,6 +284,8 @@
                                 </div>
                             </div>
                         </div>
+
+<!--  The included code would display the google calendar in the right panel
                         <div class="calander__panel">
                             <div class="calendar__panel__heading">Club Calendar</div>
                             <div class="calendar__panel__content">
@@ -287,6 +298,9 @@
                                 </div>
                             </div>
                         </div>
+-->
+
+
                     </div>
                 </div>
             </div>

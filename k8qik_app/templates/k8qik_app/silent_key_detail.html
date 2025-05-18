@@ -5,11 +5,26 @@ Silent Key
 {% endblock %}
 {% block content %}
 
-<h2>  {{ silentkeys.name }} {{ silentkeys.passed_date}}</h2>
+{% load thumbnail %}
 
-  <img  src="/static/images/sk/{{ silentkeys.image_name }}" alt="" style=" float: left; height: 205px; display:block; margin-left: 10px; margin-right: 20px; margin-top: 10px"/>
+<head>
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
+    </script>
+    <link rel="stylesheet" href="/static/css/global.css" />
+</head>
+<div class="container">
+  <h2>  {{ silentkeys.name }} {{ silentkeys.passed_date}}</h2>
+  <div>
+
+    <a href=' {{ silentkeys.image_name.url }}'>
+      <img src = "{% thumbnail silentkeys.image_name 150x0 %}" class="image-detail d-none d-md-block"  alt="Slide ">
+    </a>
+  </div>
 
 
 {{ silentkeys.narrative}}
-
+</div>
 {% endblock content%}

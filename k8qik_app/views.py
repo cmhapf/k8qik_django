@@ -16,6 +16,21 @@ from django.views.decorators.csrf import csrf_exempt
 from google.oauth2 import id_token
 from google.auth.transport import requests
 
+#############################
+# Google Calenader
+############################
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+
+import pytz
+from pathlib import Path
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
 # Import forms
 from .forms import (
     MemberForm,
@@ -51,48 +66,81 @@ def home(request):
   events = Event.objects.all()
   swapitems = SwapMeet.objects.all()
   techquestions = TechQuestions.objects.all().order_by('?')[:1]
-  randomtech = choice(techquestions)
+  if techquestions:
+    randomtech = choice(techquestions)
+  else:
+    randomtech = ""
+
   generalquestions = GeneralQuestions.objects.all().order_by('?')[:1]
-  randomgeneral = choice(generalquestions)
+  if generalquestions:
+    randomgeneral = choice(generalquestions)
+  else:
+    randomgeneral =""
   extraquestions = ExtraQuestions.objects.all().order_by('?')[:1]
-  randomextra = choice(extraquestions)
-  return render(request, 'k8qik_app/home.html', {"events":events, 'swapitems':swapitems, 'randomtech':randomtech, 'randomgeneral':randomgeneral, 'randomextra':randomextra})
+  if extraquestions:
+    randomextra = choice(extraquestions)
+  else:
+    randomextra = ""
+#  comingevents = fetch_events(request)  # uncomment this to fetch items from Google Calendar
+  comingevents = ["summary:none"]
+  return render(request, 'k8qik_app/home.html', {"events":events, 'swapitems':swapitems, 'randomtech':randomtech, 'randomgeneral':randomgeneral, 'randomextra':randomextra, "comingevents":comingevents})
 
-###############################################################
-#
-# User Authentication
-#
-###############################################################
+def fetch_events(request):
 
+    creds = None
+    # The file token.json stores the user's access and refresh tokens, and is
+    # created automatically when the authorization flow completes for the first
+    # time.
+    if os.path.exists('token.json'):
+        creds = Credentials.from_authorized_user_file('token.json', SCOPES)
+    # If there are no (valid) credentials available, let the user log in.
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file(
+                "credentials.json", SCOPES
+             )
+            creds = flow.run_local_server(port=0)
+        # Save the credentials for the next run
+        with open('token.json', 'w') as token:
+            token.write(creds.to_json())
 
+########################################### test retrieval to print
 
-##############################
-# Signin with Google
-##############################
-@csrf_exempt
-def sign_in(request):
-    return render(request, 'sign_in.html')
+#    try:
+        service = build("calendar", "v3", credentials=creds)
 
-@csrf_exempt
-def auth_receiver(request):
-    """
-    Google calls this URL after the user has signed in with their Google account.
-    """
-    print('Inside')
-    token = request.POST['credential']
-
-    try:
-        user_data = id_token.verify_oauth2_token(
-            token, requests.Request(), os.environ['GOOGLE_OAUTH_CLIENT_ID']
+        # Call the Calendar API
+        now = datetime.datetime.now(tz=datetime.timezone.utc).isoformat()
+#        print("Getting the upcoming 10 events")
+        events_result = (
+            service.events()
+            .list(
+                calendarId="011moh59m2hrgf6cdia5m75hho@group.calendar.google.com",
+                timeMin=now,
+                maxResults=10,
+                singleEvents=True,
+                orderBy="startTime",
+            )
+            .execute()
         )
-    except ValueError:
-        return HttpResponse(status=403)
+#        print("after events_result")
+        events = events_result.get("items", [])
+        if not events:
+            print("No upcoming events found.")
+            return
 
-    # In a real app, I'd also save any new user here to the database.
-    # You could also authenticate the user here using the details from Google (https:/docs.djangoproject.com/en/4.2/topics/auth/default/#how-to-log-a-user-in)
-    request.session['user_data'] = user_data
+        # Prints the start and name of the next 10 events
+        for event in events:
+            start = event["start"].get("dateTime", event["start"].get("date"))
 
-    return redirect('sign_in')
+            print(start, event["summary"])
+    return (events)
+
+
+
+
 
 ######################################
 # Club Info Menu
@@ -352,33 +400,33 @@ def membership_load(request):
                     if user:
                         messages.error(request, str(row['Call']) + ' already on file.')
                     else:
-                        user=User.objects.create(
+                        if row['Share'] == 'Y':
+                          user=User.objects.create(
                             username = row['Call'],
                             password = ("K8QIK" + str(row['Call'])),
-                        )
-                        user.first_name = row['First']
-                        user.last_name = row['Last']
-                        user.email = row['E-mail']
-                        user.active = True
-                        user.save()
+                          )
+                          user.first_name = row['First']
+                          user.last_name = row['Last']
+                          user.email = row['E-mail address']
+                          user.active = True
+                          user.save()
 
-                        member=Member.objects.create(
-                            user_id = user.pk,
-                            address1 = row['Address1'],
-                            address2 = row['Address2'],
-                            city = row['City'],
-                            state = row['State'],
-                            zip_code = row['Zip'],
-                            home_phone = row['HomePhone'],
-                            cell_phone = row['CellPhone'],
-                            position = '',
-                            ve = False
+                          member=Member.objects.create(
+                              user_id = user.pk,
+                              address1 = row['Address'],
 
-                        )
-                        messages.success(request, 'Record created for ' + str(row['Call']) )
+                              city = row['City, State, Zip'],
+#                              state = row['State'],
+#                              zip_code = row['Zip'],
+                              home_phone = row['Hm. Phone'],
+                              cell_phone = row['Cell Phone'],
+                              position = '',
+                              ve = False
+                            )
+                          messages.success(request, 'Record created for ' + str(row['Call']) )
                 return render(request, 'k8qik_app/home.html' , {})
             else:
-                messages.error(request, "File is not a json")
+                messages.error(request, "File is not a csv")
                 return render(request, "k8qik_app/membership_load.html", {"form": form})
     else:
         form=LoadMembershipForm()

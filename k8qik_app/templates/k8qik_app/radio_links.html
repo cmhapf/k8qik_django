@@ -25,7 +25,7 @@
         <ul>
             {% for link in links %}
                 {% if link.classification  == 'Government/Regulatory' %}
-                    <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                    <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                 {% endif %}
             {% endfor %}
         </ul>
@@ -33,7 +33,7 @@
         <ul>
             {% for link in links %}
                 {% if link.classification == 'Ham Radio Software' %}
-                    <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                    <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                 {% endif %}
             {% endfor %}
         </ul>
@@ -41,7 +41,7 @@
         <ul>
             {% for link in links %}
                 {% if link.classification == 'Maker / Builders' %}
-                    <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                    <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                 {% endif %}
             {% endfor %}
         </ul>
@@ -49,7 +49,7 @@
         <ul>
             {% for link in links %}
                 {% if link.classification == 'Ham Radio Groups' %}
-                    <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                    <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                 {% endif %}
             {% endfor %}
         </ul>
@@ -57,7 +57,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'Publications' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
@@ -66,7 +66,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'Weather' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
@@ -78,7 +78,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'American Radio Relay League (ARRL)' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
@@ -87,7 +87,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'Safety' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
@@ -96,7 +96,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'Morse Code' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
@@ -105,7 +105,7 @@
                    <ul>
                         {% for link in links %}
                             {% if link.classification == 'SDR Hardware / Software' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                    </ul>
@@ -114,7 +114,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'Specialty Ham Links' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
@@ -123,7 +123,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'Dealers / Maufacturers' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
@@ -132,7 +132,7 @@
                     <ul>
                         {% for link in links %}
                             {% if link.classification == 'Suggested by Site Users' %}
-                                <li><a href="http://{{ link.link_url }}"> {{ link.description }}</a>
+                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
                             {% endif %}
                         {% endfor %}
                     </ul>
