@@ -1,0 +1,165 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}LAFCARC Contact Us{% endblock %}
+{% block content%}
+
+
+<div id="content" class="row" id="cols-of-content">
+    <div class="col-sm-2" id="left-col"><!-- Left Col -->
+
+    </div><!-- End Left Col -->
+        <div class="col-sm-8" id="center-content"><!-- Center Content -->
+            <h2>Contact Us</h2>
+            <h3>Officers</h3>
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:president@k8qik.org">President</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'President' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a  href="mailto:vice_president@k8qik.org">Vice President</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Vice-President' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:secretary@k8qik.org">Secretary</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Secretary' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:treasurer@k8qik.org">Treasurer</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Treasurer' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:activities@k8qik.org">Activities Manager</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Activities Manage' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td  class='col-md-6'>
+                            <a href="mailto:trustee@k8qik.org">Trustee</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Trustee' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+
+                            {% endfor %}
+                            John G Hilliard - W8OF
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>Commitee Members</h3>
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:ve_testing@k8qik.org">ARRL Volunteer Exam Coordinator</a>
+                        </td>
+                        <td
+                            class='col-md-6'>
+                                Walter Callahan - W8ALT
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:training@k8qik.org">ARRL Registered Licensed Instructor</a>
+                        </td>
+                        <td>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Instructor' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:editor@k8qik.org">Ragchewer Editor</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Editor' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:station_engineer@k8qik.org">Station Engineer</a>
+                        </td>
+                        <td class='col-md-6'>
+                            John Hillard – W8OF
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:pr_coordinator@k8qik.org">Public Relations Coordinator</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Public Relations Coordinator' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='col-md-6'>
+                            <a href="mailto:webmaster@k8qik.org">Webmaster</a>
+                        </td>
+                        <td class='col-md-6'>
+                            {% for mem in mem %}
+                                {% if mem.position == 'Webmaster' %}
+                                    {{mem.user.first_name }} {{mem.user.last_name}} - {{mem.user.username}}
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+</div>
+
+
+{% endblock content %}

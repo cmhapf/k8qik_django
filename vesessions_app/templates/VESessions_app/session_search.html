@@ -1,0 +1,17 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %} Home {% endblock title %}
+{% block content %}
+
+<div >
+  <h2>List Search Results</h2>
+</div>
+<div>
+  {% if session %}
+    {% for s in session %}
+    <li>  <a href="{% url 'session_retrieve' s.id %}">{{ s.dateTime }} </a></li>
+    {% endfor %}
+  {% else %}
+    <li> No Sessions on file for input {{ searched }}</li>
+  {% endif %}
+</div>
+{% endblock content %}

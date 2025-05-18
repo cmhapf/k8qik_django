@@ -59,5 +59,6 @@ EXPOSE 8000
 # Make entry file executable
 RUN chmod +x /app/entrypoint.prod.sh
 
+
 # Start the application using Gunicorn
 CMD ["/app/entrypoint.prod.sh"]

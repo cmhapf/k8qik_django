@@ -1,0 +1,25 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+Rag Chewers
+{% endblock %}
+{% block content %}
+
+<div>
+<h1> Rag Chewers</h1>
+</div>
+<div class="content">
+<ul>
+  {% for object in object_list %}
+    <div>
+      <li>  <a href="{% url 'ragchewer_detail' object.id %}">{{ object.date }}  </a></li>
+
+    </div>
+  {% empty %}
+    <li> No Rag Chewers on file yet.</li>
+  {% endfor %}
+    </br>
+  {% include "pagination.html" with page=page_obj %}
+</ul>
+</div>
+
+{% endblock content %}

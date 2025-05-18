@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
+{% load allauth %}
 <head>
 
 
@@ -30,49 +30,55 @@
 	    <div class="col-sm-12 panel" id="content">
         <div class="row" id="header-container">
           <div class="col-12">
-            <div id="bkheader" style="min-height: 225px">
-              <img  src="/static/images/new-logo-204x204.png" style=" float: left; height: 205px; display:block; margin-left: 10px; margin-right: 20px; margin-top: 10px"/>
-	              <div class="hidden-xs">
-                  <span style="-webkit-text-stroke:1px black; font-family: sans-serif; font-size: 30pt; color: #FFFFFF; font-weight: bold">K8QIK</span>
-                  <div style="-webkit-text-stroke:1px black; font-family: sans-serif; font-size: 25pt; color: #FFFFFF; font-weight: bold">The Lancaster and Fairfield County
-									</div>
-                  <span style="-webkit-text-stroke:1px black; font-family: sans-serif; font-size: 30pt; color: #FFFFFF; font-weight: bold">Amateur Radio Club</span>
-                  <div style="font-family: sans-serif; font-size: 16pt; color: #4b5dab; font-weight: bold">
-                    The &ldquo;Voice&rdquo; of Amateur Radio in Fairfield County
-                  </div>
-									<div style="font-style: italic; font-family: sans-serif; font-size: 14pt; color:rgb(17, 17, 19);">Fairfield County&rsquo;s Ham Radio Club Since 1959</div>
-                </div><!-- End Hidden xs-->
+            <div id="bkheader" style="min-height: 250px">
+              <img  src="/static/images/new-logo-204x204.png" style=" float: left; height: 225px; display:block; margin-left: 10px; margin-right: 20px; margin-top: 10px"/>
+	            <div class="hidden-xs">
+                <span style="-webkit-text-stroke:1px black; font-family: sans-serif; font-size: 30pt; color: #FFFFFF; font-weight: bold">K8QIK</span>
+                <div style="-webkit-text-stroke:1px black; font-family: sans-serif; font-size: 25pt; color: #FFFFFF; font-weight: bold">
+									The Lancaster and Fairfield County
+								</div>
+								<div style="-webkit-text-stroke:1px black; font-family: sans-serif; font-size: 28pt; color: #FFFFFF; font-weight: bold">
+									<span>Amateur Radio Club</span>
+								</div>
+                 <div style="font-family: sans-serif; font-size: 16pt; color: #4b5dab; font-weight: bold">
+                  The &ldquo;Voice&rdquo; of Amateur Radio in Fairfield County
+                </div>
+								<p style="font-style: italic">
+									Fairfield County&rsquo;s Ham Radio Club Since 1959
+								</p>
+
+              </div><!-- End Hidden xs-->
             </div><!-- End BK header-->
-
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-
-
           </div><!-- End Main Header -->
         </div><!-- End Header Container -->
 
 				{% include "k8qik_app/navbar.html" %}
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
 
 				<div class="container-fluid">
 					<hr class="rounded">
+					{% block content %}
 
-					{% block content %} {% endblock %}
+					{% endblock content%}
+					<hr class="rounded">
 				</div>
 
 				<footer>
+
 					<div class="container-fluid" id="footer">
 						<div class="row-fluid">
 							<div class="col-sm-12 panel" id="content">
 								<div class="row" id="thefooter">
 									<div id="bkheader" style="min-height: 75px">
 										<div
-											style="font-family: sans-serif; font-size: 12pt; color: #169446; font-weight: bold; text-align: center">
+											style="font-family: sans-serif; font-size: 12pt; color:rgb(210, 235, 220); font-weight: bold; text-align: center">
 											<p></p>
 											If you have any questions or comments, please contact our
 											<a href="emailto:webmaster@k8qik.org">webmaster@k8qik.org

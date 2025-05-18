@@ -1,0 +1,58 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}LAFCARC Event{% endblock %}
+{% block content%}
+
+{% load thumbnail %}
+
+<head>
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
+    </script>
+    <link rel="stylesheet" href="/static/css/global.css" />
+</head>
+<div class="container">
+<h2> Event: {{ event.name }} Date: {{ event.event_date }} </h2>
+<p> {{ event.description }}</p>
+	<hr class="rounded">
+<div class="container container-fluid">
+    <div class="row">
+        <div id="myCarousel" class="carousel slide carousel-fade" data-ride="carousel" data-interfal="800" data-pause="false" data-bs-wrap="true">
+            <div class="carousel-indicators">
+                {% for photo in photos %}
+                    <button type="button" data-bs-target="#carouselSlide" data-bs-slide-to="{{forloop.counter}}"
+                        {% if forloop.counter == 1 %}
+                            class="active"
+                        {% endif %}
+                        aria-current="true" aria-label="Slide {{forloop.counter}}">
+                    </button>
+                {% endfor %}
+            </div>
+
+            <div class="carousel-inner" data-interfal="500" data-pause="false" data-wrap="true">
+                {% for photo in photos %}
+                    <div class="carousel-item {% if forloop.counter == 1  %}active{% endif %} ">
+                        <div class="col-12">
+                        <a href=' {{ photo.photo.url }}'>
+                            <img src = "{% thumbnail photo.photo 800x0 %}" class="image-detail d-none d-md-block"  alt="Slide {{forloop.counter}}">
+                        </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button class="carousel-control-prev " type="button" data-target="#myCarousel" data-slide="prev" >
+                <span class="carousel-control-prev-icon" aria-hidden="true" </span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-target="#myCarousel" data-slide="next">
+                <a class="carousel-control-next-icon" aria-hidden="true" "></a>
+                <a class="visually-hidden">Next</a>
+            </button>
+        </div>
+    </div>
+</div>
+</div>
+
+{% endblock content%}

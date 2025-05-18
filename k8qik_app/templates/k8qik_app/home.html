@@ -2,216 +2,526 @@
 {% block title %}LAFCARC Home{% endblock %}
 {% block content %}
 
+{% load static %}
+{% load thumbnail %}
 
-            <div
-                class="row"
-                id="cols-of-content">
-                <div
-                    class="col-sm-2"
-                    id="left-col"><!-- Left Col -->
-                    <a
-                        href="https://www.youtube.com/@thelancasterandfairfieldco490"
-                        target="_blank"
-                        title="K8QIK YouTube Channel">
-                        <img
-                            style="display: block;"
-                            src="/static/images/youtube.png"
-                            alt="K8QIK YouTube Channel"
-                            width="90"
-                            height="90" border="0"/>
-                        </img>
-                    </a>
+<head>
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
+    </script>
+    <link rel="stylesheet" href="/static/css/global.css" />
 
-                    <a
-                        target="_blank"
-                        title="K8QIK Ham Shack Display"
-                        href="https://k8qik.org/Ham_Shack_Image">Ham Shack Display
+</head>
 
-                    </a>
-                    <br /><br />
-                    <a
-                        href="http://www.hamqsl.com/solar.html"
-                        title="Click to add Solar-Terrestrial Data to your website!"
-                        target="_blank"><img
-                        src="http://www.hamqsl.com/solarvhf.php" alt="Solar Data"
-                    </a>
-                    <br /><br />
-                    <a
-                        target="_blank"
-                        title="Weather Underground"
-                        href="https://www.wunderground.com/weather/us/oh/lancaster/KOHLANCA3">Weather Underground
-                    </a>
-                    <br /><br />
-                </div><!-- End Left Col -->
-                <div
-                  class="col-sm-8"
-                  id="center-content"><!-- Center Content -->
-                    <div class="row" id="row1">
-                        <div class="col-sm-4">
-                          <div class="panel panel-other" id="googleCalendar">
-                            <div class="panel-heading other-header" style="text-align: center;">Event Calendar</div>
-                            <div class="panel-body panel-other" style="text-align: center;">
-                              <iframe src="https://calendar.google.com/calendar/embed?title=K8QIK%20Events%20Calendar&amp;mode=AGENDA&showTitle=0&amp;height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&amp;color=%23182C57&amp;ctz=America%2FNew_York" style="border-width:0;" width="100%" height="420" frameborder="0" scrolling="no"></iframe>
-                              <div><a href="https://calendar.google.com/calendar/embed?src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&ctz=America/New_York" style="text-align: center;" target="_blank">[Full Sized Calendar] </a></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                        class="col-sm-4">
-                        <div class="panel panel-other" id="clubActivities">
-                            <div class="panel-heading other-header" style="text-align: center;">Club Activities</div>
-                            <div class="panel-body panel-other">
-                              <ul>
-                                <p>
-                                    <h4>Club Meetings</h4>
-                                    First Thursday each month, 7:00 pm.
-                                    EMA Building
-                                    <br>240 Baldwin Dr.,<br>
-                                   Lancaster, Ohio 43130.
-                                </p>
-                                <p>
-                                 <h4>Weekly Monday Net</h4>
-                                    9:00 PM<br>
-                                   147.030 &nbsp;&nbsp;Tone 71.9 <br>
-                                    Ham Newsline: 8:00 PM
-                                </p>
-                                <p>
-                                    <h4>Radio Nights</h4>
-                                    See Events Calendar
-                                </p>
-                                <p>
-                                    <h4>Monday Morning Breakfast Net</h4>
-                                    9:00 am on 147.030  &nbsp;&nbsp;Tone 71.9
-                               </p>
-                               </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="col-sm-4">
+	<!-- Main Container    -->
+	<section class="main>">
+			<div class="main__container">
+				<div class="main__left">
+					<div class="main__left__container">
 
-                            <div class="panel panel-default">
-                                <div class="panel-heading freq-header" style="text-align: center;">Club Repeater Frequency and Tones</div>
-                                <div class="panel-body freq-body">
-                                    <ul style="font-size: 15px;">
-                                        <li>146.700 - MHZ CTCSS 94.8 Hz (FM Analog)</li>
-                                        <li>147.030+ MHz CTCSS 71.9 Hz (FM Analog)</li>
-                                        <li>443.875+ MHz CTCSS 71.9 Hz (FM Analog, C4FM Digital & Wires-X Enabled)</li>
-                                        <li>53.09 - MHz CTCSS 71.9 Hz (FM Analog)</li>
+						<div class="main__left__activities">
+							<div class="activities__panel">
+								<div class="activities__panel__heading">Club Activities</div>
+								<div class="activities__panel__content">
+                                    <ul>
+                                        <h4>Club Meetings</h4>
+                                        First Thursday each month, 7:00 pm.</br>
+                                        EMA Building</br>
+                                        240 Baldwin Dr.<br>
+                                        Lancaster, Ohio 43130.
+                                        </p>
+                                        <p>
+                                        <h4>Weekly Monday Nets</h4>
+                                        9:00 am Breakfast Net 147.03 </br>
+                                        7:00 pm ARES Weather Spotter 146.70 </br>
+                                        8:00 PM Radio Newsline 147.030 <br>
+                                        9:00 PM Club Net 147.030 <br>
+                                    </ul>
+								</div>
+							</div>
+						</div>
+						<div class="main__left__freq">
+							<div class="freq__panel">
+								<div class="freq__panel__heading">Club Repeaters</div>
+								<div class="freq__panel_content">
+									<ul>
+                                        <li>146.700 - MHZ CTCSS 94.8 Hz </br>(FM Analog)</li>
+                                        <li>147.030 + MHz CTCSS 71.9 Hz </br>(FM Analog)</li>
+                                        <li>443.875 + MHz CTCSS 71.9 Hz </br>(FM Analog, C4FM Digital)</li>
+                                        <li>443.300 + MHZ (C4FM Digital Ohio Link)</li>
                                         <li>147.555 MHz Simplex</li>
                                         <li>146.520 MHz Simplex</li>
-                                        <li>Via EchoLink K8QIK-R NODE:405426 (147.030 Repeater)&nbsp;<a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1" target="_blank">NODE STATUS</a></li>
-                                        <li>Via EchoLink K8QIK-L &nbsp;NODE:526398 (146.700 Repeater)&nbsp;<a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1" target="_blank">NODE STATUS</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                    </div>
+                                        <li>Via EchoLink K8QIK-R NODE:405426 </br> (147.030 Repeater)&nbsp;
+                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
+                                target="_blank">NODE STATUS</a>
+                                        </li>
+                                        <li>Via EchoLink K8QIK-L NODE:526398 </br> (146.700 Repeater)&nbsp;
+                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
+                                target="_blank">NODE STATUS</a>
+                                        </li>
+                	                </ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
-
-                    </div>
-                </div><!-- End Row 1 -->
-                <div
-                    class="row"
-                    id="row2">
-                    <div
-                        class="col-sm-4">
-                            <div
-                                style="clear: both;"
-                                class="panel panel-other">
-                                <div
-                                    class="panel-heading other-header""
-                                    style="text-align: center;">Assembling a Raspberry Pi and Interfacing a Transceiver
-                                </div>
-                                <div
-                                    class="panel-body">
-                                    <ul>
-                                        <a
-                                            href="/static/pdf/RaspberryPiAssembly.pdf"
-                                            target="_blank">Check out
-                                        </a> this practical document on assembling and interfacing a Raspberry Pi to a Transceiver.
-                                      </ul>
-                                      </div>
-                            </div>
-                       </div>
-                        <div
-                            class="col-sm-4">
-                            <div
-                                style="clear: both;"
-                                class="panel panel-other">
-                                <div
-                                    class="panel-heading other-header""
-                                    style="text-align: center;">New Photos of Waterworks Hill Equipment
-                                </div>
-                                <div
-                                    class="panel-body">
-                                    <ul></ul>
-                                    <a
-                                        href="/radio_ops/equipment"
-                                        target="_blank">Click here
-                                    </a> to view new photos of the equipment on Waterworks Hill.
-                                  </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div> <!-- End Row 2 -->
-                <div
-                    class="row"
-                    id="row3">
-                    <div
-                        class="col-sm-12">
-                        &nbsp;
-                    </div>
-                </div><!-- End Row 3 -->
-                <div
-                    class="row"
-                    id="row4">
-                    <div
-                        class="col-sm-12">
-                        <div
-                            class="panel panel-other">
-                            <div
-                                class="panel-heading other-header"
-                                >What is our hobby?
-                            </div>
-                            <div
-                                class="panel-body">
-                                <ul>
-                                    <p>
-                                        Amateur Radio (ham radio) is a popular hobby and service that brings people, electronics and communication together. People use ham radio to talk across town, around the world, or even into space, all without the Internet or cell phones.  It's fun, social, educational, and can be a lifeline during times of need.
+				<div class="main__center">
+				    <div class="main__center__container">
+                        <div class="center__intro__panel">
+                            <div class="intro__panel">
+                                <div class="intro__panel__heading" >Who we</div>
+                                <div class="intro__panel__content">
+                                    Our club is a diverse group of men, women and
+                                    youth interested in electronics and radio
+                                    communications. Joining an amateur radio club
+                                    offers you:</p>
+                                    <li>Instruction and tutoring</li>
+                                    <li>Additional advanced training</li>
+                                    <li>Work on electronic DIY projects</li>
+                                    <li>Access to club radio equipment which offers an opportunity for hands-on” experience.</li></p>
+                                    Hams provide Emergency Communications on a
+                                    volunteer basis during times of local and national
+                                    disasters. Amateur Radio Operators (Hams)
+                                    volunteer their communications skills to Police,
+                                    Fire and other Local, State and Federal agencies
+                                    during these times of emergency. During such an
+                                    event, Amateur Radio is often the only working
+                                    form of communication still available as storms,
+                                    floods, fires and other disasters can quickly take
+                                     down the public communication infrastructure
+                                    such as cell phones, home phones and the
+                                    internet.
                                     </p>
-                                    </ul>
+                                    With their emergency power supplies, such as
+                                    batteries, solar panels and generators, amateur
+                                    radio operators can get on the air and provide fast
+                                    and reliable communications in almost any condition.
+                                    <a href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >(More Info)</a>
+
+                                        <a href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >
+                                            <p class="blink"> Join us!</p></a>
+
+                                    </p>
+                                </div>
                             </div>
-
-
                         </div>
-                        <br>
+                        <div class="center__coming__events">
+                            <div class="coming__events__panel">
+                                <div class="coming__events__heading" >Upcoming Events:</div>
+                                <div class="coming__events_content">
+<!---                                   {% for comingevent in comingevents%}
+                                        {{ comingevent.start.dateTime }}
+                                        {{ comingevent.summary }}</br></br>
+                                    {% endfor %}
+-->
+
+                                    <iframe src="https://calendar.google.com/calendar/embed?title=K8QIK%20Events%20Calendar&amp;mode=AGENDA&showTitle=0&amp;height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&amp;color=%23182C57&amp;ctz=America%2FNew_York" style="border-width:0;" width="100%" height="300" frameborder="0" scrolling="no">
+                                    </iframe>
+                                    <div>
+                                        <a href="https://calendar.google.com/calendar/embed?src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&ctz=America/New_York"
+                                        style="text-align: center;" target="_blank">[Full Sized Calendar]
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="center__questions__panel">
+                            <div class="question__container">
+                                <div class="tech__question__card">
+                                    <div class="question__card__heading">Technician</div>
+                                    <div class="question__card__content">
+                                            {{randomtech.question}}</br></br>
+                                            {% if randomtech.correct == 0 %}
+
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">A.</button>
+                                                {{ randomtech.a }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">A.</button>
+                                                {{ randomtech.a }} </br>
+                                            {% endif %}
+                                            {% if randomtech.correct == 1 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">B.</button>
+                                                {{ randomtech.b }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">B.</button>
+                                                {{ randomtech.b }} </br>
+                                            {% endif %}
+                                            {% if randomtech.correct == 2 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">C.</button>
+                                                {{ randomtech.c }} </br>
+                                            {% else %}
+                                                <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">C.</button>
+                                                {{ randomtech.c }} </br>
+                                            {% endif %}
+                                            {% if randomtech.correct == 3 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">D.</button>
+                                                {{ randomtech.d }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">D.</button>
+                                                {{ randomtech.d }} </br>
+                                            {% endif %}
+
+                                    </div>
+                                </div>
+                                <div class="general__question__card">
+                                    <div class="question__card__heading">General</div>
+                                    <div class="question__card__content" >
+                                            {{randomgeneral.question}}</br></br>
+                                            {% if randomgeneral.correct == 0 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">A.</button>
+                                                {{ randomgeneral.a }} </br>
+                                            {% else %}
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">A.</button>
+                                            {{ randomgeneral.a }} </br>
+                                            {% endif %}
+                                            {% if randomgeneral.correct == 1 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">B.</button>
+                                                {{ randomgeneral.b }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">B.</button>
+                                                {{ randomgeneral.b }} </br>
+                                            {% endif %}
+                                            {% if randomgeneral.correct == 2 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">C.</button>
+                                                {{ randomgeneral.c }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">C.</button>
+                                                {{ randomgeneral.c }} </br>
+                                            {% endif %}
+                                            {% if randomgeneral.correct == 3 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">D.</button>
+                                                {{ randomgeneral.d }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">D.</button>
+                                                {{ randomgeneral.d }} </br>
+                                            {% endif %}
+                                    </div>
+                                </div>
+                                <div class="extra__question__card">
+                                    <div class="question__card__heading">Extra</div>
+                                    <div class="question__card__content" >
+                                            {{randomextra.question}}</br></br>
+                                            {% if randomextra.correct == 0 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">A.</button>
+                                                {{ randomextra.a }}</br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">A.</button>
+                                                {{ randomextra.a }} </br>
+                                            {% endif %}
+                                            {% if randomextra.correct == 1 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">B.</button>
+                                                {{ randomextra.b }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">B.</button>
+                                                {{ randomextra.b }} </br>
+                                            {% endif %}
+                                            {% if randomextra.correct == 2 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">C.</button>
+                                                {{ randomextra.c }} </br>
+                                            {% else %}
+                                                <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">C.</button>
+                                                {{ randomextra.c }} </br>
+                                            {% endif %}
+                                            {% if randomextra.correct == 3 %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">D.</button>
+                                                {{ randomextra.d }} </br>
+                                            {% else %}
+                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">D.</button>
+                                                {{ randomextra.d }} </br>
+                                            {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="panel panel-default">
-                        <div class="panel-heading freq-header" style="text-align: center;">Special Annoncement - We are 65 years old!</div>
-                                <div class="panel-body panel-other" style="text-align: center;">
+                </div>
+        		<div class="main__right">
+                    <div class="main__right_container">
+                        <div class="right__recent_events">
+                            <div class="recent__events__panel">
+                                <div class="recent_events_heading">Recent Events</div>
+                                <div class="recent__events_content">
                                     <ul>
-                                        <p>
-                                            To be held at the Fairfield County EMA Classroom
-                                            located at 240 Baldwin Drive in Lancaster, Ohio
-                                        </p>
-                                        <p></p>
-                                            Dates of traing are:
-                                        </p>
-                                        <p>
-                                            April 7 - 11, 2025, from 6pm - 9pm each night.
-                                        </p>
-                                        <br>
-                                        If interested, please call or text Tim Lentz, KD8QCA @ (740)684-2787 or email; donho5284@hotmail.com</p>
-                                        <p></p>
-                                        <p>You must be registered to participate.  Study guides are no charge but there are some licensing and processing fees for the test portion.  Please ask!</p>
+                                        {% for event in events %}
+                                            <div>
+                                                <li>  <a href="{% url 'event_detail' event.id %}">{{ event.event_date}} </a></li>
+                                                {{ event.name }}
+                                            </div>
+                                        {% empty %}
+                                            <li> No Events on file yet.</li>
+                                        {% endfor %}
                                     </ul>
                                 </div>
-                             </div>
+                            </div>
+                        </div>
+                        <div class=<"main__right__swapmeet">
+                            <div class="swap__meet__panel">
+                                <div class="swap__meet__heading" >Swap Meet</div>
+                                <div class="swap__meet__content">
+                                    <div id="myCarousel" class="carousel slide carousel-fade align-items-center" data-ride="carousel" data-interfal="800" data-pause="false" data-bs-wrap="true">
+                                        <div class="carousel-inner " data-interfal="500" data-pause="false" data-wrap="true">
+                                            {% for swapitem in swapitems %}
+                                                <div class="carousel-item {% if forloop.counter == 1  %}active{% endif %} ">
+                                                    <div style="image__center" >
+                                                        <a href=' {{ swapitem.image.url }}'>
+                                                            <img src = "{% thumbnail swapitem.image 150x0 %}" class="image-detail d-none d-md-block "  alt="Slide {{forloop.counter}} ">
+                                                        </a>
+
+                                                        <p class="text-center">
+                                                        Asking Price: $ {{ swapitem.asking_price }}
+                                                        </p>
+                                                    </div>
+                                                    <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="{% url 'view_item' swapitem.id %}">{{ swapitem.item_name }}</a></div>
+                                                    </p>
+
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                </div><!-- End Center Content -->
+<!--  The included code would display the google calendar in the right panel
+                        <div class="calander__panel">
+                            <div class="calendar__panel__heading">Club Calendar</div>
+                            <div class="calendar__panel__content">
+                                <iframe src="https://calendar.google.com/calendar/embed?title=K8QIK%20Events%20Calendar&amp;mode=AGENDA&showTitle=0&amp;height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&amp;color=%23182C57&amp;ctz=America%2FNew_York" style="border-width:0;" width="100%" height="420" frameborder="0" scrolling="no">
+                                </iframe>
+                                <div>
+                                    <a href="https://calendar.google.com/calendar/embed?src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&ctz=America/New_York"
+                                        style="text-align: center;" target="_blank">[Full Sized Calendar]
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+-->
 
 
-{% endblock content %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Technician Correct Modal -->
+<div class="modal fade" id="techcorrectModal" tabindex="-1" aria-labelledby="techcorrectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="techkcorrectModalLabel">Technician Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {{randomtech.question}}
+                <ol type="A">
+                    <li> {{ randomtech.a}}</li>
+                    <li> {{ randomtech.b}}</li>
+                    <li> {{ randomtech.c}}</li>
+                    <li> {{ randomtech.d}}</li>
+                </ol>
+                <p class="text-success"> You are correct!</p>
+                </p>The correct answer is:
+                    {% if randomtech.correct == 0 %}
+                        A.
+                    {% endif %}
+                    {% if randomtech.correct == 1 %}
+                        B.
+                    {% endif %}
+                    {% if randomtech.correct == 2 %}
+                        C.
+                    {% endif %}
+                    {% if randomtech.correct == 3 %}
+                        D.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Technician Incorrect Modal -->
+<div class="modal fade" id="techincorrectModal" tabindex="-1" aria-labelledby="techincorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="techincorrectModal">Technician Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ol type="A">
+                    <li> {{ randomtech.a}}</li>
+                    <li> {{ randomtech.b}}</li>
+                    <li> {{ randomtech.c}}</li>
+                    <li> {{ randomtech.d}}</li>
+                </ol>
+                <p class="text-danger">You are incorrect!</p>
+                <p>The correct answer is:
+                    {% if randomtech.correct == 0 %}
+                        A.
+                    {% endif %}
+                    {% if randomtech.correct == 1 %}
+                        B.
+                    {% endif %}
+                    {% if randomtech.correct == 2 %}
+                        C.
+                    {% endif %}
+                    {% if randomtech.correct == 3 %}
+                        D.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gneral Correct Modal -->
+<div class="modal fade" id="generalcorrectModal" tabindex="-1" aria-labelledby="generalcorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="generalcorrectModal">General Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {{randomtech.question}}
+                <ol type="A">
+                    <li> {{ randomgeneral.a}}</li>
+                    <li> {{ randomgeneral.b}}</li>
+                    <li> {{ randomgeneral.c}}</li>
+                    <li> {{ randomgeneral.d}}</li>
+                </ol>
+                <p class="text-success"> You are correct!</p>
+                <p>The correct answer is:
+                    {% if randomgeneral.correct == 0 %}
+                        A.
+                    {% endif %}
+                    {% if randomgeneral.correct == 1 %}
+                        B.
+                    {% endif %}
+                    {% if randomgeneral.correct == 2 %}
+                        C.
+                    {% endif %}
+                    {% if randomgeneral.correct == 3 %}
+                    D.
+                    {% endif %}
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General Incorrect Modal -->
+<div class="modal fade" id="generalincorrectModal" tabindex="-1" aria-labelledby="generalincorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="generalincorrectModal">General Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ol type="A">
+                    <li> {{ randomgeneral.a}}</li>
+                    <li> {{ randomgeneral.b}}</li>
+                    <li> {{ randomgeneral.c}}</li>
+                    <li> {{ randomgeneral.d}}</li>
+                </ol>
+                <p class="text-danger">You are incorrect!</p>
+                <p>The correct answer is:
+                    {% if randomgeneral.correct == 0 %}
+                        A.
+                    {% endif %}
+                    {% if randomgeneral.correct == 1 %}
+                        B.
+                    {% endif %}
+                    {% if randomgeneral.correct == 2 %}
+                        C.
+                    {% endif %}
+                    {% if randomgeneral.correct == 3 %}
+                        D.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Extra Correct Modal -->
+<div class="modal fade" id="extracorrectModal" tabindex="-1" aria-labelledby="extracorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="extracorrectModal">Extra Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {{randomtech.question}}
+                <ol type="A">
+                    <li> {{ randomextra.a}}</li>
+                    <li> {{ randomextra.b}}</li>
+                    <li> {{ randomextra.c}}</li>
+                    <li> {{ randomextra.d}}</li>
+                </ol>
+                <p class="text-success"> You are correct!</p>
+                <p>The correct answer is:
+                    {% if randomextra.correct == 0 %}
+                        A.
+                    {% endif %}
+                    {% if randomextra.correct == 1 %}
+                        B.
+                    {% endif %}
+                    {% if randomextra.correct == 2 %}
+                        C.
+                    {% endif %}
+                    {% if randomextra.correct == 3 %}
+                    D.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General Incorrect Modal -->
+<div class="modal fade" id="extraincorrectModal" tabindex="-1" aria-labelledby="extraincorrectModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="extraincorrectModal">Extra Question</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ol type="A">
+                    <li> {{ randomextra.a}}</li>
+                    <li> {{ randomextra.b}}</li>
+                    <li> {{ randomextra.c}}</li>
+                    <li> {{ randomextra.d}}</li>
+                </ol>
+                <p class="text-danger">You are incorrect!</p>
+                <p>The correct answer is:
+                    {% if randomextra.correct == 0 %}
+                        A.
+                    {% endif %}
+                    {% if randomextra.correct == 1 %}
+                        B.
+                    {% endif %}
+                    {% if randomextra.correct == 2 %}
+                        C.
+                    {% endif %}
+                    {% if randomextra.correct == 3 %}
+                    D.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content%}

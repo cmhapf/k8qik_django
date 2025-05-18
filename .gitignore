@@ -1,10 +1,27 @@
-# Django #
+*.pyc
+__pycache__
+db.sqlite3
+/env
+*.env
+.env
+.vscode# Django #
 *.log
 *.pot
 *.pyc
 __pycache__
 db.sqlite3
 media
+cert.*
+cert.crt
+cert.key
+.dockeringnore
+.gitignore
+credentials.json
+token.json
+
+client_secret.json
+*alter_*
+*_extra*
 
 # Backup files #
 *.bak
@@ -85,9 +102,6 @@ coverage.xml
 *.cover
 .hypothesis/
 
-
-MyCommands.txt
-
 # Jupyter Notebook
 .ipynb_checkpoints
 
@@ -102,15 +116,15 @@ celerybeat-schedule.*
 
 # Environments
 .env
+.env.*
+.env.local
+.env.prod
 .venv
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
-.env.local
-.env.prod
-
 
 # mkdocs documentation
 /site
@@ -142,3 +156,9 @@ GitHub.sublime-settings
 !.vscode/launch.json
 !.vscode/extensions.json
 .history
+k8qik_app/__pycache__/forms.cpython-312.pyc
+k8qik_app/__pycache__/forms.cpython-312.pyc
+k8qik_app/__pycache__/models.cpython-312.pyc
+.env.prod
+
+ToDo.txt

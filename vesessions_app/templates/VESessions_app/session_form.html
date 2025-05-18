@@ -1,0 +1,18 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+  Session Update Form
+{% endblock title %}
+
+{% block content %}
+
+<h1> Update Session Record </h1>
+
+
+<form  method="post" ">
+  {% csrf_token %}
+  {{ form }}
+    <button type="submit" class="btn btn-secondary">Submit</button>
+  <br><br>
+</form>
+
+{% endblock content %}

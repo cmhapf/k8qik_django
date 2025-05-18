@@ -1,0 +1,85 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}LAFCARC Radio Operations{% endblock %}
+{% block content%}
+
+
+<div id="content">
+    <div class="row" id="cols-of-content">
+        <div class="col-sm-2" id="left-col"><!-- Left Col -->
+        </div><!-- End Left Col -->
+
+        <div class="col-sm-8" id="center-content"><!-- Center Content -->
+        <div class="row">
+            <div class="col-sm-12">
+                <h2>Radio Operations</h2>
+                    <p>Here you'll find informational links to our Club Repeaters, Emergency Communications, Nets, APRS, EchoLink, and Packet Radio. </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <h3>Club Repeaters</h3>
+                <ul>
+                    <li><a href="/radio_ops/repeaters">History, Specs and Pictures</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3>Operating Practices Information</h3>
+                <ul>
+                    <li><a href="http://www.arrl.org/files/file/DXCC/Eth-operating-EN-ARRL-CORR-JAN-2011.pdf" target="blank">IARU Guide</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3>National Traffic System (NTS) </h3>
+                <ul>
+                    <li><a href="/static/pdf/fillableradiogramform.pdf">ARRL Radiogram</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <h3>APRS</h3>
+                <ul>
+                    <li><a href="/radio_ops/aprs">APRS Info and Software</a></li>
+                    <li><a href="http://aprs.fi/#!lat=39.68780&lng=-82.60460">Google Maps APRS</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3>EchoLink</h3>
+                <ul>
+                    <li><a href="/radio_ops/echolink">How to Connect</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3>Packet Radio</h3>
+                <ul>
+                    <li><a href="/radio_ops/packet_freq">K8QIK Packet Frequencies</a></li>
+                    <li><a href="/radio_ops/packet_software">Packet Info/Software Links</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <h3>Radio Frequencies</h3>
+                <ul>
+                    <li><a href="/radio_ops/frequencies">Central Ohio Frequencies</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3>Nets</h3>
+                <ul>
+                    <li><a href="/radio_ops/nets">Daily/Weekly Nets</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3>Wires-X</h3>
+                <ul>
+                    <li><a href="/radio_ops/wiresx">Wires-X System</a></li>
+                </ul>
+            </div>
+        </div>
+    </div><!-- End Center Content -->
+</div><!-- End Content -->
+
+
+
+{% endblock %}

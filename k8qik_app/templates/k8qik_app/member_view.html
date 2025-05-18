@@ -1,0 +1,24 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+  Member
+{% endblock %}
+{% block content %}
+
+
+<div>
+    <h2>Member {{ member.user.username }}</h2>
+    <p><strong>Name::</strong> {{ member.user.first_name }} {{ member.user.last_name }}</p>
+    <p><strong>Email:</strong> {{ member.user.email }}</p>
+    <p><strong>Address:</strong> {{ member.address1 }}</p>
+    <p><strong>Address:</strong> {{ member.address2 }}</p>
+    <p><strong>City:</strong> {{ member.city }}</p>
+    <p><strong>State:</strong> {{ member.state }}</p>
+    <p><strong>Zip Code:</strong> {{ member.zip_code}}</p>
+    <p><strong>Home Phone:</strong> {{ member.home_phone }}</p>
+    <p><strong>Cell Phone:</strong> {{ member.cell_phone }}</p>
+    <p><strong>Position:</strong> {{ member.position }}</p>
+    <p><strong>Last Login:</strong> {{ member.user.last_login }}</p>
+
+</div>
+
+{% endblock content %}

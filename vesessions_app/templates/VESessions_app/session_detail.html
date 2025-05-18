@@ -1,0 +1,19 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+Retrieve Session
+{% endblock title %}
+{% block content %}
+
+<h1>Retrieve Session</h1>
+
+<div id="content">
+  <h2><p>Session: {{ session.dateTime }}</p></h2>
+  <p>Total New: {{ session.totalNew }} Total Upgrades: {{ session.totalUpgrade }}</p>
+  <p>New Technicans: {{ session.newTechCount }} New Generals: {{ Session.newGeneralCount }} New Extras: {{ newExtraCount }}</p>
+  <p>Upgraded Technicans: {{ session.upgradeTechCount }} Upgraded Generals: {{ Session.upgradeGeneralCount }} Upgrade Extras: {{ upgradeExtraCount }}</p>
+  <p>Passed Tech Exam: {{ session.techPassed }} Passsed General Exam: {{ Session.generalPassed }} Passed Extra Exam: {{ extraPassed }}</p>
+  <p>Failed  Tech Exam: {{ session.techFailed }} Failed General Exam: {{ Session.generalFailed }} Failed Extra Exam: {{ session.extraFailed }}</p>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,17 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+VE Update Form
+{% endblock title %}
+{% block content %}
+
+<h1> Update VE Record </h1>
+
+<form  method="post" action="{% url 've_update' %}">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <br>
+  <button type="submit" class="btn btn-secondary">Update</button>
+  <br><br>
+</form>
+
+{% endblock content %}

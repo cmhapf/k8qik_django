@@ -1,0 +1,25 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+Roster
+{% endblock %}
+{% block content %}
+
+<div>
+<h1> Roster</h1>
+</div>
+<div class="content">
+<ul>
+  {% for object in object_list %}
+    <div>
+      <li>  <a href="{% url 'member_view' object.id %}">{{ object.user.first_name }} {{ object.user.last_name}} </a>, {{ object.user.username }}</li>
+
+    </div>
+  {% empty %}
+    <li> No members on file yet.</li>
+  {% endfor %}
+  </br>
+  {% include "pagination.html" with page=page_obj %}
+</ul>
+</div>
+
+{% endblock content %}

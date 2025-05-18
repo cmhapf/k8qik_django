@@ -1,0 +1,23 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+Your Swap List
+{% endblock %}
+{% block content %}
+
+<div>
+<h1> Your Swap List</h1>
+</div>
+<div class="content">
+<ul>
+  {% for item in itemslist %}
+    <div>
+      <li>  {{ item.item_name }}  &nbsp;  &nbsp; {{ item.sold}}</li>
+
+    </div>
+  {% empty %}
+    <li> You have no swap items on file.</li>
+  {% endfor %}
+</ul>
+</div>
+
+{% endblock content %}

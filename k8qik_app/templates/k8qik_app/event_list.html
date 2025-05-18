@@ -1,0 +1,22 @@
+
+{% extends "k8qik_app/base.html" %}
+{% block title %}LAFCARC Event List{% endblock %}
+{% block content%}
+
+<div>
+<h2> List of Recent Events</h2>
+</div>
+<div class="content">
+<ul>
+  {% for object in object_list %}
+    <div>
+      <li>  <a href="{% url 'event_detail' object.id %}">{{ object.user.name }} {{ object.event_date}} </a></li>
+
+    </div>
+  {% empty %}
+    <li> No Events on file yet.</li>
+  {% endfor %}
+</ul>
+</div>
+
+{% endblock content%}

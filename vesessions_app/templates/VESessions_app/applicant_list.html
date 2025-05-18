@@ -1,0 +1,47 @@
+{% extends "VESessions_app/base.html" %}
+{% block title %}
+Get Applicant Records
+{% endblock title %}
+{% block content %}
+
+<div>
+  <h1> Applicant List</h1>
+
+  <div class="content">
+    <ul>
+      {% for object in object_list %}
+        <div>
+          <li> {{ object.first_name }} {{ object.middle_initial }}
+            <a href="{% url 'applicant_retrieve' object.pk %}">  {{ object.last_name }}</a>
+            {% if a.suffix != "None" %}
+            {{ a.suffix }}
+            {% endif %}
+            FRN: {{ object.frn }}
+          </li>
+        </div>
+      {% empty %}
+        <li> No Appicants on file yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; ** First **</a>
+                <a href="?page={{ page_obj.previous_page_number }}">** Previous **</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">** Next **</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">** Last**  &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+
+{% endblock content %}

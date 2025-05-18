@@ -6,7 +6,22 @@ __pycache__/
 # C extensions
 *.so
 
-MyCommands.txt
+# Environments
+.env
+.env.*
+.env.local
+.env.prod
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+cert.*
+Dockerfile
+docker-compose.yml
+
+ToDo.txt
 
 # Distribution / packaging
 .Python

@@ -1,0 +1,28 @@
+
+{% extends "k8qik_app/base.html" %}
+{% block title %}
+Your Swap List
+{% endblock %}
+{% block content %}
+
+<div>
+<h2> Your Swap List</h2>
+</div>
+<div class="content">
+<ul>
+
+
+  {% for object in object_list %}
+    {% if object.call_sign == user.username %}
+      <div>
+        <li>  <a href="{% url 'update_item' object.id %}">{{ object.item_name }}</a>, &nbsp; &nbsp;&nbsp; Listed: {{ object.create_date}}  </li>
+
+      </div>
+    {% endif %}
+  {% empty %}
+    <li> You do not have swap meet items listed..</li>
+  {% endfor %}
+</ul>
+</div>
+
+{% endblock content %}
