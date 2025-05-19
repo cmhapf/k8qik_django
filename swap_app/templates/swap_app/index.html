@@ -4,6 +4,7 @@
 
 {% load static %}
 
+
 <html lang="en">
     <head>
         <meta charset="utf-8" />
@@ -44,7 +45,8 @@
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">{{ item.item_name}}</h5>
                                     <!-- Product price-->
-                                    {{ item.item_description}}
+                                    Asking Price: $ {{ item.asking_price }}
+
                                 </div>
                             </div>
                             <!-- Product actions-->

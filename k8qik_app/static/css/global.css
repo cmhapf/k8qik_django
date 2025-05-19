@@ -642,3 +642,79 @@ body {
   min-width: 30rem;
   min-height: 38rem;
 }
+
+/* ============================ */
+/* Swap Item Detail  Page               */
+/* ============================ */
+
+.swap__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: center;
+
+}
+
+.swap__left {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+.swap__right {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+
+.swap__image {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 25 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.swap__image__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.swap__image__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 1 1rem;
+
+}
+
+.swap__description {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 1 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.swap__description__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.swap__description__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  text-align: center;
+  min-width: 30rem;
+  min-height: 10rem;
+}

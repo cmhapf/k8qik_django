@@ -1,29 +1,99 @@
 from django import forms
 from django.db import models
 from .models import SwapMeet
+from django.forms import TextInput, EmailInput, Textarea, FileInput, NullBooleanSelect, ClearableFileInput
 
 
-class SwapmeetForm(forms.Form):
+class SwapmeetForm(forms.ModelForm):
 
-    contact_name = forms.CharField(label="Contact Name", max_length=50)
-    contact_email = forms.EmailField(label="Email")
-    contact_phone = forms.CharField(label="Phone", max_length=12)
-    item_name = forms.CharField(label="Item",max_length=50)
-    item_description = forms.CharField(label="Description",max_length=200, widget=forms.Textarea)
-    asking_price = forms.IntegerField(label="Asking Price", required=False)
-    image = forms.ImageField(label="Image", required=False)
-    sold = forms.BooleanField(label='Sold', required=False)
+    class Meta:
+      model = SwapMeet
+      fields = ['contact_name', 'contact_email', 'contact_phone', 'item_name', 'item_description', 'asking_price', 'image', 'sold']
+      widgets = {
+          'contact_name': TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 500px;',
+              'placeholder': 'Your Name'
+              }),
+          'contact_email': EmailInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 500px;',
+              'placeholder': 'Your Email Address'
+              }),
+          'contact_phone': TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 300px;',
+              'placeholder': 'Your  Phone Number'
+              }),
+          'item_name': TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 300px;',
+              'placeholder': 'Item Name'
+              }),
+          'item_description':Textarea(attrs={
+              'class': "form-control",
+              'style': 'max-width: 2000px;',
+              'placeholder': 'Item Description'
+              }),
+          'asking_price':TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 300px;',
+              'placeholder': 'Asking Price'
+              }),
+          'image': FileInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 500px;',
+              'placeholder': 'Image'
+              }),
+                          "sold": NullBooleanSelect(attrs={
+              'class': "form-control",
+              'style': 'max-width: 100px;',
+            }),
+          }
 
 
-class SwapUpdateForm(forms.Form):
-    contact_name = forms.CharField(label="Contact Name", max_length=50)
-    contact_email = forms.EmailField(label="Email")
-    contact_phone = forms.CharField(label="Phone", max_length=12)
-    item_name = forms.CharField(label="Item",max_length=50)
-    item_description = forms.CharField(label="Description",max_length=200, widget=forms.Textarea)
-    asking_price = forms.IntegerField(label="Asking Price", required=False)
-    image = forms.ImageField(label="Image", required=False)
-    sold = forms.BooleanField(label='Sold', required=False)
-
-    def __repr__(self):
-        return f"Swapmeet('{self.call_sign}', '{self.contact_name}', '{self.contact_email}', '{self.contact_phone}', '{self.item_name}', '{self.item_description}', '{self.asking_price}', '{self.image}', '{self.create_date}', '{self.sold}')"
+class SwapUpdateForm(forms.ModelForm):
+    class Meta:
+      model = SwapMeet
+      fields = ['contact_name', 'contact_email', 'contact_phone', 'item_name', 'item_description', 'asking_price', 'image', 'sold']
+      widgets = {
+          'contact_name': TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 500px;',
+              'placeholder': 'Your Name'
+              }),
+          'contact_email': EmailInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 500px;',
+              'placeholder': 'Your Email Address'
+              }),
+          'contact_phone': TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 300px;',
+              'placeholder': 'Your  Phone Number'
+              }),
+          'item_name': TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 300px;',
+              'placeholder': 'Item Name'
+              }),
+          'item_description':Textarea(attrs={
+              'class': "form-control",
+              'style': 'max-width: 2000px;',
+              'placeholder': 'Item Description'
+              }),
+          'asking_price':TextInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 300px;',
+              'placeholder': 'Asking Price'
+              }),
+          'image': ClearableFileInput(attrs={
+              'class': "form-control",
+              'style': 'max-width: 500px;',
+              'placeholder': 'Image'
+              }),
+            "sold": NullBooleanSelect(attrs={
+              'class': "form-control",
+              'style': 'max-width: 100px;',
+            }),
+          }
