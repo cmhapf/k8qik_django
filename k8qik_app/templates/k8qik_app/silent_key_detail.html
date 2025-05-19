@@ -15,16 +15,25 @@ Silent Key
     </script>
     <link rel="stylesheet" href="/static/css/global.css" />
 </head>
-<div class="container">
-  <h2>  {{ silentkeys.name }} {{ silentkeys.passed_date}}</h2>
-  <div>
 
-    <a href=' {{ silentkeys.image_name.url }}'>
-      <img src = "{% thumbnail silentkeys.image_name 150x0 %}" class="image-detail d-none d-md-block"  alt="Slide ">
-    </a>
+<div class="doc__container">
+  <div class="doc__left">
+    <div class="doc__card">
+      <div class="sk__image">
+        <a href=' {{ silentkeys.image_name.url }}'>
+          <img src = "{% thumbnail silentkeys.image_name 250x0 %}" class="image-detail d-none d-md-block"  alt="Slide ">
+        </a>
+      </div>
+    </div>
+
+
+  </div class="doc__right">
+    <div class="doc__card">
+      <div class="doc__card__heading">{{ silentkeys.name }} - {{ silentkeys.passed_date}}</div>
+      <div class="doc__card__content">
+        {{ silentkeys.narrative}}
+      </div>
+    </div>
   </div>
-
-
-{{ silentkeys.narrative}}
 </div>
 {% endblock content%}

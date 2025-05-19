@@ -24,33 +24,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 
-###################################
-# For Google Signon to this app
-#################################
-GOOGLE_OAUTH_CLIENT_ID = os.environ.get('GOOGLE_OAUTH_CLIENT_ID')
-if not GOOGLE_OAUTH_CLIENT_ID:
-    raise ValueError(
-        'GOOGLE_OAUTH_CLIENT_ID is missing.'
-        'Have you put it in a file at core/.env ?'
-    )
-
-##################################
-# Google Calendar API
-##################################
-
-GOOGLE_CLIENT_SECRETS_FILE = os.path.join(BASE_DIR, 'client_secret.json')
-GOOGLE_API_SCOPES = ['https://www.googleapis.com/auth/calendar', 'https://www.googleapis.com/auth/profile', 'https://www.googleapis.com/auth/email']
-
-#REDIRECT_URI = 'http://localhost:8000/oauth2callback'  # Or your production URL
-GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
-GOOGLE_TOKEN_FILE = 'client_secret.json'
-
-# We need these lines below to allow the Google sign in popup to work.
-SECURE_REFERRER_POLICY = 'no-referrer-when-downgrade'
-SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
-
-#################################
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
@@ -255,27 +228,19 @@ AUTHENTICATION_BACKENDS = [
 # Provider specific settings
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
-        # For each OAuth based provider, either add a ``SocialApp``
-        # (``socialaccount`` app) containing the required client
-        # credentials, or list them here:
-        'APP': {
-          'client_id': os.environ.get('GOOGLE_OAUTH_CLIENT_ID'),
-          'secret': os.environ.get('GOOGLE_OAUTH2_SECRET'),
-          'key': os.environ.get('GOOGLE_API_KEY'),
-        },
+
         'SCOPE': [
          'profile',
          'email',
-
         ],
         'AUTH_PARAMS': {
           'access_type': 'offline',
-
         },
 
-          'EMAIL_AUTHENTICATION': True,
-          'SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT': True,
-          'SOCIALACCOUNT_EMAIL_REQUIRED':"email",
+        'EMAIL_AUTHENTICATION': True,
+        'SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT': True,
+        'SOCIALACCOUNT_EMAIL_REQUIRED':"email",
+        'OAUTH_PKCE_ENABLED': True,
 
     }
 }
@@ -285,3 +250,4 @@ ACCOUNT_LOGIN_BY_CODE_ENABLED = True
 #ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_METHODS = { "username", "email"}
 ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED = True
+SOCIALACCOUNT_STORE_TOKENS = True

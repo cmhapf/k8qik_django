@@ -3,41 +3,12 @@
 {% block content %}
 
 
-<div
-  id="content">
-    <div
-      class="row"
-      id="cols-of-content">
-      <div
-        class="col-sm-2"
-        id="left-col"><!-- Left Col -->
-        <br/>
-        <a
-          href="https://www.youtube.com/@thelancasterandfairfieldco490"
-          target="_blank"
-          title="K8QIK YouTube Channel">
-          <img
-            style="display: block;"
-            src="/static/images/youtube.png"
-            alt="K8QIK YouTube Channel"
-            width="90"
-            height="90" border="0"/>
-        </a>
-        <a
-          href="http://www.hamqsl.com/solar.html"
-          title="Click to add Solar-Terrestrial Data to your website!"
-          target="_blank"><img
-          src="http://www.hamqsl.com/solarvhf.php" alt="Solar-Terrestrial">
-        </a>
-        <a
-          href="http://www.wunderground.com/cgi-bin/findweather/getForecast?query=43130&sp=KOHLANCA7">
-        </a>
-        <br /><br />
-      </div><!-- End Left Col -->
-      <div class="col-sm-8" id="center-content"><!-- Center Content -->
-        <div class="row">
-          <div class="col-sm-6">
-            <h2>Echolink</h2>
+<div class="doc__container">
+
+  <div class="doc__left">
+    <div class="doc__card">
+      <div class="doc__card__heading">Echolink</div>
+      <div class="doc__card__content">
             <p>Connect through our 147.030 repeater</p>
             <table class="table">
               <tbody>
@@ -49,18 +20,21 @@
             </table>
             <a href="/static/pdf/echolinkcodes.pdf">EchoLink Control Codes</a>
           </div>
-          <div class="col-sm-6">
-            <h2>Echolink Software</h2>
-            <ul>
-              <li><a href="https://www.echolink.org/">Echolink Software Download</a></li>
-              <li><a href="https://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=&state=UT&country=US&d=2">EchoLink system status and who is connected</a></li>
-              <li><a href="https://www.qsonet.com/">CQ100 Software Download</a></li>
-            </ul>
-          </div>
         </div>
-      </div><!-- End Center Content -->
-    </div><!-- cols of content-->
-  </div><!-- End Content -->
-</div> <!-- End Container Fluid -->
+      </div>
+    <div class="doc__right">
+      <div class="doc__card">
+        <div class="doc__card__heading">Echolink Software</div>
+        <div class="doc__card__content">
+          <ul>
+            <li><a href="https://www.echolink.org/">Echolink Software Download</a></li>
+            <li><a href="https://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=&state=UT&country=US&d=2">EchoLink system status and who is connected</a></li>
+            <li><a href="https://www.qsonet.com/">CQ100 Software Download</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>>
+  </div>>
+</div>
 
 {% endblock %}
