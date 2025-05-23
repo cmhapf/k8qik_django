@@ -232,6 +232,7 @@ SOCIALACCOUNT_PROVIDERS = {
         'SCOPE': [
          'profile',
          'email',
+         'https://www.googleapis.com/auth/calendar',
         ],
         'AUTH_PARAMS': {
           'access_type': 'offline',
@@ -251,3 +252,8 @@ ACCOUNT_LOGIN_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_METHODS = { "username", "email"}
 ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED = True
 SOCIALACCOUNT_STORE_TOKENS = True
+
+FETCH_USER_INFO= True
+EMAIL_AUTHENTICATION= True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT=True
+SOCIALACCOUNT_EMAIL_REQUIRE="email"

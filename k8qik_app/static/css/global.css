@@ -743,4 +743,32 @@ body {
   background-color: #f1f1f1;
   padding: 1rem 1rem;
   margin: 5rem;
+  min-height: 100;
+  flex-shrink: 1;
+}
+
+.allauth__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: center;
+
+}
+
+
+
+.allauth__card {
+  background-color: rgb(147, 205, 253);
+  font-size: 30px;
+  border: none;
+  font-size: 18px;
+  min-width: 25rem;
+  min-height: 30rem;
+}
+
+.allauth__card__content{
+  font-size: 16px;
+  background-color: #f1f1f1;
+  min-height: 30rem;
+  padding: 1rem 1rem;
 }
