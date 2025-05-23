@@ -81,7 +81,7 @@
 								<li><a class="dropdown-item" href="/event_load">Add Recent  Event</a></li>
 								<li><a class="dropdown-item" href="{% url 'member_add' %} ">Add Member</a></li>
 
-                <li class="dropdown-item"><a <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addeventModal">Add Event</button></a></li>
+
 							{% endif %}
 							{% if user.is_superuser %}
                 </br>
@@ -105,27 +105,3 @@
 		</div>
 	</div>
 </nav>
-
-
-<!--  Add calendar event modal -->
-<div class="modal fade" id="addeventModal" tabindex="-1" aria-labelledby="addeventModal" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h1 class="modal-title fs-5" id="addeventModal">Add an Event</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <form method="post" action="{% url 'add_event' %}">
-                {% csrf_token %}
-                {{ form}}
-
-                <br>
-                <button type="submit" class="btn btn-secondary">Submit</button>
-                <br><br>
-                </form>
-
-            </div>
-        </div>
-    </div>
-</div>

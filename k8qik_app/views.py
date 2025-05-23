@@ -9,21 +9,6 @@ from django.contrib.auth import authenticate, get_user_model,login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 
-##############################
-# Signin with Google
-##############################
-from django.views.decorators.csrf import csrf_exempt
-from google.oauth2 import id_token
-from google.auth.transport import requests
-
-#############################
-# Google Calenader
-############################
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from google_auth_oauthlib.flow import InstalledAppFlow
-from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
 
 import pytz
 from pathlib import Path
@@ -81,12 +66,9 @@ def home(request):
     randomextra = choice(extraquestions)
   else:
     randomextra = ""
-#  comingevents = fetch_events(request)  # uncomment this to fetch items from Google Calendar
-  comingevents = ["summary:none"]
-  return render(request, 'k8qik_app/home.html', {"events":events, 'swapitems':swapitems, 'randomtech':randomtech, 'randomgeneral':randomgeneral, 'randomextra':randomextra, "comingevents":comingevents})
 
 
-
+  return render(request, 'k8qik_app/home.html', {"events":events, 'swapitems':swapitems, 'randomtech':randomtech, 'randomgeneral':randomgeneral, 'randomextra':randomextra})
 
 
 ######################################

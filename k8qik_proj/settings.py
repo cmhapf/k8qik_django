@@ -54,8 +54,8 @@ INSTALLED_APPS = [
     'k8qik_app',
     'vesessions_app',
     'swap_app',
-    'calendar_integration',
     'oauth2_provider',
+    'calendar_integration',
     ########### for django-allauth
     "django.contrib.humanize",
     "allauth",
@@ -230,9 +230,9 @@ SOCIALACCOUNT_PROVIDERS = {
     'google': {
 
         'SCOPE': [
-         'profile',
-         'email',
-         'https://www.googleapis.com/auth/calendar',
+          'profile',
+          'email',
+          'https://www.googleapis.com/auth/calendar',
         ],
         'AUTH_PARAMS': {
           'access_type': 'offline',
