@@ -54,7 +54,7 @@ INSTALLED_APPS = [
     'k8qik_app',
     'vesessions_app',
     'swap_app',
-    'oauth2_provider',
+
     'calendar_integration',
     ########### for django-allauth
     "django.contrib.humanize",

@@ -35,7 +35,7 @@ from .models import (
     Links,
     RagChewer,
     Equipment,
-    Event,
+    RecentEvent,
     EventImages,
     TechQuestions,
     GeneralQuestions,
@@ -48,7 +48,7 @@ User = get_user_model()
 
 
 def home(request):
-  events = Event.objects.all()
+  events = RecentEvent.objects.all()
   swapitems = SwapMeet.objects.all()
   techquestions = TechQuestions.objects.all().order_by('?')[:1]
   if techquestions:
@@ -263,7 +263,7 @@ def contact_us(request):
     return render(request, 'k8qik_app/contact_us.html', {'mem':mem})
 
 ######################################
-# Events
+# Recent  Events
 ######################################
 
 
@@ -273,7 +273,7 @@ def event_load(request):
         eventform = EventLoadForm(request.POST)
         imageform = EventPhotosForm(request.POST, request.FILES)
         if eventform.is_valid():
-            newevent = Event.objects.create(
+            newevent = RecentEvent.objects.create(
             name = eventform.cleaned_data['name'],
             event_date =eventform.cleaned_data['event_date'],
             description=eventform.cleaned_data['description'],
@@ -299,11 +299,11 @@ def event_load(request):
     return render(request, 'k8qik_app/event_load.html', {})
 
 def event_list(request):
-    events = Event.objects.all()
+    events = RecentEvent.objects.all()
     return render(request, 'k8qik_app/home.html', {"events":events})
 
 def event_detail(request, id):
-    event = Event.objects.get(pk=id)
+    event = RecentEvent.objects.get(pk=id)
     photos = EventImages.objects.filter(event=event.pk)
     return render(request, 'k8qik_app/event_detail.html', {'event':event, 'photos':photos})
 

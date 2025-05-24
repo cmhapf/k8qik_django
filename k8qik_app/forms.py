@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Member, RagChewer, Event
+from .models import Member, RagChewer, RecentEvent
 
 
 class UserForm(forms.ModelForm):
@@ -88,7 +88,7 @@ class EventPhotosForm(forms.Form):
 
 class EventLoadForm(forms.ModelForm):
 	class	Meta:
-		model = Event
+		model = RecentEvent
 		fields = ("name", "event_date", "description")
 		widgets = {
       'event_date': forms.DateInput(attrs={'type': 'date'})
