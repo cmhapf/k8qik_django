@@ -13,12 +13,13 @@
 
         $(document).ready(function () {
             var calendar = $('#calendar').fullCalendar({
+
                 header: {
                     left: 'prev,next today',
                     center: 'title',
                     right: 'month,agendaWeek,agendaDay'
                 },
-                events: '/all_events',
+                events: 'calendar_integration/all_events',
                 selectable: true,
                 selectHelper: true,
                 editable: true,
@@ -30,7 +31,7 @@
                         var end = $.fullCalendar.formatDate(end, "Y-MM-DD HH:mm:ss");
                         $.ajax({
                             type: "GET",
-                            url: '/add_event',
+                            url: 'calendar_integration/add_event',
                             data: {'title': title, 'start': start, 'end': end},
                             dataType: "json",
                             success: function (data) {
@@ -50,7 +51,7 @@
                     var id = event.id;
                     $.ajax({
                         type: "GET",
-                        url: '/update',
+                        url: 'calendar_integration/update',
                         data: {'title': title, 'start': start, 'end': end, 'id': id},
                         dataType: "json",
                         success: function (data) {
@@ -70,7 +71,7 @@
                     var id = event.id;
                     $.ajax({
                         type: "GET",
-                        url: '/update',
+                        url: 'calendar_integration/update',
                         data: {'title': title, 'start': start, 'end': end, 'id': id},
                         dataType: "json",
                         success: function (data) {
@@ -88,7 +89,7 @@
                         var id = event.id;
                         $.ajax({
                             type: "GET",
-                            url: '/remove',
+                            url: 'calendar_integration/remove',
                             data: {'id': id},
                             dataType: "json",
                             success: function (data) {

@@ -7,4 +7,4 @@ from .models import Event
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
   model = Event
-  list_display = ['summary', 'start_time', 'end_time']
+  list_display = ['title', 'start', 'end']
