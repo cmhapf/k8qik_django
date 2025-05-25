@@ -8,7 +8,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, get_user_model,login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-
+from django.http import JsonResponse
 
 import pytz
 from pathlib import Path
@@ -40,10 +40,11 @@ from .models import (
     TechQuestions,
     GeneralQuestions,
     ExtraQuestions,
+    Event
 )
 
-from django.http import JsonResponse
-from .models import Event
+
+
 from swap_app.models import SwapMeet
 
 User = get_user_model()

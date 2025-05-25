@@ -167,5 +167,5 @@ class Event(models.Model):
   class Meta:
     verbose_name_plural = "Calendar Events"
 
-def __str__(self):
-  return self.title
+  def __str__(self):
+    return self.title
