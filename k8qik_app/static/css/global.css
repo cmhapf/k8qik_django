@@ -755,8 +755,6 @@ body {
 
 }
 
-
-
 .allauth__card {
   background-color: rgb(147, 205, 253);
   font-size: 30px;
@@ -770,5 +768,37 @@ body {
   font-size: 16px;
   background-color: #f1f1f1;
   min-height: 30rem;
+  padding: 1rem 1rem;
+}
+
+.calendar__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: center;
+  padding: 2rem 8rem;
+}
+.calendar__card {
+  background-color: rgb(147, 205, 253);
+  font-size: 30px;
+  border: none;
+  font-size: 18px;
+  min-width: 25rem;
+  min-height: 30rem;
+}
+
+.calendar__card__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.calendar__card__content{
+  font-size: 16px;
+  background-color: #f1f1f1;
+  min-height: 10rem;
+
   padding: 1rem 1rem;
 }

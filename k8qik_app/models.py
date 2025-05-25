@@ -154,3 +154,18 @@ class ExtraQuestions(models.Model):
 
   class Meta:
     verbose_name_plural = "Extra Questions"
+
+
+###################################
+# K8QIK Calendar
+###################################
+class Event(models.Model):
+  title = models.CharField(max_length=200)
+  start = models.DateTimeField()
+  end = models.DateTimeField()
+
+  class Meta:
+    verbose_name_plural = "Calendar Events"
+
+def __str__(self):
+  return self.title

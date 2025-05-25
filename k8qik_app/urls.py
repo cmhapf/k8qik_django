@@ -65,6 +65,13 @@ urlpatterns = [
 
     path("update_profile/", views.update_profile, name='update_profile'),
 
-
+  # k8qik calendar
+    path('k8qik_calendar/staff_home/', views.staff_home, name="staff_home"),
+    path('k8qik_calendar/member_home/', views.member_home, name="member_home"),
+    path('calendar/', views.calendar, name="calendar"),
+    path('add_event/', views.add_event, name="add_event"),
+    path('update/', views.update, name="update"),
+    path('remove/', views.remove, name="remove"),
+    path('all_events/', views.all_events, name="all_events"),
 
 ]

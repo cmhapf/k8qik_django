@@ -2,11 +2,11 @@ from django.shortcuts import render
 from django.http import JsonResponse
 from .models import Event
 
-def home(request):
-    print("in calendar home")
+def staff_home(request):
+    return render(request, "calendar_integration/staff_home.html")
 
-
-    return render(request, "calendar_integration/home.html")
+def member_home(request):
+    return render(request, "calendar_integration/member_home.html")
 
 def calendar(request):
     all_events = Event.objects.all()

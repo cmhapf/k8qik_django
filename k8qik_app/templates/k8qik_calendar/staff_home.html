@@ -13,13 +13,12 @@
 
         $(document).ready(function () {
             var calendar = $('#calendar').fullCalendar({
-
                 header: {
                     left: 'prev,next today',
                     center: 'title',
                     right: 'month,agendaWeek,agendaDay'
                 },
-                events: 'calendar_integration/all_events',
+                events: '/all_events',
                 selectable: true,
                 selectHelper: true,
                 editable: true,
@@ -31,7 +30,7 @@
                         var end = $.fullCalendar.formatDate(end, "Y-MM-DD HH:mm:ss");
                         $.ajax({
                             type: "GET",
-                            url: 'calendar_integration/add_event',
+                            url: '/add_event',
                             data: {'title': title, 'start': start, 'end': end},
                             dataType: "json",
                             success: function (data) {
@@ -51,7 +50,7 @@
                     var id = event.id;
                     $.ajax({
                         type: "GET",
-                        url: 'calendar_integration/update',
+                        url: '/update',
                         data: {'title': title, 'start': start, 'end': end, 'id': id},
                         dataType: "json",
                         success: function (data) {
@@ -71,7 +70,7 @@
                     var id = event.id;
                     $.ajax({
                         type: "GET",
-                        url: 'calendar_integration/update',
+                        url: '/update',
                         data: {'title': title, 'start': start, 'end': end, 'id': id},
                         dataType: "json",
                         success: function (data) {
@@ -89,7 +88,7 @@
                         var id = event.id;
                         $.ajax({
                             type: "GET",
-                            url: 'calendar_integration/remove',
+                            url: '/remove',
                             data: {'id': id},
                             dataType: "json",
                             success: function (data) {
@@ -110,10 +109,14 @@
 </head>
 <body>
 <br/>
-<h2 align="center"><a href="#">K8QIK Calendar</a></h2>
-<br/>
-<div class="main_container">
-    <div id="calendar"></div>
-</div>
+  <div class="calendar__container">
+    <div class="calendar__card">
+      <div class="calendar__card__heading">K8QIK Calendar</div>
+      <div class="calendar__card__content">
+        <div id="calendar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 {% endblock content%}

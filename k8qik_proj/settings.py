@@ -55,7 +55,7 @@ INSTALLED_APPS = [
     'vesessions_app',
     'swap_app',
 
-    'calendar_integration',
+#    'calendar_integration',
     ########### for django-allauth
     "django.contrib.humanize",
     "allauth",

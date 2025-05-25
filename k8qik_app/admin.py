@@ -2,7 +2,7 @@ from django.contrib import admin
 
 from django.contrib.auth.admin import UserAdmin as AuthUserAdmin
 from django.contrib.auth.models import User
-from k8qik_app.models import Member, SilentKeys, Links, RagChewer, Equipment, RecentEvent, TechQuestions, GeneralQuestions, ExtraQuestions
+from k8qik_app.models import Member, SilentKeys, Links, RagChewer, Equipment, RecentEvent, TechQuestions, GeneralQuestions, ExtraQuestions, Event
 
 # Register your models here.
 
@@ -73,3 +73,8 @@ class GeneralQuestionsAdmin(admin.ModelAdmin):
 @admin.register(ExtraQuestions)
 class ExtraQuestionsAdmin(admin.ModelAdmin):
   list_display=['quesion_id', 'question']
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+  model = Event
+  list_display = ['title', 'start', 'end']
