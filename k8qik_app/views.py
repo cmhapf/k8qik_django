@@ -306,9 +306,9 @@ def event_list(request):
     return render(request, 'k8qik_app/home.html', {"events":events})
 
 def event_detail(request, id):
-    event = RecentEvent.objects.get(pk=id)
-    photos = EventImages.objects.filter(event=event.pk)
-    return render(request, 'k8qik_app/event_detail.html', {'event':event, 'photos':photos})
+    recent_event = RecentEvent.objects.get(pk=id)
+    photos = EventImages.objects.filter(event=recent_event.pk)
+    return render(request, 'k8qik_app/event_detail.html', {'recent_event':recent_event, 'photos':photos})
 
 
 ################################################
