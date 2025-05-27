@@ -244,6 +244,21 @@ def member_view(request, id):
 def net_scripts(request):
     return render(request, 'k8qik_app/net_scripts.html')
 
+def roster_search(request):
+  if request.method == 'POST':
+    search = request.POST['search']
+    user = User.objects.filter(username = search.upper()).first()
+    if user:
+      member = user.member
+      return render(request, 'k8qik_app/member_view.html', {'member':member})
+    member_first = User.objects.filter(first_name__contains = search)
+    member_last = User.objects.filter(last_name__contains = search)
+    print(member_first)
+    print(member_last)
+    return render(request, "k8qik_app/roster_search.html", {'member_first':member_first, 'member_last':member_last})
+  else:
+    return render(request, "k8qik_app/roster_search.html", {})
+
 
 ######################################
 # Administration Menu
@@ -348,8 +363,8 @@ def membership_load(request):
                               address1 = row['Address'],
 
                               city = row['City, State, Zip'],
-#                              state = row['State'],
-#                              zip_code = row['Zip'],
+                              state = row['State'],
+                              zip_code = row['Zip'],
                               home_phone = row['Hm. Phone'],
                               cell_phone = row['Cell Phone'],
                               position = '',

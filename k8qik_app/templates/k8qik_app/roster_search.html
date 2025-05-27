@@ -1,0 +1,32 @@
+{% extends "k8qik_app/base.html" %}
+{% block title %} Home {% endblock title %}
+{% block content %}
+
+<div class="get__license__container">
+  <h2>Roster Search Results</h2>
+</div>
+<div class="get__license__container">
+
+  {% if not member_first and not member_last %}
+    <a> No records found matching your search</a>
+  {% else %}
+    {% if member_first %}
+      {% for user in member_first %}
+        {% if user.username != "webmaster" %}
+          <li>
+            <a href="{% url 'member_view' user.member.pk %}">  {{ user.first_name }}  {{ user.last_name }}  {{ user.username }}</a> &nbsp; &nbsp;<b></b></li>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if member_last %}
+        {% for user in member_last %}
+          {% if user.username !=  "webmaster" %}
+            <li>
+              <a href="{% url 'member_view' user.member.pk %}">  {{ user.first_name }}  {{ user.last_name }}  {{ user.username }}</a> &nbsp; &nbsp;<b></b></li>
+          {% endif %}
+      {% endfor %}
+
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock content %}
