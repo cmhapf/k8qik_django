@@ -4,10 +4,16 @@ Roster
 {% endblock %}
 {% block content %}
 
-<div>
+<div class="center__text">
 <h1> Roster</h1>
 </div>
-<div class="content">
+<div class="get__license__container">
+  <a>
+    <form class="d-flex" method=Post action="{% url 'roster_search' %}">
+      {% csrf_token %}
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="search" name="search" style="width:350px">
+    </form>
+  </a></br>
 <ul>
   {% for object in object_list %}
     <div>

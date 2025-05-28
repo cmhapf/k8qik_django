@@ -7,11 +7,11 @@ Silent Keys
 <div>
 <h1> Silent Keys</h1>
 </div>
-<div class="content">
+<div class="form__card__content">
 <ul>
   {% for object in object_list %}
     <div>
-      <li>  <a href="{% url 'silent_key_detail' object.id %}">{{ object.name }}  </a>{{ object.passed_date}}</li>
+      <li>  <a href="{% url 'silent_key_detail' object.id %}">{{ object.name }} &nbsp &nbsp  </a>{{ object.passed_date}}</li>
 
     </div>
   {% empty %}

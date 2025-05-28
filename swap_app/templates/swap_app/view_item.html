@@ -2,20 +2,42 @@
 {% block title %}View Item{% endblock %}
 {% block content %}
 
-{% load static %}
 
-<h2>{{ vitem.item_name }}</h2>
-<div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
-  <img class="card-img-top" src="{{ vitem.image.url }}" alt="..." />
-  </br>
-  <h2>
-  {{ vitem.item_description}}</br>
-  Asking Price $ {{ price }}</br></br>
-Contact {{ vitem.contact_name }}:</br>
-{{ vitem.contact_email }}, &nbsp;  &nbsp;{{ vitem.contact_phone}}</br>
-Listed: {{ vitem.create_date }}</br>
- {% if vitem.sold %}
-    Sold
-  {% endif %}
-  </h2>
+{% load thumbnail %}
+
+<link rel="stylesheet" href="/static/css/global.css" />
+<!-- Navigation-->
+{% include "swap_app/navbar.html" %}
+
+<div class="row">
+  <div class ="swap__container">
+    <div class="swap__left">
+      <div class="swap__image">
+        <div class="swap__image__heading">{{ vitem.item_name}}</div>
+        <div class="swap__image__content">
+          <a href=" {{ vitem.image.url }}">
+            <img src="{% thumbnail vitem.image 400x0 %}" class="image-detail d-none d-md-block"  alt="No Image Available" />
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="swap__right">
+      <div class="swap__description">
+        <div class="swap__description__heading">Description</div>
+        <div class="swap__description__content">
+          {{ vitem.item_description}}</br></br>
+          Asking Price $ {{ price }}</br></br>
+          Contact:</br>
+           {{ vitem.contact_name }}:</br>
+          Phone:{{ vitem.contact_phone}}</br>
+          Email:{{ vitem.contact_email }}</br>
+          Listed: {{ vitem.create_date }}</br>
+          {% if vitem.sold %}
+            Sold
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
 {% endblock content %}

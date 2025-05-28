@@ -44,8 +44,6 @@ urlpatterns = [
     path("contact_us/", views.contact_us, name="contact_us"),
 
     # Events
-
-
     path("event_detail/<int:id>/", views.event_detail, name="event_detail"),
 
 
@@ -58,13 +56,20 @@ urlpatterns = [
     path("event_load", views.event_load, name="event_load"),
     path("membership_load/", views.membership_load, name = "membership_load"),
     path("question_load/", views.question_load, name = "question_load"),
+    path("roster_search/", views.roster_search, name = "roster_search"),
 
     path("swap_app/index", views.swap_meet, name="swap_meet"),
 
     # User Authorization Paths
-
     path("update_profile/", views.update_profile, name='update_profile'),
 
-
+  # k8qik calendar
+    path('k8qik_calendar/staff_home/', views.staff_home, name="staff_home"),
+    path('k8qik_calendar/member_home/', views.member_home, name="member_home"),
+    path('calendar/', views.calendar, name="calendar"),
+    path('add_event/', views.add_event, name="add_event"),
+    path('update/', views.update, name="update"),
+    path('remove/', views.remove, name="remove"),
+    path('all_events/', views.all_events, name="all_events"),
 
 ]

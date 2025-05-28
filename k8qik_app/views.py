@@ -8,22 +8,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, get_user_model,login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-
-##############################
-# Signin with Google
-##############################
-from django.views.decorators.csrf import csrf_exempt
-from google.oauth2 import id_token
-from google.auth.transport import requests
-
-#############################
-# Google Calenader
-############################
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from google_auth_oauthlib.flow import InstalledAppFlow
-from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
+from django.http import JsonResponse
 
 import pytz
 from pathlib import Path
@@ -50,12 +35,15 @@ from .models import (
     Links,
     RagChewer,
     Equipment,
-    Event,
+    RecentEvent,
     EventImages,
     TechQuestions,
     GeneralQuestions,
     ExtraQuestions,
+    Event
 )
+
+
 
 from swap_app.models import SwapMeet
 
@@ -63,7 +51,7 @@ User = get_user_model()
 
 
 def home(request):
-  events = Event.objects.all()
+  recent_events = RecentEvent.objects.all()
   swapitems = SwapMeet.objects.all()
   techquestions = TechQuestions.objects.all().order_by('?')[:1]
   if techquestions:
@@ -81,65 +69,9 @@ def home(request):
     randomextra = choice(extraquestions)
   else:
     randomextra = ""
-#  comingevents = fetch_events(request)  # uncomment this to fetch items from Google Calendar
-  comingevents = ["summary:none"]
-  return render(request, 'k8qik_app/home.html', {"events":events, 'swapitems':swapitems, 'randomtech':randomtech, 'randomgeneral':randomgeneral, 'randomextra':randomextra, "comingevents":comingevents})
+  comingevents = Event.objects.all()
 
-def fetch_events(request):
-
-    creds = None
-    # The file token.json stores the user's access and refresh tokens, and is
-    # created automatically when the authorization flow completes for the first
-    # time.
-    if os.path.exists('token.json'):
-        creds = Credentials.from_authorized_user_file('token.json', SCOPES)
-    # If there are no (valid) credentials available, let the user log in.
-    if not creds or not creds.valid:
-        if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
-            flow = InstalledAppFlow.from_client_secrets_file(
-                "credentials.json", SCOPES
-             )
-            creds = flow.run_local_server(port=0)
-        # Save the credentials for the next run
-        with open('token.json', 'w') as token:
-            token.write(creds.to_json())
-
-########################################### test retrieval to print
-
-#    try:
-        service = build("calendar", "v3", credentials=creds)
-
-        # Call the Calendar API
-        now = datetime.datetime.now(tz=datetime.timezone.utc).isoformat()
-#        print("Getting the upcoming 10 events")
-        events_result = (
-            service.events()
-            .list(
-                calendarId="011moh59m2hrgf6cdia5m75hho@group.calendar.google.com",
-                timeMin=now,
-                maxResults=10,
-                singleEvents=True,
-                orderBy="startTime",
-            )
-            .execute()
-        )
-#        print("after events_result")
-        events = events_result.get("items", [])
-        if not events:
-            print("No upcoming events found.")
-            return
-
-        # Prints the start and name of the next 10 events
-        for event in events:
-            start = event["start"].get("dateTime", event["start"].get("date"))
-
-            print(start, event["summary"])
-    return (events)
-
-
-
+  return render(request, 'k8qik_app/home.html', {"recent_events":recent_events, 'swapitems':swapitems, 'randomtech':randomtech, 'randomgeneral':randomgeneral, 'randomextra':randomextra, "comingevents":comingevents})
 
 
 ######################################
@@ -312,6 +244,21 @@ def member_view(request, id):
 def net_scripts(request):
     return render(request, 'k8qik_app/net_scripts.html')
 
+def roster_search(request):
+  if request.method == 'POST':
+    search = request.POST['search']
+    user = User.objects.filter(username = search.upper()).first()
+    if user:
+      member = user.member
+      return render(request, 'k8qik_app/member_view.html', {'member':member})
+    member_first = User.objects.filter(first_name__contains = search)
+    member_last = User.objects.filter(last_name__contains = search)
+    print(member_first)
+    print(member_last)
+    return render(request, "k8qik_app/roster_search.html", {'member_first':member_first, 'member_last':member_last})
+  else:
+    return render(request, "k8qik_app/roster_search.html", {})
+
 
 ######################################
 # Administration Menu
@@ -334,7 +281,7 @@ def contact_us(request):
     return render(request, 'k8qik_app/contact_us.html', {'mem':mem})
 
 ######################################
-# Events
+# Recent  Events
 ######################################
 
 
@@ -344,7 +291,7 @@ def event_load(request):
         eventform = EventLoadForm(request.POST)
         imageform = EventPhotosForm(request.POST, request.FILES)
         if eventform.is_valid():
-            newevent = Event.objects.create(
+            newevent = RecentEvent.objects.create(
             name = eventform.cleaned_data['name'],
             event_date =eventform.cleaned_data['event_date'],
             description=eventform.cleaned_data['description'],
@@ -370,13 +317,13 @@ def event_load(request):
     return render(request, 'k8qik_app/event_load.html', {})
 
 def event_list(request):
-    events = Event.objects.all()
+    events = RecentEvent.objects.all()
     return render(request, 'k8qik_app/home.html', {"events":events})
 
 def event_detail(request, id):
-    event = Event.objects.get(pk=id)
-    photos = EventImages.objects.filter(event=event.pk)
-    return render(request, 'k8qik_app/event_detail.html', {'event':event, 'photos':photos})
+    recent_event = RecentEvent.objects.get(pk=id)
+    photos = EventImages.objects.filter(event=recent_event.pk)
+    return render(request, 'k8qik_app/event_detail.html', {'recent_event':recent_event, 'photos':photos})
 
 
 ################################################
@@ -416,8 +363,8 @@ def membership_load(request):
                               address1 = row['Address'],
 
                               city = row['City, State, Zip'],
-#                              state = row['State'],
-#                              zip_code = row['Zip'],
+                              state = row['State'],
+                              zip_code = row['Zip'],
                               home_phone = row['Hm. Phone'],
                               cell_phone = row['Cell Phone'],
                               position = '',
@@ -496,3 +443,64 @@ def question_load(request):
     else:
         form=LoadQuestionForm()
     return render(request, "k8qik_app/question_load.html", {"form": form})
+
+#############################################
+#  K8QIK Calendar                           #
+#############################################
+
+def staff_home(request):
+    return render(request, "k8qik_calendar/staff_home.html")
+
+def member_home(request):
+    return render(request, "k8qik_calendar/member_home.html")
+
+def calendar(request):
+    all_events = Event.objects.all()
+    context = {
+        "events":all_events,
+    }
+    return render(request,'k8qik_calendar/calendar.html',context)
+
+def all_events(request):
+    all_events = Event.objects.all()
+    out = []
+    for event in all_events:
+        out.append({
+            'title': event.title,
+            'id': event.id,
+            'start': event.start.strftime("%m/%d/%Y, %H:%M:%S"),
+            'end': event.end.strftime("%m/%d/%Y, %H:%M:%S"),
+        })
+
+    return JsonResponse(out, safe=False)
+
+def add_event(request):
+    start = request.GET.get("start", None)
+    end = request.GET.get("end", None)
+    title = request.GET.get("title", None)
+    event = Event(title=str(title), start=start, end=end)
+    event.save()
+    data = {}
+    return JsonResponse(data)
+
+
+def update(request):
+    start = request.GET.get("start", None)
+    end = request.GET.get("end", None)
+    title = request.GET.get("title", None)
+    id = request.GET.get("id", None)
+    event = Event.objects.get(id=id)
+    event.start = start
+    event.end = end
+    event.title = title
+    event.save()
+    data = {}
+    return JsonResponse(data)
+
+
+def remove(request):
+    id = request.GET.get("id", None)
+    event = Event.objects.get(id=id)
+    event.delete()
+    data = {}
+    return JsonResponse(data)

@@ -1,5 +1,15 @@
 {% load allauth %}
 
+<head>
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
+    </script>
+    <link rel="stylesheet" href="/static/css/global.css" />
+</head>
+
+
 <nav class="navbar navbar-expand-sm" style="background-color: #b6d6ed;">
 	<div class="container-fluid">
 		<a class="navbar-brand" href="/">K8QIK.org</a>
@@ -68,12 +78,14 @@
 							{% if user.is_staff %}
 								</br>
 								<li><a class="dropdown-item" href="/load_ragchewer">Load Rag Chewer</a></li>
-								<li><a class="dropdown-item" href="/event_load">Store New Event</a></li>
+								<li><a class="dropdown-item" href="/event_load">Add Recent  Event</a></li>
 								<li><a class="dropdown-item" href="{% url 'member_add' %} ">Add Member</a></li>
-								<li><a class="dropdown-item" href="/admin/">Administrator</a></li>
+
+
 							{% endif %}
 							{% if user.is_superuser %}
-								</br>
+                </br>
+                <li><a class="dropdown-item" href="/admin/">Administrator</a></li>
 								<li><a class="dropdown-item" href="/membership_load">Load Membership</a></li>
 								<li><a class="dropdown-item" href="/question_load">Load Questions</a></li>
 							{% endif %}
@@ -85,7 +97,7 @@
           <a href="{% url 'account_logout' %}" class="btn btn-danger btn-sm">Sign Out</a>
         {% else %}
           <li class="nav-item "><a class="btn btn-primary btn-sm" href=" {% url 'account_login' %}">Sign In</a></li>
-          <li  <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#signinModal">Sign-in Modal</button></li>
+<!--          <li  <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#signinModal">Sign-in Modal</button></li> -->
         {% endif %}
 
 
@@ -93,21 +105,3 @@
 		</div>
 	</div>
 </nav>
-
-
-<!-- Sign-internet. Modal -->
-<div class="modal fade" id="signinModal" tabindex="-1" aria-labelledby="signinModal" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h1 class="modal-title fs-5" id="signinModal">Sign-in</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body" >
-Test again..
-              <div data-bs-target="url 'account_login' as login_url %}"></div>
-
-            </div>
-        </div>
-    </div>
-</div>

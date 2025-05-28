@@ -4,6 +4,7 @@
 
 {% load static %}
 {% load thumbnail %}
+{% load allauth %}
 
 <head>
     <!-- Bootstrap CDN -->
@@ -25,21 +26,23 @@
 							<div class="activities__panel">
 								<div class="activities__panel__heading">Club Activities</div>
 								<div class="activities__panel__content">
-                                    <ul>
-                                        <h4>Club Meetings</h4>
-                                        First Thursday each month, 7:00 pm.</br>
-                                        EMA Building</br>
-                                        240 Baldwin Dr.<br>
-                                        Lancaster, Ohio 43130.
-                                        </p>
-                                        <p>
-                                        <h4>Weekly Monday Nets</h4>
-                                        9:00 am Breakfast Net 147.03 </br>
-                                        7:00 pm ARES Weather Spotter 146.70 </br>
-                                        8:00 PM Radio Newsline 147.030 <br>
-                                        9:00 PM Club Net 147.030 <br>
-                                    </ul>
-								</div>
+                  <ul>
+                    <p>
+                      <h4>Club Meetings</h4>
+                      First Thursday each month, 7:00 pm.</br>
+                      EMA Building</br>
+                      240 Baldwin Dr.<br>
+                      Lancaster, Ohio 43130.
+                    </p>
+                    <p>
+                      <h4>Weekly Monday Nets</h4>
+                      9:00 am Breakfast Net 147.03 </br>
+                      7:00 pm ARES Weather Spotter 146.70 </br>
+                      8:00 PM Radio Newsline 147.030 <br>
+                      9:00 PM Club Net 147.030 <br>
+                    </p>
+                  </ul>
+  							</div>
 							</div>
 						</div>
 						<div class="main__left__freq">
@@ -47,21 +50,21 @@
 								<div class="freq__panel__heading">Club Repeaters</div>
 								<div class="freq__panel_content">
 									<ul>
-                                        <li>146.700 - MHZ CTCSS 94.8 Hz </br>(FM Analog)</li>
-                                        <li>147.030 + MHz CTCSS 71.9 Hz </br>(FM Analog)</li>
-                                        <li>443.875 + MHz CTCSS 71.9 Hz </br>(FM Analog, C4FM Digital)</li>
-                                        <li>443.300 + MHZ (C4FM Digital Ohio Link)</li>
-                                        <li>147.555 MHz Simplex</li>
-                                        <li>146.520 MHz Simplex</li>
-                                        <li>Via EchoLink K8QIK-R NODE:405426 </br> (147.030 Repeater)&nbsp;
-                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
-                                target="_blank">NODE STATUS</a>
-                                        </li>
-                                        <li>Via EchoLink K8QIK-L NODE:526398 </br> (146.700 Repeater)&nbsp;
-                                            <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
-                                target="_blank">NODE STATUS</a>
-                                        </li>
-                	                </ul>
+                    <li>146.700 - MHZ CTCSS 94.8 Hz </br>(FM Analog)</li>
+                    <li>147.030 + MHz CTCSS 71.9 Hz </br>(FM Analog)</li>
+                    <li>443.875 + MHz CTCSS 71.9 Hz </br>(FM Analog, C4FM Digital)</li>
+                    <li>443.300 + MHZ (C4FM Digital Ohio Link)</li>
+                    <li>147.555 MHz Simplex</li>
+                    <li>146.520 MHz Simplex</li>
+                    <li>Via EchoLink K8QIK-R NODE:405426 </br> (147.030 Repeater)&nbsp;
+                      <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
+                          target="_blank">NODE STATUS</a>
+                    </li>
+                    <li>Via EchoLink K8QIK-L NODE:526398 </br> (146.700 Repeater)&nbsp;
+                      <a href="http://www.echolink.org/links.jsp?lat_deg=&lat_min=&lat_NS=North&lon_deg=&lon_min=&lon_EW=West&gs=&sel=city&city=Lancaster&state=OH&country=US&d=1"
+                        target="_blank">NODE STATUS</a>
+                    </li>
+                  </ul>
 								</div>
 							</div>
 						</div>
@@ -69,99 +72,179 @@
 				</div>
 
 				<div class="main__center">
-				    <div class="main__center__container">
-                        <div class="center__intro__panel">
-                            <div class="intro__panel">
-                                <div class="intro__panel__heading" >Who we</div>
-                                <div class="intro__panel__content">
-                                    Our club is a diverse group of men, women and
-                                    youth interested in electronics and radio
-                                    communications. Joining an amateur radio club
-                                    offers you:</p>
-                                    <li>Instruction and tutoring</li>
-                                    <li>Additional advanced training</li>
-                                    <li>Work on electronic DIY projects</li>
-                                    <li>Access to club radio equipment which offers an opportunity for hands-on” experience.</li></p>
-                                    Hams provide Emergency Communications on a
-                                    volunteer basis during times of local and national
-                                    disasters. Amateur Radio Operators (Hams)
-                                    volunteer their communications skills to Police,
-                                    Fire and other Local, State and Federal agencies
-                                    during these times of emergency. During such an
-                                    event, Amateur Radio is often the only working
-                                    form of communication still available as storms,
-                                    floods, fires and other disasters can quickly take
-                                     down the public communication infrastructure
-                                    such as cell phones, home phones and the
-                                    internet.
-                                    </p>
-                                    With their emergency power supplies, such as
-                                    batteries, solar panels and generators, amateur
-                                    radio operators can get on the air and provide fast
-                                    and reliable communications in almost any condition.
-                                    <a href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >(More Info)</a>
+				  <div class="main__center__container">
+            <div class="center__intro__panel">
+              <div class="intro__panel">
+                <div class="intro__panel__heading" >Who we</div>
+                <div class="intro__panel__content">
+                  Our club is a diverse group of men, women and
+                  youth interested in electronics and radio
+                  communications. Joining an amateur radio club
+                  offers you:</p>
+                  <li>Instruction and tutoring</li>
+                  <li>Additional advanced training</li>
+                  <li>Work on electronic DIY projects</li>
+                  <li>Access to club radio equipment which offers an opportunity for hands-on” experience.</li></p>
+                  Hams provide Emergency Communications on a
+                  volunteer basis during times of local and national
+                  disasters. Amateur Radio Operators (Hams)
+                  volunteer their communications skills to Police,
+                  Fire and other Local, State and Federal agencies
+                  during these times of emergency. During such an
+                  event, Amateur Radio is often the only working
+                  form of communication still available as storms,
+                  floods, fires and other disasters can quickly take
+                  down the public communication infrastructure
+                  such as cell phones, home phones and the internet.
+                  </p>
+                  With their emergency power supplies, such as
+                  batteries, solar panels and generators, amateur
+                  radio operators can get on the air and provide fast
+                  and reliable communications in almost any condition.
+                  <a href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >(More Info)</a>
+                  <a href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >
+                  <p class="blink"> Join us!</p></a>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="center__coming__events">
+              <div class="coming__events__panel">
+                <div class="coming__events__heading" >Upcoming Events:</div>
+                  <div class="coming__events_content">
+                     {% for comingevent in comingevents%}
+                      {{ comingevent.start }}
+                      {{ comingevent.title }}</br></br>
+                    {% endfor %}
+                    {% if user.is_staff %}
+                      <a href="k8qik_calendar/staff_home">Full Calendar</a>
+                    {% else %}
+                      <a href="k8qik_calendar/member_home">Full Calendar</a>
+                    {% endif %}
 
-                                        <a href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >
-                                            <p class="blink"> Join us!</p></a>
+<!--                  <iframe src="https://calendar.google.com/calendar/embed?title=K8QIK%20Events%20Calendar&amp;mode=AGENDA&showTitle=0&amp;height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&amp;color=%23182C57&amp;ctz=America%2FNew_York" style="border-width:0;" width="100%" height="300" frameborder="0" scrolling="no">
+                    </iframe>
+                    <div>
+                      <a href="https://calendar.google.com/calendar/embed?src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&ctz=America/New_York"
+                        style="text-align: center;" target="_blank">[Full Sized Calendar]
+                      </a>-->
 
-                                    </p>
-                                </div>
+                  </div>
+                </div>
+              </div>
+              <div class="center__questions__panel">
+                <div class="question__container">
+                  <div class="tech__question__card">
+                    <div class="question__card__heading">Technician</div>
+                      <div class="question__card__content">
+                        {{randomtech.question}}</br></br>
+                          {% if randomtech.correct == 0 %}
+                          <div class="answer__container">
+                            <div class="answer__choice>">
+                              <div class="answer__choice__content">
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">A.</button>
+                              </div>
                             </div>
-                        </div>
-                        <div class="center__coming__events">
-                            <div class="coming__events__panel">
-                                <div class="coming__events__heading" >Upcoming Events:</div>
-                                <div class="coming__events_content">
-<!---                                   {% for comingevent in comingevents%}
-                                        {{ comingevent.start.dateTime }}
-                                        {{ comingevent.summary }}</br></br>
-                                    {% endfor %}
--->
-
-                                    <iframe src="https://calendar.google.com/calendar/embed?title=K8QIK%20Events%20Calendar&amp;mode=AGENDA&showTitle=0&amp;height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&amp;color=%23182C57&amp;ctz=America%2FNew_York" style="border-width:0;" width="100%" height="300" frameborder="0" scrolling="no">
-                                    </iframe>
-                                    <div>
-                                        <a href="https://calendar.google.com/calendar/embed?src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&ctz=America/New_York"
-                                        style="text-align: center;" target="_blank">[Full Sized Calendar]
-                                        </a>
-                                    </div>
-                                </div>
+                            <div class="answer__narrative>">
+                              <div class="answer__narrative__content">
+                                {{ randomtech.a }} </br>
+                              </div>
                             </div>
-                        </div>
-                        <div class="center__questions__panel">
-                            <div class="question__container">
-                                <div class="tech__question__card">
-                                    <div class="question__card__heading">Technician</div>
-                                    <div class="question__card__content">
-                                            {{randomtech.question}}</br></br>
-                                            {% if randomtech.correct == 0 %}
-
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">A.</button>
-                                                {{ randomtech.a }} </br>
-                                            {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">A.</button>
-                                                {{ randomtech.a }} </br>
-                                            {% endif %}
-                                            {% if randomtech.correct == 1 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">B.</button>
-                                                {{ randomtech.b }} </br>
-                                            {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">B.</button>
-                                                {{ randomtech.b }} </br>
-                                            {% endif %}
+                          </div>
+                        {% else %}
+                          <div class="answer__container">
+                            <div class="answer__choice>">
+                              <div class="answer__choice__content">
+                                <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">A.</button>
+                              </div>
+                            </div>
+                            <div class="answer__narrative>">
+                              <div class="answer__narrative__content">
+                                {{ randomtech.a }} </br>
+                              </div>
+                            </div>
+                          </div>
+                        {% endif %}
+                        {% if randomtech.correct == 1 %}
+                          <div class="answer__container">
+                            <div class="answer__choice>">
+                              <div class="answer__choice__content">
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">B.</button>
+                              </div>
+                            </div>
+                            <div class="answer__narrative>">
+                              <div class="answer__narrative__content">
+                                {{ randomtech.b }} </br>
+                              </div>
+                            </div>
+                          </div>
+                        {% else %}
+                          <div class="answer__container">
+                            <div class="answer__choice>">
+                              <div class="answer__choice__content">
+                                <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">B.</button>
+                              </div>
+                            </div>
+                            <div class="answer__narrative>">
+                              <div class="answer__narrative__content">
+                                {{ randomtech.b }} </br>
+                              </div>
+                            </div>
+                          </div>
+                        {% endif %}
                                             {% if randomtech.correct == 2 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">C.</button>
-                                                {{ randomtech.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">C.</button>
-                                                {{ randomtech.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomtech.correct == 3 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">D.</button>
-                                                {{ randomtech.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techcorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#techincorrectModal">D.</button>
-                                                {{ randomtech.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"data-bs-toggle="modal" data-bs-target="#techincorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomtech.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
 
                                     </div>
@@ -171,32 +254,116 @@
                                     <div class="question__card__content" >
                                             {{randomgeneral.question}}</br></br>
                                             {% if randomgeneral.correct == 0 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">A.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">A.</button>
-                                            {{ randomgeneral.a }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomgeneral.correct == 1 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">B.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">B.</button>
-                                                {{ randomgeneral.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomgeneral.correct == 2 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">C.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">C.</button>
-                                                {{ randomgeneral.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomgeneral.correct == 3 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">D.</button>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalcorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
                                                 {{ randomgeneral.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">D.</button>
-                                                {{ randomgeneral.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                      <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#generalincorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomgeneral.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                     </div>
                                 </div>
@@ -205,33 +372,116 @@
                                     <div class="question__card__content" >
                                             {{randomextra.question}}</br></br>
                                             {% if randomextra.correct == 0 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">A.</button>
-                                                {{ randomextra.a }}</br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.a }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">A.</button>
-                                                {{ randomextra.a }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">A.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.a }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomextra.correct == 1 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">B.</button>
-                                                {{ randomextra.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.b }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">B.</button>
-                                                {{ randomextra.b }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">B.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.b }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomextra.correct == 2 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">C.</button>
-                                                {{ randomextra.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.c }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button  type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">C.</button>
-                                                {{ randomextra.c }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">C.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.c }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
                                             {% if randomextra.correct == 3 %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">D.</button>
-                                                {{ randomextra.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extracorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                     {{ randomextra.d }}</br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% else %}
-                                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">D.</button>
-                                                {{ randomextra.d }} </br>
+                                              <div class="answer__container">
+                                                <div class="answer__choice>">
+                                                  <div class="answer__choice__content">
+                                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#extraincorrectModal">D.</button>
+                                                  </div>
+                                                </div>
+                                                <div class="answer__narrative>">
+                                                  <div class="answer__narrative__content">
+                                                    {{ randomextra.d }} </br>
+                                                  </div>
+                                                </div>
+                                              </div>
                                             {% endif %}
+
+
+
                                     </div>
                                 </div>
                             </div>
@@ -245,10 +495,10 @@
                                 <div class="recent_events_heading">Recent Events</div>
                                 <div class="recent__events_content">
                                     <ul>
-                                        {% for event in events %}
+                                        {% for recent_event in recent_events %}
                                             <div>
-                                                <li>  <a href="{% url 'event_detail' event.id %}">{{ event.event_date}} </a></li>
-                                                {{ event.name }}
+                                                <li>  <a href="{% url 'event_detail' recent_event.id %}">{{ recent_event.event_date}} </a></li>
+                                                {{ recent_event.name }}
                                             </div>
                                         {% empty %}
                                             <li> No Events on file yet.</li>
@@ -285,20 +535,6 @@
                             </div>
                         </div>
 
-<!--  The included code would display the google calendar in the right panel
-                        <div class="calander__panel">
-                            <div class="calendar__panel__heading">Club Calendar</div>
-                            <div class="calendar__panel__content">
-                                <iframe src="https://calendar.google.com/calendar/embed?title=K8QIK%20Events%20Calendar&amp;mode=AGENDA&showTitle=0&amp;height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&amp;color=%23182C57&amp;ctz=America%2FNew_York" style="border-width:0;" width="100%" height="420" frameborder="0" scrolling="no">
-                                </iframe>
-                                <div>
-                                    <a href="https://calendar.google.com/calendar/embed?src=011moh59m2hrgf6cdia5m75hho%40group.calendar.google.com&ctz=America/New_York"
-                                        style="text-align: center;" target="_blank">[Full Sized Calendar]
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
--->
 
 
                     </div>
@@ -490,7 +726,7 @@
     </div>
 </div>
 
-<!-- General Incorrect Modal -->
+<!-- Extra Incorrect Modal -->
 <div class="modal fade" id="extraincorrectModal" tabindex="-1" aria-labelledby="extraincorrectModal" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -524,4 +760,7 @@
         </div>
     </div>
 </div>
+
+
+
 {% endblock content%}

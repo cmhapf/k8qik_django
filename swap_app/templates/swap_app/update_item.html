@@ -4,6 +4,10 @@ Update Item
 {% endblock %}
 {% block content %}
 
+<link rel="stylesheet" href="/static/css/global.css" />
+<!-- Navigation-->
+{% include "swap_app/navbar.html" %}
+
 <div><h2> Update Your Item on Swap Meet</h2></div>
 <div>
   <form  method="post"  enctype="multipart/form-data">
@@ -11,7 +15,7 @@ Update Item
 
   {{ form.as_p }}
 
-   <br/><br/>
+   <br/>
   <button type="submit" class="btn btn-secondary">Update</button>
 
 </form>

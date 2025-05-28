@@ -1,26 +1,18 @@
 {% extends "k8qik_app/base.html" %}
 {% block title %}
-  LAFCARC Amateur Radio Links
+  K8QIK Amateur Radio Links
 {%endblock title %}
 {% block content%}
 
-<div id="content">
-    <div class="row" id="cols-of-content">
-        <div class="col-sm-2" id="left-col"><!-- Left Col -->
-         </div><!-- End Left Col -->
+<div class="center__text">
+  <h2>Amateur Radio Links</h2>
+  <h5>From the links listed on this page, you can jump off to some rather neat sites.</h5>
+</div>
 
-
-
-   <div class="col-sm-8" id="center-content"><!-- Center Content -->
-      <h2>Amateur Radio Links</h2>
-
-      <div class="descript">
-        <h5>From the links listed on this page, you can jump off to some rather neat sites.</h5>
-      </div>
-
-
-<div class="row">
-    <div class="col-sm-6">
+<div class="doc__container">
+  <div class="doc__left">
+    <div class="doc__card">
+      <div class="doc__card__content">
         <h4>Government/Regulatory</h4>
         <ul>
             {% for link in links %}
@@ -54,105 +46,88 @@
             {% endfor %}
         </ul>
         <h4>Ham Publications</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'Publications' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-
-                    <h4>Weather</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'Weather' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-                </div>
-
-                <div class="col-sm-6">
-
-                   <h4>American Radio Relay League (ARRL)</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'American Radio Relay League (ARRL)' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-
-                    <h4>Safety</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'Safety' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-
-                   <h4>Morse Code</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'Morse Code' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-
-                   <h4>SDR Hardware / Software</h4>
-                   <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'SDR Hardware / Software' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                   </ul>
-
-                    <h4>Specialty Ham Links</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'Specialty Ham Links' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-
-                 <h4>Dealers/Manufacturers</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'Dealers / Maufacturers' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-
-                <h4>Suggested by Boy Scouts</h4>
-                    <ul>
-                        {% for link in links %}
-                            {% if link.classification == 'Suggested by Site Users' %}
-                                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-
-                </div>
+        <ul>
+          {% for link in links %}
+            {% if link.classification == 'Publications' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <h4>Weather</h4>
+        <ul>
+          {% for link in links %}
+            {% if link.classification == 'Weather' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+         {% endfor %}
+        </ul>
+      </div>
     </div>
-
-
-                    </div><!-- End Center Content -->
-
-                    <div class="col-sm-2" >
-                        <!-- Right Col -->
-                                                </div>
-
-                   </div><!-- cols of content-->
-
-
-
-
-            </div><!-- End Content -->
+  </div>
+  <div class="doc__left">
+    <div class="doc__card">
+      <div class="doc__card__content">
+        <h4>American Radio Relay League (ARRL)</h4>
+        <ul>
+          {% for link in links %}
+            {% if link.classification == 'American Radio Relay League (ARRL)' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <h4>Safety</h4>
+        <ul>
+          {% for link in links %}
+            {% if link.classification == 'Safety' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <h4>Morse Code</h4>
+        <ul>
+          {% for link in links %}
+            {% if link.classification == 'Morse Code' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <h4>SDR Hardware / Software</h4>
+        <ul>
+          {% for link in links %}
+            {% if link.classification == 'SDR Hardware / Software' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <h4>Specialty Ham Links</h4>
+          <ul>
+          {% for link in links %}
+            {% if link.classification == 'Specialty Ham Links' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <h4>Dealers/Manufacturers</h4>
+        <ul>
+          {% for link in links %}
+            {% if link.classification == 'Dealers / Maufacturers' %}
+              <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <h4>Suggested by Boy Scouts</h4>
+          <ul>
+            {% for link in links %}
+              {% if link.classification == 'Suggested by Site Users' %}
+                <li><a href="{{ link.link_url }}"> {{ link.description }}</a>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+       </div>
+    </div>
+  </div><
+</div>
 
 
 

@@ -39,7 +39,7 @@ urlpatterns = [
     path('', include('k8qik_app.urls')),
     path('VESessions/', include('vesessions_app.urls')),
     path('', include('swap_app.urls')),
-    path('', include('calendar_integration.urls')),
+##    path('calendar_integration/', include('calendar_integration.urls')),
     path('accounts/', include('allauth.urls')),
 
 ]

@@ -18,6 +18,7 @@ cert.key
 .gitignore
 credentials.json
 token.json
+Hold.txt
 
 client_secret.json
 *alter_*

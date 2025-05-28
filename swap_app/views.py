@@ -5,17 +5,22 @@ from django.views.generic.list import ListView
 from django.contrib import messages
 from .models import SwapMeet
 from .forms import SwapmeetForm, SwapUpdateForm
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, get_user_model,login
 
-
+User = get_user_model()
 
 def index(request):
   return render(request, "swap_app/index.html")
 
 @login_required
 def add_item(request):
-  if request.method =="POST":
-    if request.user.is_authenticated:
+  if request.user.is_authenticated:
       username= request.user.username
+      firstname=request.user.first_name
+      email=request.user.email
+  if request.method =="POST":
+
     form = SwapmeetForm(request.POST, request.FILES)
 
     if form.is_valid():
@@ -37,7 +42,11 @@ def add_item(request):
       form = SwapmeetForm(request.POST)
       messages.error(request, "The data on the form did not validate.")
       return render(request, 'swap_app/add_item.html', {'form':form})
-  form=SwapmeetForm()
+  initial = {'contact_name': firstname,
+            'contact_email': email,
+   }
+  form=SwapmeetForm(initial=initial)
+
   return render(request, 'swap_app/add_item.html', {'form':form})
 
 
@@ -78,9 +87,17 @@ def update_item(request,pk):
         sitem.image = swapform.cleaned_data["image"]
       sitem.sold = swapform.cleaned_data["sold"]
       sitem.save()
-      messages.success(request, "swap_app/itemlist.html")
-
-      return render(request, "swap_app/update_item.html", {'swapform':swapform})
+      messages.success(request, "You item has been updated....")
+      initial = {'contact_name':sitem.contact_name,
+             'contact_email':sitem.contact_email,
+             'contact_phone':sitem.contact_phone,
+             'item_name':sitem.item_name,
+             'item_description':sitem.item_description,
+             'asking_price':sitem.asking_price,
+             'image':sitem.image,
+             'sold':sitem.sold,}
+      form=SwapUpdateForm(initial=initial)
+      return render(request, "swap_app/update_item.html", {'form':form})
 
     else:
       swapform = SwapUpdateForm(request.POST)

@@ -103,17 +103,17 @@ class Equipment(models.Model):
 ###################################
 # Event Photos
 ###################################
-class Event(models.Model):
+class RecentEvent(models.Model):
   name = models.CharField(max_length=100)
   event_date = models.DateField( null=True, blank=True)
   description = models.TextField(max_length=2000, null=True, blank=True)
   create_date = models.DateTimeField(auto_now=True)
 
   class Meta:
-    verbose_name_plural = "Events"
+    verbose_name_plural = "Recent Events"
 
 class EventImages(models.Model):
-  event=models.ForeignKey(Event, on_delete=models.CASCADE)
+  event=models.ForeignKey(RecentEvent, on_delete=models.CASCADE)
   photo = models.ImageField(upload_to='uploads/events/')
 
 class TechQuestions(models.Model):
@@ -154,3 +154,18 @@ class ExtraQuestions(models.Model):
 
   class Meta:
     verbose_name_plural = "Extra Questions"
+
+
+###################################
+# K8QIK Calendar
+###################################
+class Event(models.Model):
+  title = models.CharField(max_length=200)
+  start = models.DateTimeField()
+  end = models.DateTimeField()
+
+  class Meta:
+    verbose_name_plural = "Calendar Events"
+
+  def __str__(self):
+    return self.title
