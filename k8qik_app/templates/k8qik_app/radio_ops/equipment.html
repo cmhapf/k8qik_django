@@ -3,6 +3,7 @@
 {% block title %}LAFCARC Equipment{% endblock %}
 {% block content %}
 
+{% load static %}
 {% load thumbnail %}
 
 <head>
@@ -11,7 +12,7 @@
         href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
     </script>
-    <link rel="stylesheet" href="/static/css/global.css" />
+    <link rel="stylesheet" href="{% static '/css/global.css' %}" />
 
 </head>
 <div class="main">

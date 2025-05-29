@@ -12,7 +12,7 @@
         href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
     </script>
-    <link rel="stylesheet" href="/static/css/global.css" />
+    <link rel="stylesheet" href="{% static '/css/global.css' %}" />
 
 </head>
 
@@ -101,8 +101,8 @@
                   batteries, solar panels and generators, amateur
                   radio operators can get on the air and provide fast
                   and reliable communications in almost any condition.
-                  <a href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >(More Info)</a>
-                  <a href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >
+                  <a href="{% static '/pdf/Brochure2022-10-19.pdf' %}" target="_blank" >(More Info)</a>
+                  <a href="{% static '/pdf/MembershipApp2022-10-22.pdf' %}" target="_blank" >
                   <p class="blink"> Join us!</p></a>
                   </p>
                 </div>
@@ -112,10 +112,13 @@
               <div class="coming__events__panel">
                 <div class="coming__events__heading" >Upcoming Events:</div>
                   <div class="coming__events_content">
-                     {% for comingevent in comingevents%}
-                      {{ comingevent.start }}
-                      {{ comingevent.title }}</br></br>
-                    {% endfor %}
+                  {% for comingevent in comingevents%}
+                      {{ comingevent.title }}</br>
+                      {{ comingevent.start }} -{{ comingevent.end }}
+                      </br></br>
+                  {% endfor %}
+
+
                     {% if user.is_staff %}
                       <a href="k8qik_calendar/staff_home">Full Calendar</a>
                     {% else %}

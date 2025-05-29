@@ -1,4 +1,5 @@
 {% load allauth %}
+{% load static %}
 
 <head>
     <!-- Bootstrap CDN -->
@@ -6,7 +7,7 @@
         href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
     </script>
-    <link rel="stylesheet" href="/static/css/global.css" />
+    <link rel="stylesheet" href="{% static '/css/global.css' %}" />
 </head>
 
 
@@ -29,8 +30,8 @@
 					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
 						<li><a class="dropdown-item" href="/silentkeys_list/">Silent Keys</a></li>
 						<li><a class="dropdown-item" href="/club_info/docs">Documents</a></li>
-						<li><a class="dropdown-item" href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >Brochure</a></li>
-						<li><a class="dropdown-item" href="/static/pdf/MembershipApp2022-10-22.pdf" target="_blank" >Membership</a></li>
+						<li><a class="dropdown-item" href="{% static '/pdf/Brochure2022-10-19.pdf' %}" target="_blank" >Brochure</a></li>
+						<li><a class="dropdown-item" href="{% static '/pdf/MembershipApp2022-10-22.pdf" target="_blank' %}" >Membership</a></li>
 						<li><a class="dropdown-item" href="/ragchewer_list">Rag Chewer</a></li>
 					</ul>
 				</li>
