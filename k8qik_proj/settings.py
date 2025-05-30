@@ -17,13 +17,10 @@ from decouple import config
 from django.urls import reverse_lazy
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv('.env.local')
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
@@ -31,14 +28,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: keep the secret key used in production secret!
-DEBUG = bool(os.getenv("DEBUG", default=0))
+DEBUG = (os.environ.get('DEBUG') == "True")
 
-#ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
-ALLOWED_HOSTS =['w8alt.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS","127.0.0.1").split(",")
+#ALLOWED_HOSTS =['w8alt.com', 'localhost', '127.0.0.1']
 
 
-#CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "https://127.0.0.1").split(".")
-CSRF_TRUSTED_ORIGINS = ["https://w8alt.com", 'https://localhost']
+CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS","https://127.0.0.1").split(",")
+
+#CSRF_TRUSTED_ORIGINS = ["https://w8alt.com", 'https://localhost']
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -152,16 +151,22 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
+# Local Static File Configuration
+
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static')
 ]
-#STATIC_ROOT = os.path.join(BASE_DIR, 'static_cdn')
+#STATIC_URL = '/static/'
 
-STATIC_URL = '/static/'
-#STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+# Docker Static File Configuration
+# Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
+# Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
+
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = 'media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_ROOT = BASE_DIR / "mediafiles"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
