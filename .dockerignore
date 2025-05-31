@@ -21,6 +21,7 @@ venv.bak/
 cert.*
 Dockerfile
 docker-compose.yml
+.github*
 
 ToDo.txt
 

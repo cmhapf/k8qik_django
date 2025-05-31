@@ -153,9 +153,9 @@ USE_TZ = True
 
 # Local Static File Configuration
 
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static')
-]
+#STATICFILES_DIRS = [
+#    os.path.join(BASE_DIR, 'static')
+#]
 #STATIC_URL = '/static/'
 
 # Docker Static File Configuration
