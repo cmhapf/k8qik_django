@@ -12,7 +12,7 @@ services:
       - .env.prod
   k8qik-web:
     build: .
-    image: k8qik-image
+    image: k8qik-image:latest
     container_name: k8qik-container
     depends_on:
       - db

@@ -1,108 +1,72 @@
-
+/* Universal Selecton to adjust to specific browser */
+* {
+  padding: 0;
+  margin: 0;
+}
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000;
 }
 
 #content {
-    background-color: #FFF;
-    border-style: solid;
-    border-width: 2px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 20px;
+  background-color: #9fccf7;
 }
 
-h1, h2, h3, h4 {
-    color: #003295;
+h1,
+h2,
+h3,
+h4 {
+  color: #003295;
 }
 
 h2 {
-    font-size: 25px;
+  font-size: 25px;
 }
 
 h3 {
-    font-size: 18px;
+  font-size: 18px;
 }
 
 h4.teaser {
-    font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
+
 a.teaserLink {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 #navbars a {
-    color: #ffffff;
+  color: #ffffff;
 }
 
 #navbars a:hover {
-    color: #000;
+  color: #000;
 }
 
 a {
-    color: #024aff;
-    font-weight: bold;
+  color: #024aff;
+  font-weight: bold;
 }
 
 #eventList a {
-   margin-bottom: 6px;
-}
-
-.panel-default > .freq-header
-{
-background: #118919; color: #FFF;
-border-style: solid;
-border-width: 2px;
-border-color: #118919;
-}
-
-.panel-default
-{
-background: #ffffff; color: #334bea;
-border-style: solid;
-border-width: 1px;
-border-color: #118919;
-}
-
-.panel-other > .other-header
-{
-background: #024aff; color: #FFF;
-border-color: #024aff;
-border-style: solid;
-border-width: 2px;
-}
-
-.panel-other
-{
-background: #ffffff; color: #334bea;
-border-style: solid;
-border-width: 1px;
-border-color: #024aff;
-}
-
-.panel-body > .freq-body
-{
-    border-color: #118919;
+  margin-bottom: 6px;
 }
 
 #bkheader {
-    background-image: url("bk1px.jpg");
-    background-repeat: repeat-x;
-    -webkit-text-stroke:1px black;
-    font-family: sans-serif;
-    font-size: 30pt;
-    color: #FFFFFF;
+  background-image: url("bk2px.jpg");
+  background-repeat: repeat-x;
 }
 
 p {
-    margin-top: 10px;
-    margin-bottom: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .ul-sep li {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
+
 /* Rounded border */
 hr.rounded {
   border-top: 8px solid #024aff;
@@ -131,4 +95,710 @@ hr.rounded {
   display: none;
   background-color: white;
   overflow: hidden;
+}
+
+
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: rgb(147, 205, 253);
+}
+
+.header {
+  background-color: url("images/bk2px.jpg");
+}
+
+.header__container {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.header__logo {
+  border: none;
+  padding: 0 1rem;
+}
+
+.header__content {
+  padding: 0 1rem;
+  margin: 0 auto;
+  border: none;
+  width: 100%;
+}
+
+.hc__club {
+  padding: 0 4rem;
+  font-family: sans-serif;
+  font-size: 30pt;
+
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.hc__name1 {
+  flex-basis: auto;
+  padding: 0 1rem;
+}
+
+.hc__name1 {
+  flex-basis: auto;
+  padding: 0 1rem;
+}
+
+.hc__voice {
+  flex-basis: auto;
+  padding: 0 1rem;
+}
+
+.hc__estab {
+  flex-basis: auto;
+  padding: 0 1rem;
+}
+
+/* ==========================  */
+/* Main Container              */
+/* ==========================  */
+
+.main {
+  background-color: rgb(147, 205, 253);
+}
+
+.main__container {
+  display: flex;
+  margin-top: 8px;
+  background-color: rgb(147, 205, 253);
+  justify-content: space-between;
+}
+
+.main__left {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  flex-basis: 20%;
+}
+
+.main__center {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  flex-basis: 60%;
+}
+
+.main__right {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  flex-basis: 20%;
+}
+
+/* ==========================  */
+/* Main Left Container         */
+/* ==========================  */
+
+.main__left__container {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  gap: 6px;
+}
+
+.main__left__freq {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 0 0rem;
+  font-size: 30px;
+  border: none;
+}
+
+.freq__panel {
+  background-color: rgb(147, 205, 253);
+}
+
+.freq__panel__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.freq__panel_content {
+  font-size: 14px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 0 1rem;
+}
+
+.main__left__activities {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 0 0rem;
+  font-size: 30px;
+  border: none;
+}
+
+.activities__panel {
+  background-color: rgb(147, 205, 253);
+}
+
+.activities__panel__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.activities__panel__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+}
+
+/* ==========================  */
+/* Main Center Container       */
+/* ==========================  */
+
+.main__center__container {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  gap: 6px;
+}
+
+.center__intro__panel {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 0 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.intro__panel {
+  background-color: rgb(147, 205, 253);
+}
+
+.intro__panel__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.intro__panel__content {
+  font-size: 16px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 0 1rem;
+}
+
+.center__coming__events {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 0 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.coming__events__panel {
+  background-color: rgb(147, 205, 253);
+
+}
+
+.coming__events__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.coming__events_content {
+  font-size: 16px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 0 1rem;
+}
+
+.center__questions__panel {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  font-size: 30px;
+  border: none;
+  padding: 0 1rem;
+}
+
+.questions__panel {
+  background-color: rgb(147, 205, 253);
+}
+
+.question__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: space-between;
+}
+
+.tech__question__card {
+  flex-basis: 33%;
+}
+
+.general__question__card {
+  flex-basis: 33%;
+}
+
+.extra__question__card {
+  flex-basis: 33%;
+}
+
+.question__card__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.question__card__content {
+  font-size: 16px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 0 1rem;
+  min-height: 30rem;
+}
+
+.answer__container {
+  display: flex;
+  background-color: #f1f1f1;
+  border: none;
+  gap: 4px
+}
+
+.answer__choice {
+  flex-basis: 2%;
+}
+
+.answer__narrative {
+  flex-basis: 100%;
+}
+
+.answer__choice__content {
+  font-size: 16px;
+  background-color: #f1f1f1;
+
+  padding: .3rem .3rem;
+}
+
+.answer__narrative__content {
+  font-size: 16px;
+  background-color: #f1f1f1;
+
+  padding: .3rem .3rem;
+}
+
+/* ==========================  */
+/* Main Right Container        */
+/* ==========================  */
+
+.main__right_container {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  gap: 6px;
+}
+
+.right__recent_events {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 0 0rem;
+  font-size: 30px;
+  border: none;
+}
+
+.recent__events__panel {
+  background-color: rgb(147, 205, 253);
+}
+
+.recent_events_heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.recent__events_content {
+  font-size: 14px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+}
+
+.main__right__swapmeet {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 0 0rem;
+  font-size: 30px;
+  border: none;
+}
+
+.image__center {
+  align-items: center;
+}
+
+.swap__meet__panel {
+  background-color: rgb(147, 205, 253);
+  padding: 0 0rem;
+}
+
+.swap__meet__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.swap__meet__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 0 1rem;
+}
+
+.main__right__calendar {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 0 0rem;
+  font-size: 30px;
+  border: none;
+}
+
+.calander__panel {
+  background-color: rgb(147, 205, 253);
+  padding: 0 0rem;
+}
+
+.calendar__panel__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.calendar__panel__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 0 1rem;
+}
+
+.blink {
+  animation: blinker 1.5s linear infinite;
+  color: red;
+  font-size: 1.5em;
+  text-align: center;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ============================ */
+/* Equipment Page               */
+/* ============================ */
+
+.equipment__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: space-around;
+}
+
+.equipment__left {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+.equipment__right {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+
+.equipment__image {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 1 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.equipment__image__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.equipment__image__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 1 1rem;
+  min-height: 38rem;
+}
+
+.equipment__description {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 1 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.equipment__description__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.equipment__description__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 5 15em;
+  min-width: 30rem;
+  min-height: 38rem;
+}
+
+/* ============================ */
+/* Swap Item Detail  Page               */
+/* ============================ */
+
+.swap__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: center;
+
+}
+
+.swap__left {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+.swap__right {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+
+.swap__image {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 25 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.swap__image__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.swap__image__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  padding: 1 1rem;
+
+}
+
+.swap__description {
+  background-color: rgb(147, 205, 253);
+  margin: 0px;
+  padding: 1 1rem;
+  font-size: 30px;
+  border: none;
+}
+
+.swap__description__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.swap__description__content {
+  font-size: 15px;
+  background-color: #f1f1f1;
+  border-color: #334bea;
+  border-style: solid;
+  text-align: center;
+  min-width: 30rem;
+  min-height: 10rem;
+}
+
+/* ================================== */
+/* Documents Page                     */
+/* ================================== */
+
+.doc__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: center;
+
+}
+
+.doc__left {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+.doc__right {
+  background-color: rgb(147, 205, 253);
+  margin: 40px;
+
+}
+
+.doc__card {
+  background-color: rgb(147, 205, 253);
+  font-size: 30px;
+  border: none;
+  font-size: 18px;
+  min-width: 25rem;
+  min-height: 30rem;
+}
+
+.doc__card__content{
+  font-size: 16px;
+  background-color: #f1f1f1;
+  min-height: 30rem;
+  padding: 1rem 1rem;
+}
+
+.center__text {
+  text-align: center;
+}
+
+.doc__card__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.form__card__content{
+  font-size: 16px;
+  background-color: #f1f1f1;
+  min-height: 10rem;
+  padding: 1rem 1rem;
+}
+
+.sk__image {
+  font-size: 15px;
+  background-color: rgb(147, 205, 253);
+  border-color: none;
+}
+
+.get__license__container {
+  background-color: #f1f1f1;
+  padding: 1rem 1rem;
+  margin: 5rem;
+  min-height: 100;
+  flex-shrink: 1;
+}
+
+.allauth__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: center;
+
+}
+
+.allauth__card {
+  background-color: rgb(147, 205, 253);
+  font-size: 30px;
+  border: none;
+  font-size: 18px;
+  min-width: 25rem;
+  min-height: 30rem;
+}
+
+.allauth__card__content{
+  font-size: 16px;
+  background-color: #f1f1f1;
+  min-height: 30rem;
+  padding: 1rem 1rem;
+}
+
+.calendar__container {
+  display: flex;
+  background-color: rgb(147, 205, 253);
+  border: none;
+  justify-content: center;
+  padding: 2rem 8rem;
+}
+.calendar__card {
+  background-color: rgb(147, 205, 253);
+  font-size: 30px;
+  border: none;
+  font-size: 18px;
+  min-width: 25rem;
+  min-height: 30rem;
+}
+
+.calendar__card__heading {
+  background-color: #334bea;
+  font-style: normal;
+  font-size: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.calendar__card__content{
+  font-size: 16px;
+  background-color: #f1f1f1;
+  min-height: 10rem;
+
+  padding: 1rem 1rem;
 }

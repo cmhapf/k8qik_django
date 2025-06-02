@@ -17,7 +17,7 @@ from decouple import config
 from django.urls import reverse_lazy
 from dotenv import load_dotenv
 
-load_dotenv('.env.local')
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -28,15 +28,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: keep the secret key used in production secret!
-DEBUG = (os.environ.get('DEBUG') == "True")
+DEBUG = (os.environ.get('DEBUG') == "False")
 
-ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS","127.0.0.1").split(",")
-#ALLOWED_HOSTS =['w8alt.com', 'localhost', '127.0.0.1']
+#ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS","127.0.0.1").split(",")
+ALLOWED_HOSTS =['w8alt.com', 'localhost', '127.0.0.1', '172.234.192.168']
 
-
-CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS","https://127.0.0.1").split(",")
-
-#CSRF_TRUSTED_ORIGINS = ["https://w8alt.com", 'https://localhost']
+#CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS","https://127.0.0.1").split(",")
+CSRF_TRUSTED_ORIGINS = ["https://w8alt.com", 'https://localhost', 'https://172.234.192.168:8000']
 
 # Application definition
 
