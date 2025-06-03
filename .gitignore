@@ -14,11 +14,11 @@ media
 cert.*
 cert.crt
 cert.key
-.dockeringnore
-.gitignore
+
 credentials.json
 token.json
 Hold.txt
+
 
 client_secret.json
 *alter_*

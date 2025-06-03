@@ -17,7 +17,7 @@
     <body class="min-vh-100 d-flex flex-shrink-0 flex-column">
         <a class="visually-hidden-focusable" href="#content">{% translate "Skip to main content" %}</a>
         <header data-bs-theme="dark">
-<nav class="navbar navbar-expand-sm" style="background-color:rgb(112, 185, 238);">
+<nav class="navbar navbar-expand-sm" style="background-color:rgb(64, 166, 240);">
 	<div class="container-fluid">
 		<a class="navbar-brand" href="/">K8QIK.org</a>
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -33,7 +33,7 @@
 				</li>
 				<li class="nav-item dropdown">
 					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Club Information</a>
-					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
+					<ul class="dropdown-menu" style="background-color:rgb(64, 166, 240);">
 						<li><a class="dropdown-item" href="/silentkeys_list/">Silent Keys</a></li>
 						<li><a class="dropdown-item" href="/club_info/docs">Documents</a></li>
 						<li><a class="dropdown-item" href="/static/pdf/Brochure2022-10-19.pdf" target="_blank" >Brochure</a></li>
@@ -51,7 +51,7 @@
 						aria-expanded="false">
 						Get Your License!
 					</a>
-					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
+					<ul class="dropdown-menu" style="background-color:rgb(64, 166, 240);">
 						<li><a class="dropdown-item" href="/get_license/training">Training </a></li>
 						<li><a class="dropdown-item" href="/get_license/exam_sessions">Exam Session</a></li>
 					</ul>
@@ -72,12 +72,12 @@
 					</a>
 				</li>
         {% if user.is_authenticated %}
-					<li class="nav-item dropdown" style="background-color: #b6d6ed;">
+					<li class="nav-item dropdown" style="background-color:rgb(64, 166, 240);">
 						<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
 							aria-expanded="false">
 							Member Menu
 						</a>
-						<ul class="dropdown-menu" style="background-color: #b6d6ed;">
+						<ul class="dropdown-menu" style="background-color:rgb(64, 166, 240);">
 							<li><a class="dropdown-item" href="/member_list">Roster</a></li>
 							<li><a class="dropdown-item" href="{% url 'update_profile' %}">Update Profile</a></li>
 							<li><a class="dropdown-item" href="/net_scripts"> K8QIK Net Scripts</a></li>

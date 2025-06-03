@@ -2,6 +2,7 @@
 {% block title %}LAFCARC Repeaters{% endblock %}
 {% block content %}
 
+{% load static %}
 <div id="content">
     <div class="row" id="cols-of-content">
         <div class="col-sm-2" id="left-col"><!-- Left Col -->
@@ -29,25 +30,25 @@
                    </li>
                     <li>
                      <a
-                            href="/static/pdf/147.03%20WW%20Hill%20repeater.pdf"
+                            href="{% static '/pdf/147.03%20WW%20Hill%20repeater.pdf' %}"
                             target="_blank">147.030 MHz Repeater Coverage Report
                       </a>
                     </li>
                     <li>
                         <a
-                            href="/static/pdf/146.70repeater.pdf"
+                            href="{% static '/pdf/146.70repeater.pdf' %}"
                             target="_blank">146.700 MHz Repeater Coverage Report
                         </a>
                     </li>
                     <li>
                         <a
-                            href="/static/pdf/443.875repeater.pdf"
+                            href="{% static '/pdf/443.875repeater.pdf' %} "
                             target="_blank">443.875 MHz Repeater Coverage Report
                         </a>
                     </li>
                     <li>
                         <a
-                          href="/static/pdf/53.09%20FMCrepeater.pdf"
+                          href="{% static '/pdf/53.09%20FMCrepeater.pdf' %}"
                           target="_blank">53.09 MHz Repeater Coverage Report
                        </a>
                     </li>

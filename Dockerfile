@@ -22,15 +22,20 @@ FROM python:3.13-slim
 # Create a non-privileged user that the app will run under.
 # See https://docs.docker.com/go/dockerfile-user-best-practices/
 ARG UID=10001
-RUN adduser \
-  --disabled-password \
-  --gecos "" \
-  --home "/nonexistent" \
-  --shell "/sbin/nologin" \
-  --no-create-home \
-  --uid "${UID}" \
-  appuser
+#RUN adduser \
+#  --disabled-password \
+#  --gecos "" \
+#  --home "/nonexistent" \
+#  --shell "/sbin/nologin" \
+#  --no-create-home \
+#  --uid "${UID}" \
+#  appuser
 
+# Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
+#Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
+RUN useradd -m -r appuser && \
+   mkdir /app && \
+   chown -R appuser /app
 
 
 # Copy the Python dependencies from the builder stage
