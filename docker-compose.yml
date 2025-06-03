@@ -2,7 +2,7 @@ name: k8qik
 
 services:
   db:
-    image: postgres:17
+    image: postgres:latest
     restart: always
     ports:
       - '5432:5432'
