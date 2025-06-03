@@ -1,108 +1,90 @@
 {% load allauth %}
 {% load static %}
 
-<head>
-    <!-- Bootstrap CDN -->
-    <link rel="stylesheet"
-        href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.-alpha1/css/bootstrap.min.css">
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js">
-    </script>
-    <link rel="stylesheet" href="{% static '/css/global.css' %}" />
-</head>
+<nav class="navbar navbar-expand-lg" style="background-color: #b6d6ed;">
+  <a class="navbar-brand" href="/">K8QIK.org</a>
+	<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+		data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
+		aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
 
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href="/">Home </a>
+      </li>
+      <li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Club Information</a>
 
-<nav class="navbar navbar-expand-sm" style="background-color: #b6d6ed;">
-	<div class="container-fluid">
-		<a class="navbar-brand" href="/">K8QIK.org</a>
-		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-			data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
-			aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		</button>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+					<a class="dropdown-item" href="/silentkeys_list/">Silent Keys</a>
+					<a class="dropdown-item" href="/club_info/docs">Documents</a>
+					<a class="dropdown-item" href="{% static '/pdf/Brochure2022-10-19.pdf' %}" target="_blank" >Brochure</a>
+					<a class="dropdown-item" href="{% static '/pdf/MembershipApp2022-10-22.pdf' %}" target="_blank' %}" >Membership</a>
+					<a class="dropdown-item" href="/ragchewer_list">Rag Chewer</a>
+        </div>
+      </li>
+			<li class="nav-item">
+				<a class="nav-link" href="/radio_ops/radio_operations">Radio Operations</a>
+			</li>
 
-		<div class="collapse navbar-collapse" id="navbarNavDropdown">
-			<ul class="navbar-nav">
-				<li class="nav-item">
-					<a class="nav-link active" aria-current="page" href="/">Home</a>
-				</li>
-				<li class="nav-item dropdown">
-					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Club Information</a>
-					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
-						<li><a class="dropdown-item" href="/silentkeys_list/">Silent Keys</a></li>
-						<li><a class="dropdown-item" href="/club_info/docs">Documents</a></li>
-						<li><a class="dropdown-item" href="{% static '/pdf/Brochure2022-10-19.pdf' %}" target="_blank" >Brochure</a></li>
-						<li><a class="dropdown-item" href="{% static '/pdf/MembershipApp2022-10-22.pdf" target="_blank' %}" >Membership</a></li>
-						<li><a class="dropdown-item" href="/ragchewer_list">Rag Chewer</a></li>
-					</ul>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link" href="/radio_ops/radio_operations">
-						Radio Operations
-					</a>
-				</li>
-				<li class="nav-item dropdown">
-					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-						aria-expanded="false">
-						Get Your License!
-					</a>
-					<ul class="dropdown-menu" style="background-color: #b6d6ed;">
-						<li><a class="dropdown-item" href="/get_license/training">Training </a></li>
-						<li><a class="dropdown-item" href="/get_license/exam_sessions">Exam Session</a></li>
-					</ul>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link" href="/radio_links">
-						Amateur Radio Links
-					</a>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link" href="/swap_app/index">
-						Swap Meet
-					</a>
-				</li>
-
-				<li class="nav-item">
-					<a class="nav-link" href="/contact_us">Contact Us
-					</a>
-				</li>
-        {% if user.is_authenticated %}
-					<li class="nav-item dropdown" style="background-color: #b6d6ed;">
-						<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-							aria-expanded="false">
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" href="#" id="GetDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+					Get Your License!
+				</a>
+				<div class="dropdown-menu" aria-labelledby="GetDropdown">
+					<a class="dropdown-item" href="/get_license/training">Training </a>
+					<a class="dropdown-item" href="/get_license/exam_sessions">Exam Session</a>
+				</div>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" href="/radio_links">Amateur Radio Links</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" href="/swap_app/index">Swap Meet</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" href="/contact_us">Contact Us</a>
+			</li>
+      {% if user.is_authenticated %}
+			  <li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 							Member Menu
-						</a>
-						<ul class="dropdown-menu" style="background-color: #b6d6ed;">
-							<li><a class="dropdown-item" href="/member_list">Roster</a></li>
-							<li><a class="dropdown-item" href="{% url 'update_profile' %}">Update Profile</a></li>
-							<li><a class="dropdown-item" href="/net_scripts"> K8QIK Net Scripts</a></li>
+					</a>
+					<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+						<a class="dropdown-item" href="/member_list">Roster</a>
+						<a class="dropdown-item" href="{% url 'update_profile' %}">Update Profile</a>
+						<a class="dropdown-item" href="/net_scripts"> K8QIK Net Scripts</a>
 
-							{% if user.is_staff %}
-								</br>
-								<li><a class="dropdown-item" href="/load_ragchewer">Load Rag Chewer</a></li>
-								<li><a class="dropdown-item" href="/event_load">Add Recent  Event</a></li>
-								<li><a class="dropdown-item" href="{% url 'member_add' %} ">Add Member</a></li>
-
-
-							{% endif %}
-							{% if user.is_superuser %}
-                </br>
-                <li><a class="dropdown-item" href="/admin/">Administrator</a></li>
-								<li><a class="dropdown-item" href="/membership_load">Load Membership</a></li>
-								<li><a class="dropdown-item" href="/question_load">Load Questions</a></li>
-							{% endif %}
-						</ul>
-					</li>
+						{% if user.is_staff %}
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="/load_ragchewer">Load Rag Chewer</a>
+							<a class="dropdown-item" href="/event_load">Add Recent  Event</a>
+							<a class="dropdown-item" href="{% url 'member_add' %} ">Add Member</a>
+						{% endif %}
+						{% if user.is_superuser %}
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="/admin/">Administrator</a>
+						  <a class="dropdown-item" href="/membership_load">Load Membership</a>
+							<a class="dropdown-item" href="/question_load">Load Questions</a>
+						{% endif %}
+          </div>
+				</li>
+        <li>
 					<a class="nav-link">
 						{{ request.user.username }}
 					</a>
+        </li>
+        <li>
           <a href="{% url 'account_logout' %}" class="btn btn-danger btn-sm">Sign Out</a>
-        {% else %}
-          <li class="nav-item "><a class="btn btn-primary btn-sm" href=" {% url 'account_login' %}">Sign In</a></li>
-<!--          <li  <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#signinModal">Sign-in Modal</button></li> -->
-        {% endif %}
-
-
-			</ul>
-		</div>
-	</div>
+        </li>
+      {% else %}
+        <li class="nav-item ">
+          <a class="btn btn-primary btn-sm" href=" {% url 'account_login' %}">Sign In</a>
+        </li>
+      {% endif %}
+      </li>
+    </ul>
+  </div>
 </nav>

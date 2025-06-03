@@ -253,8 +253,6 @@ def roster_search(request):
       return render(request, 'k8qik_app/member_view.html', {'member':member})
     member_first = User.objects.filter(first_name__contains = search)
     member_last = User.objects.filter(last_name__contains = search)
-    print(member_first)
-    print(member_last)
     return render(request, "k8qik_app/roster_search.html", {'member_first':member_first, 'member_last':member_last})
   else:
     return render(request, "k8qik_app/roster_search.html", {})
@@ -396,7 +394,7 @@ def question_load(request):
                 reader = csv.DictReader(file)
                 fc =request.POST['license_class']
 
-                print(fc)
+
                 if fc == 'Technician':
                     for row in reader:
                         techquestion=TechQuestions.objects.create(
