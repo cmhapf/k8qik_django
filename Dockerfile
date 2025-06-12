@@ -34,8 +34,8 @@ ARG UID=10001
 # Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
 #Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
 RUN useradd -m -r appuser && \
-   mkdir /app && \
-   chown -R appuser /app
+  mkdir /app && \
+  chown -R appuser /app
 
 
 # Copy the Python dependencies from the builder stage
@@ -66,4 +66,6 @@ RUN chmod +x /app/entrypoint.prod.sh
 
 
 # Start the application using Gunicorn
-CMD ["/app/entrypoint.prod.sh"]
+#CMD ["/app/entrypoint.prod.sh"]
+
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "k8qik_proj.wsgi:application"]
