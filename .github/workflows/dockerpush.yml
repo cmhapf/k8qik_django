@@ -11,7 +11,7 @@ jobs:
     name: Build Docker Images
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Goodone
+      - name: Checkout main
         uses: actions/checkout@v1
       - name: Add environment variables to .env
         run: |
@@ -50,12 +50,12 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     steps:
-      - name: Checkout Goodone
+      - name: Checkout main
         uses: actions/checkout@v1
       - name: Add environment variables to .env
         run: |
           echo "DEBUG=0" >> .env
-          echo "DJANGO_ALLOWED_HOSTS=${{ secrets.DJANGO_ALLOWED_HOSTS }}">>  .env
+          echo "DJANGO_ALLOWED_HOSTS=${{ secrets.DJANGO_ALLOWED_HOSTS }}">> .env
           echo "DJANGO_CSRF_TRUSTED_ORIGINS=${{ secrets.DJANGO_CSRF_TRUSTED_ORIGINS }}">> .env
           echo "SQL_ENGINE=django.db.backends.postgresql" >> .env
           echo "DATABASE=postgres" >> .env
