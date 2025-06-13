@@ -1,11 +1,7 @@
 
 services:
   web:
-    build:
-      context: .
-      dockerfile: Dockerfile.prod
     image: "${WEB_IMAGE}"
-    container_name: k8qik-container
     command: gunicorn --bind 0.0.0.0:8000 --workers 3 k8qik_proj.wsgi:application
     volumes:
       - static_volume:/home/app/web/staticfiles
