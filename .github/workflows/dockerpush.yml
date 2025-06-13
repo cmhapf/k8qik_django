@@ -72,21 +72,20 @@ jobs:
       - name: Add the private SSH key to the ssh-agent
         env:
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
-        run: |
-          mkdir -p ~/.ssh
+        run: mkdir -p ~/.ssh
           ssh-agent -a $SSH_AUTH_SOCK > /dev/null
           ssh-keyscan github.com >> ~/.ssh/known_hosts
           ssh-add - <<< "${{ secrets.PRIVATE_KEY }}"
       - name: Build and deploy images on Linode
         env:
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
-        run: |
-          scp  -o StrictHostKeyChecking=no -r .env docker-compose.prod.yml root@${{ secrets.LINODE_IP_ADDRESS }}:/app
+        run:
+          scp  -o StrictHostKeyChecking=no -r ./.env ./docker-compose.prod.yml root@${{ secrets.LINODE_IP_ADDRESS }}:/app
           ssh -o StrictHostKeyChecking=no root@${{ secrets.LINODE_IP_ADDRESS }} << 'ENDSSH'
-            cd /app
-            source .env
-            docker login ghcr.io -u $NAMESPACE -p $PERSONAL_ACCESS_TOKEN
-            docker pull $WEB_IMAGE
-            docker pull $NGINX_IMAGE
-            sudo docker-compose -f docker-compose.prod.yml up -d
+          cd /app
+          source .env
+          docker login ghcr.io -u $NAMESPACE -p $PERSONAL_ACCESS_TOKEN
+          docker pull $WEB_IMAGE
+          docker pull $NGINX_IMAGE
+          sudo docker-compose -f docker-compose.prod.yml up -d
           ENDSSH
