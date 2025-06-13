@@ -3,7 +3,7 @@ version: "3.8"
 services:
   web:
     build:
-      context: ./app
+      context: ./k8qik_django
       dockerfile: Dockerfile.prod
       cache_from:
         - "${WEB_IMAGE}"
