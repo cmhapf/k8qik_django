@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 import os
 import sys
 from pathlib import Path
-from decouple import config
 from django.urls import reverse_lazy
 from dotenv import load_dotenv
 
@@ -28,13 +27,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: keep the secret key used in production secret!
-DEBUG = (os.environ.get('DEBUG') == "True")
+DEBUG = bool(os.getenv('DEBUG', default=0))
 
-#ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS","127.0.0.1").split(",")
-ALLOWED_HOSTS =['w8alt.com', 'localhost', '127.0.0.1', '172.234.192.168']
+ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
+# ALLOWED_HOSTS = ['w8alt.com', 'localhost',
+#                '127.0.0.1', '170.187.157.248', '172.237.159.217']
 
-#CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS","https://127.0.0.1").split(",")
-CSRF_TRUSTED_ORIGINS = ["https://w8alt.com", 'http://localhost:8001', 'https://172.234.192.168', 'http://172.234.192.168']
+CSRF_TRUSTED_ORIGINS = os.getenv(
+    "DJANGO_CSRF_TRUSTED_ORIGINS", "https://127.0.0.1").split(",")
+# CSRF_TRUSTED_ORIGINS = ['https://w8alt.com', 'http://localhost:8001', 'https://170.187.157.248', http://172.234.192.217']
 
 # Application definition
 
@@ -52,8 +53,8 @@ INSTALLED_APPS = [
     'vesessions_app',
     'swap_app',
 
-#    'calendar_integration',
-    ########### for django-allauth
+    #    'calendar_integration',
+    # for django-allauth
     "django.contrib.humanize",
     "allauth",
     "allauth.account",
@@ -70,7 +71,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    ###########  Added for django-allauth
+    # Added for django-allauth
     "django.middleware.locale.LocaleMiddleware",
     "allauth.account.middleware.AccountMiddleware",
 ]
@@ -99,7 +100,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'k8qik_proj.wsgi.application'
 
-
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
@@ -109,11 +109,12 @@ DATABASES = {
         'NAME': os.getenv('DATABASE_NAME'),
         'USER': os.getenv('DATABASE_USERNAME'),
         'PASSWORD': os.getenv('DATABASE_PASSWORD'),
-        'HOST': os.getenv('DATABASE_HOST'), # For local development, use 'localhost' or '127.0.0.1'
-        'PORT': os.getenv('DATABASE_PORT'), # Default PostgreSQL port is usually '5432'
+        # For local development, use 'localhost' or '127.0.0.1'
+        'HOST': os.getenv('DATABASE_HOST'),
+        # Default PostgreSQL port is usually '5432'
+        'PORT': os.getenv('DATABASE_PORT'),
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -133,7 +134,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
@@ -145,25 +145,24 @@ USE_I18N = True
 
 USE_TZ = True
 
-
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
 # Local Static File Configuration
 
 STATICFILES_DIRS = [
-#    os.path.join(BASE_DIR, 'static'),
-#    '/var/lib/docker/volumes/static/_data',
+    #    os.path.join(BASE_DIR, 'static'),
+    #    '/var/lib/docker/volumes/static/_data',
 ]
 
 # Docker Static File Configuration
 # Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
 # Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
 
-STATIC_URL = 'static/'
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-MEDIA_URL = 'media/'
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "mediafiles"
 
 # Default primary key field type
@@ -175,15 +174,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
-
 # For django-debug-toolbar
-INTERNAL_IPS =[
+INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
 TESTING = "test" in sys.argv
 
-#if not TESTING:
+# if not TESTING:
 #    INSTALLED_APPS = [
 #        *INSTALLED_APPS,
 #        "debug_toolbar",
@@ -193,7 +191,7 @@ TESTING = "test" in sys.argv
 #        *MIDDLEWARE,
 #    ]
 
-#Iframe
+# Iframe
 X_FRAME_OPTIONS = 'SAMEORIGIN'
 
 ABSOLUTE_URL_OVERRIDES = {
@@ -222,45 +220,44 @@ USE_I18N = False
 USE_L10N = True
 
 AUTHENTICATION_BACKENDS = [
-  # Needed to login by username in Django admin, regardless of `allauth`
-  'django.contrib.auth.backends.ModelBackend',
+    # Needed to login by username in Django admin, regardless of `allauth`
+    'django.contrib.auth.backends.ModelBackend',
 
-  # `allauth` specific authentication methods, such as login by email
-  'allauth.account.auth_backends.AuthenticationBackend',
+    # `allauth` specific authentication methods, such as login by email
+    'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
 # Provider specific settings
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
-
         'SCOPE': [
-          'profile',
-          'email',
-          'https://www.googleapis.com/auth/calendar',
+            'profile',
+            'email',
+            'https://www.googleapis.com/auth/calendar',
         ],
         'AUTH_PARAMS': {
-          'access_type': 'offline',
+            'access_type': 'offline',
         },
 
         'EMAIL_AUTHENTICATION': True,
         'SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT': True,
-        'SOCIALACCOUNT_EMAIL_REQUIRED':"email",
+        'SOCIALACCOUNT_EMAIL_REQUIRED': "email",
         'OAUTH_PKCE_ENABLED': True,
 
     }
 }
 
 ACCOUNT_LOGIN_BY_CODE_ENABLED = True
-#ACCOUNT_EMAIL_VERIFICATION = "mandatory"
-#ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
-ACCOUNT_LOGIN_METHODS = { "username", "email"}
+# ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+# ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_METHODS = {"username", "email"}
 ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED = True
 SOCIALACCOUNT_STORE_TOKENS = True
 
-FETCH_USER_INFO= True
-EMAIL_AUTHENTICATION= True
-SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT=True
-SOCIALACCOUNT_EMAIL_REQUIRE="email"
+FETCH_USER_INFO = True
+EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_EMAIL_REQUIRE = "email"
 
 #  This is to get pass a cross origin opener policy issue that is stopping reading the css file
 SECURE_CROSS_ORIGIN_OPENER_POLICY = ['unsafe-none']
