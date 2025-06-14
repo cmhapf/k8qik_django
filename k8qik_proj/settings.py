@@ -30,12 +30,9 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 DEBUG = bool(os.getenv('DEBUG', default=0))
 
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
-# ALLOWED_HOSTS = ['w8alt.com', 'localhost',
-#                '127.0.0.1', '170.187.157.248', '172.237.159.217']
 
 CSRF_TRUSTED_ORIGINS = os.getenv(
     "DJANGO_CSRF_TRUSTED_ORIGINS", "https://127.0.0.1").split(",")
-# CSRF_TRUSTED_ORIGINS = ['https://w8alt.com', 'http://localhost:8001', 'https://170.187.157.248', http://172.234.192.217']
 
 # Application definition
 
@@ -159,10 +156,10 @@ STATICFILES_DIRS = [
 # Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
 # Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
 
-STATIC_URL = "/static/"
+STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-MEDIA_URL = "/media/"
+MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "mediafiles"
 
 # Default primary key field type
