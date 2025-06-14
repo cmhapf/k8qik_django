@@ -147,10 +147,10 @@ USE_TZ = True
 
 # Local Static File Configuration
 
-STATICFILES_DIRS = [
-    #    os.path.join(BASE_DIR, 'static'),
-    #    '/var/lib/docker/volumes/static/_data',
-]
+# STATICFILES_DIRS = [
+#    os.path.join(BASE_DIR, 'static'),
+#    '/var/lib/docker/volumes/static/_data',
+# ]
 
 # Docker Static File Configuration
 # Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
