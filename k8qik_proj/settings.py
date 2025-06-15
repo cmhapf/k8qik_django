@@ -158,10 +158,10 @@ USE_TZ = True
 # Followed this https://testdriven.io/blog/dockerizing-django-with-postgres-gunicorn-and-nginx/
 # Dockerizing Django with Postgres, Gunicorn, and Nginx
 
-STATIC_URL = "/static/"
+STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-MEDIA_URL = "/media/"
+MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "mediafiles"
 
 # Default primary key field type
