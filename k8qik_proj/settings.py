@@ -64,7 +64,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    # whitenoise handles the static files
+    # whitenoise handles the static
     "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -272,12 +272,9 @@ SOCIALACCOUNT_EMAIL_REQUIRE = "email"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = ['unsafe-none']
 
 # Added for whitenoise handling of static files
-STORAGES = {
-    # ...
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
-    "mediafiles": {
-        "BACKEND": "/usr/src/app/mediafiles",
-    }
-}
+# STORAGES = {
+# ...
+#    "staticfiles": {
+#        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+#    },
+# }
