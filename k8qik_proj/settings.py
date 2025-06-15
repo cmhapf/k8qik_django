@@ -64,6 +64,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # whitenoise handles the static files
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -268,3 +270,11 @@ SOCIALACCOUNT_EMAIL_REQUIRE = "email"
 
 #  This is to get pass a cross origin opener policy issue that is stopping reading the css file
 SECURE_CROSS_ORIGIN_OPENER_POLICY = ['unsafe-none']
+
+# Added for whitenoise handling of static files
+STORAGES = {
+    # ...
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
