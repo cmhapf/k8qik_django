@@ -30,12 +30,9 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 DEBUG = bool(os.getenv('DEBUG', default=0))
 
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
-# ALLOWED_HOSTS = ['w8alt.com', 'localhost',
-#                '127.0.0.1', '170.187.157.248', '172.237.159.217']
 
 CSRF_TRUSTED_ORIGINS = os.getenv(
     "DJANGO_CSRF_TRUSTED_ORIGINS", "https://127.0.0.1").split(",")
-# CSRF_TRUSTED_ORIGINS = ['https://w8alt.com', 'http://localhost:8001', 'https://170.187.157.248', http://172.234.192.217']
 
 # Application definition
 
@@ -47,13 +44,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
     'django_extensions',
     'easy_thumbnails',
+
+    # My apps
     'k8qik_app',
     'vesessions_app',
     'swap_app',
 
-    #    'calendar_integration',
     # for django-allauth
     "django.contrib.humanize",
     "allauth",
@@ -150,14 +149,14 @@ USE_TZ = True
 
 # Local Static File Configuration
 
-STATICFILES_DIRS = [
-    #    os.path.join(BASE_DIR, 'static'),
-    #    '/var/lib/docker/volumes/static/_data',
-]
+# STATICFILES_DIRS = [
+#    os.path.join(BASE_DIR, 'static'),
+#    '/var/lib/docker/volumes/static/_data',
+# ]
 
 # Docker Static File Configuration
-# Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
-# Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
+# Followed this https://testdriven.io/blog/dockerizing-django-with-postgres-gunicorn-and-nginx/
+# Dockerizing Django with Postgres, Gunicorn, and Nginx
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
