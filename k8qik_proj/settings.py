@@ -206,9 +206,17 @@ ADMINS = (
 
 MANAGERS = ADMINS
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-
 SITE_ID = 1
+
+#  Enable sending emails to console for testing
+# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+#  Enable sending emails through google
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')  # Your email password
+EMAIL_PORT = 465  # SMTP port
+EMAIL_USE_SSL = True  # Use SSL for secure connection
 
 # If you set this to False, Django will make some optimizations so as not
 # to load the internationalization machinery.
