@@ -272,9 +272,12 @@ SOCIALACCOUNT_EMAIL_REQUIRE = "email"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = ['unsafe-none']
 
 # Added for whitenoise handling of static files
-# STORAGES = {
-# ...
-#    "staticfiles": {
-#        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-#    },
-# }
+STORAGES = {
+    # ...
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+    "mediafiles": {
+        "BACKEND": "/usr/src/app/mediafiles",
+    }
+}
