@@ -44,13 +44,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
     'django_extensions',
     'easy_thumbnails',
+
+    # My apps
     'k8qik_app',
     'vesessions_app',
     'swap_app',
 
-    #    'calendar_integration',
     # for django-allauth
     "django.contrib.humanize",
     "allauth",
@@ -153,13 +155,13 @@ USE_TZ = True
 # ]
 
 # Docker Static File Configuration
-# Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
-# Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
+# Followed this https://testdriven.io/blog/dockerizing-django-with-postgres-gunicorn-and-nginx/
+# Dockerizing Django with Postgres, Gunicorn, and Nginx
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-MEDIA_URL = "media/"
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "mediafiles"
 
 # Default primary key field type
