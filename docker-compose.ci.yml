@@ -2,7 +2,7 @@
 services:
   k8qik-web:
     build:
-      context: ./k8qik_django
+      context: ./
       dockerfile: Dockerfile.prod
       cache_from:
         - "${WEB_IMAGE}"
