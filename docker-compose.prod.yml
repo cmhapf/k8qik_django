@@ -1,6 +1,6 @@
 
 services:
-  web:
+  k8qik-web:
     image: "${WEB_IMAGE}"
     command: gunicorn --bind 0.0.0.0:8000 k8qik_proj.wsgi:application
     volumes:
@@ -15,9 +15,9 @@ services:
       - static_volume:/usr/src/app/staticfiles
       - media_volume:/usr/src/app/mediafiles
     ports:
-      - 80:80
+      - 8001:80
     depends_on:
-      - web
+      - k8qik-web
 
 volumes:
   static_volume:
