@@ -23,7 +23,7 @@ ARG UID=10001
 
 # Followed this youtube for setting up production https://www.youtube.com/watch?v=1v3lqIITRJA&t=7s
 #Docker + Django: Containerize the Right Way with Nginx, Postgresql & Gunicorn
-RUN useradd -m -r appuser && \
+RUN useradd -m -r -G 101 appuser && \
   mkdir /app && \
   chown -R appuser /app
 
