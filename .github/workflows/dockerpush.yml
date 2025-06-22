@@ -81,7 +81,7 @@ jobs:
         env:
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
         run:
-          scp  -o StrictHostKeyChecking=no -r ./.env ./docker-compose.prod.yml root@45.56.113.238:/app
+          scp  -o StrictHostKeyChecking=no -r  ./docker-compose.prod.yml root@45.56.113.238:/app
           ssh -o StrictHostKeyChecking=no root@45.56.113.238 << 'ENDSSH'
 
           cd /app
