@@ -15,7 +15,7 @@ services:
       - static_volume:/usr/src/app/staticfiles
       - media_volume:/usr/src/app/mediafiles
     ports:
-      - 80vim:80
+      - 80:80
     depends_on:
       - k8qik-web
 
