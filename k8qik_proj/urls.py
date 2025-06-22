@@ -14,24 +14,23 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from debug_toolbar.toolbar import debug_toolbar_urls
 from django.contrib import admin
 from django.urls import include, path
 
-#### to serve media files in development
+# to serve media files in development
 from django.conf import settings
 from django.conf.urls.static import static
 
 
-### For django-allauth
+# For django-allauth
 from django.views.generic.base import TemplateView
 from allauth.account.decorators import secure_admin_login
 admin.autodiscover()
 admin.site.login = secure_admin_login(admin.site.login)
 
 
-## For django-debug-toolbar
-from debug_toolbar.toolbar import debug_toolbar_urls
-
+# For django-debug-toolbar
 
 
 urlpatterns = [
@@ -39,11 +38,10 @@ urlpatterns = [
     path('', include('k8qik_app.urls')),
     path('VESessions/', include('vesessions_app.urls')),
     path('', include('swap_app.urls')),
-##    path('calendar_integration/', include('calendar_integration.urls')),
+    # path('calendar_integration/', include('calendar_integration.urls')),
     path('accounts/', include('allauth.urls')),
 
 ]
-
 
 
 if not settings.TESTING:
@@ -51,5 +49,5 @@ if not settings.TESTING:
         *urlpatterns,
     ] + debug_toolbar_urls()
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# if settings.DEBUG:
+#    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

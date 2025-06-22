@@ -64,6 +64,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # whitenoise handles the static
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -158,11 +160,16 @@ USE_TZ = True
 # Followed this https://testdriven.io/blog/dockerizing-django-with-postgres-gunicorn-and-nginx/
 # Dockerizing Django with Postgres, Gunicorn, and Nginx
 
-STATIC_URL = "/static/"
+STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-MEDIA_URL = "/media/"
+MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "mediafiles"
+
+# MEDIAFILES_DIRS = [
+#    '/usr/src/app/mediafiles',
+#    '/var/lib/docker/volumes/media/_data',
+# ]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
@@ -206,9 +213,17 @@ ADMINS = (
 
 MANAGERS = ADMINS
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-
 SITE_ID = 1
+
+#  Enable sending emails to console for testing
+# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+#  Enable sending emails through google
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')  # Your email password
+EMAIL_PORT = 465  # SMTP port
+EMAIL_USE_SSL = True  # Use SSL for secure connection
 
 # If you set this to False, Django will make some optimizations so as not
 # to load the internationalization machinery.
@@ -260,3 +275,11 @@ SOCIALACCOUNT_EMAIL_REQUIRE = "email"
 
 #  This is to get pass a cross origin opener policy issue that is stopping reading the css file
 SECURE_CROSS_ORIGIN_OPENER_POLICY = ['unsafe-none']
+
+# Added for whitenoise handling of static files
+# STORAGES = {
+# ...
+#    "staticfiles": {
+#        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+#    },
+# }

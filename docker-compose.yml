@@ -17,8 +17,8 @@ services:
       - db
     volumes:
       - .:/app
-      - static_volume:/home/app/web/staticfiles
-      - media_volume:/home/app/web/mediafiles
+      - static_volume:/usr/src/app/staticfiles
+      - media_volume:/usr/src/app/mediafiles
     env_file:
       - .env.prod
 
@@ -27,9 +27,8 @@ services:
     ports:
       - "8001:80"
     volumes:
-
-      - static_volume:/home/app/web/staticfiles
-      - media_volume:/home/app/web/mediafiles
+      - static_volume:/usr/src/app/staticfiles
+      - media_volume:/usr/src/app/mediafiles
     depends_on:
       - k8qik-web
 

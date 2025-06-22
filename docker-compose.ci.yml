@@ -1,6 +1,6 @@
 
 services:
-  web:
+  k8qik-web:
     build:
       context: ./
       dockerfile: Dockerfile.prod
@@ -9,8 +9,8 @@ services:
     image: "${WEB_IMAGE}"
     command: gunicorn k8qik_proj.wsgi:application --bind 0.0.0.0:8000
     volumes:
-      - static_volume:/app/staticfiles
-      - media_volume:/app/mediafiles
+      - static_volume:/usr/src/app/staticfiles
+      - media_volume:/usr/src/app/mediafiles
     expose:
       - 8000
     env_file: .env
@@ -21,12 +21,12 @@ services:
         - "${NGINX_IMAGE}"
     image: "${NGINX_IMAGE}"
     volumes:
-      - static_volume:/app/staticfiles
-      - media_volume:/app/mediafiles
+      - static_volume:/usr/src/app/staticfiles
+      - media_volume:/usr/src/app/mediafiles
     ports:
       - 80:80
     depends_on:
-      - web
+      - k8qik-web
 
 volumes:
   static_volume:
