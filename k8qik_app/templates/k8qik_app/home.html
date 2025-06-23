@@ -522,12 +522,13 @@
             <div class="swap__meet__content">
               <div id="myCarousel" class="carousel slide carousel-fade align-items-center" data-ride="carousel"
                 data-interfal="800" data-pause="false" data-bs-wrap="true">
-                <div class="carousel-inner " data-interfal="500" data-pause="false" data-wrap="true">
+                <div class="carousel-inner " data-interfal="500" data-pause="false" data-wrap="true"
+                  data-bs-ride="carousel">
                   {% for swapitem in swapitems %}
                   <div class="carousel-item {% if forloop.counter == 1  %}active{% endif %} ">
                     <div>
                       <a href=' {{ swapitem.image.url }}'>
-                        <img src="{% thumbnail swapitem.image 150x0 %}" class="image-detail d-none d-md-block "
+                        <img src="{% thumbnail swapitem.image 150x0 %}" class="image-detail d-none d-md-block " <img
                           alt="Slide {{forloop.counter}} ">
                       </a>
 
