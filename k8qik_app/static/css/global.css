@@ -196,6 +196,14 @@ body {
   flex-basis: 20%;
 }
 
+/* Responsive layout - makes a one column-layout instead of two-column layout */
+@media (max-width: 800px) {
+  .flex-container {
+    flex-direction: column;
+  }
+}
+
+
 /* ==========================  */
 /* Main Left Container         */
 /* ==========================  */
@@ -707,7 +715,7 @@ body {
   min-height: 30rem;
 }
 
-.doc__card__content{
+.doc__card__content {
   font-size: 16px;
   background-color: #f1f1f1;
   min-height: 30rem;
@@ -726,7 +734,7 @@ body {
   text-align: center;
 }
 
-.form__card__content{
+.form__card__content {
   font-size: 16px;
   background-color: #f1f1f1;
   min-height: 10rem;
@@ -764,7 +772,7 @@ body {
   min-height: 30rem;
 }
 
-.allauth__card__content{
+.allauth__card__content {
   font-size: 16px;
   background-color: #f1f1f1;
   min-height: 30rem;
@@ -778,6 +786,7 @@ body {
   justify-content: center;
   padding: 2rem 8rem;
 }
+
 .calendar__card {
   background-color: rgb(147, 205, 253);
   font-size: 30px;
@@ -795,7 +804,7 @@ body {
   text-align: center;
 }
 
-.calendar__card__content{
+.calendar__card__content {
   font-size: 16px;
   background-color: #f1f1f1;
   min-height: 10rem;
