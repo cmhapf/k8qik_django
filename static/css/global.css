@@ -196,6 +196,14 @@ body {
   flex-basis: 20%;
 }
 
+
+/* Media Queries */
+@media (max-width: 800px) {
+  .main__container {
+    flex-direction: column;
+  }
+}
+
 /* ==========================  */
 /* Main Left Container         */
 /* ==========================  */

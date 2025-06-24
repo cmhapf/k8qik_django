@@ -173,6 +173,7 @@ body {
 
 .main__container {
   display: flex;
+  flex-direction: row;
   margin-top: 8px;
   background-color: rgb(147, 205, 253);
   justify-content: space-between;
@@ -196,12 +197,13 @@ body {
   flex-basis: 20%;
 }
 
-/* Responsive layout - makes a one column-layout instead of two-column layout */
+/* Media Queries */
 @media (max-width: 800px) {
-  .flex-container {
+  .main__container {
     flex-direction: column;
   }
 }
+
 
 
 /* ==========================  */
@@ -692,6 +694,13 @@ body {
   border: none;
   justify-content: center;
 
+}
+
+/* Media Queries */
+@media (max-width: 800px) {
+  .doc__container {
+    flex-direction: column;
+  }
 }
 
 .doc__left {
