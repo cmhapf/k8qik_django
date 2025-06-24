@@ -694,6 +694,13 @@ body {
 
 }
 
+/* Media Queries */
+@media (max-width: 800px) {
+  .doc__container {
+    flex-direction: column;
+  }
+}
+
 .doc__left {
   background-color: rgb(147, 205, 253);
   margin: 40px;
