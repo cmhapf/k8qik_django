@@ -811,3 +811,12 @@ body {
 
   padding: 1rem 1rem;
 }
+
+
+/* Media Queries */
+@media (max-width: 320px) {
+  .main__container {
+    flex-direction: column;
+  }
+
+}
