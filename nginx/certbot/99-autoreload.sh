@@ -1,7 +1,0 @@
-# 99-autoreload.sh
-
-#!/bin/sh
-while :; do
-    # Optional: Instead of sleep, detect config changes and only reload if necessary.
-    sleep 6h
-    nginx -
