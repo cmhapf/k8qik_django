@@ -1,5 +1,16 @@
 
 services:
+
+  db:
+    image: postgres:latest
+    restart: always
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+
   k8qik-web:
     image: "${WEB_IMAGE}"
     command: gunicorn --bind 0.0.0.0:8000 k8qik_proj.wsgi:application
@@ -20,7 +31,15 @@ services:
       - 443:443
     depends_on:
       - k8qik-web
+    command: "/bin/sh -c 'while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g \"daemon off;\"'"
+
+  certbot:
+    image: certbot/dns-linode
+    volumes:
+      - /data/certbot/conf:/etc/letsencrypt
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
 
 volumes:
+  postgres_data:
   static_volume:
   media_volume:
