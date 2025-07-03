@@ -23,6 +23,7 @@ services:
     volumes:
       - static_volume:/usr/src/app/staticfiles
       - media_volume:/usr/src/app/mediafiles
+      - /data/certbot/conf:/etc/letsencrypt
     ports:
       - 80:80
       - 443:443
