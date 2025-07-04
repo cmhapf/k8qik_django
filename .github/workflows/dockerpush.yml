@@ -1,4 +1,4 @@
-name: Continuous Integration and Delivery
+name: Continuous  Integration and Delivery
 
 on: [push]
 
@@ -11,11 +11,13 @@ jobs:
     name: Build Docker Images
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
+      - name: Checkout Responsive-Flex
         uses: actions/checkout@v1
       - name: Add environment variables to .env
         run: |
           echo "DEBUG=0" >> .env
+          echo "DJANGO_ALLOWED_HOSTS=${{ secrets.DJANGO_ALLOWED_HOSTS }}">>  .env
+          echo "DJANGO_CSRF_TRUSTED_ORIGINS=${{ secrets.DJANGO_CSRF_TRUSTED_ORIGINS }}">> .env
           echo "SQL_ENGINE=django.db.backends.postgresql" >> .env
           echo "DATABASE=postgres" >> .env
           echo "SECRET_KEY=${{ secrets.SECRET_KEY }}" >> .env

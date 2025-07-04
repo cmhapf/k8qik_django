@@ -1,0 +1,18 @@
+secrets:
+  certbot-linode-api-key: { file: /etc/letsencrypt/linode.ini }
+
+services:
+  certbot:
+    image: certbot/dns-linode
+    volumes:
+      - /data/certbot/conf:/etc/letsencrypt
+    command: "certonly
+              --duplicate
+              -n
+              -v
+              --agree-tos
+              -m w8alt.oh@gmail.com
+              --dns-linode
+              --dns-linode-credentials  /etc/letsencrypt/linode.ini
+              --dns-linode-propagation-seconds 240
+              -d \"*.w8alt.xyz\" -d w8alt.xyz"

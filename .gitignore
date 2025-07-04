@@ -14,6 +14,7 @@ media
 cert.*
 cert.crt
 cert.key
+linode.ini
 
 credentials.json
 token.json
