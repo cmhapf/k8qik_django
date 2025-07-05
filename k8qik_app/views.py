@@ -10,7 +10,7 @@ from .models import (
     TechQuestions,
     GeneralQuestions,
     ExtraQuestions,
-    Event
+    Event,
 )
 from django.contrib.auth.models import User
 from .forms import (
@@ -67,8 +67,8 @@ def home(request):
         randomextra = choice(extraquestions)
     else:
         randomextra = ""
-    dt = datetime.datetime.now()
-    comingevents = Event.objects.filter('start' > dt).order_by('start')[:5]
+    dt = str(datetime.datetime.now())
+    comingevents = Event.objects.filter(start__gte=dt).order_by('start')[:5]
 
     return render(request, 'k8qik_app/home.html', {"recent_events": recent_events, 'swapitems': swapitems, 'randomtech': randomtech, 'randomgeneral': randomgeneral, 'randomextra': randomextra, "comingevents": comingevents})
 
