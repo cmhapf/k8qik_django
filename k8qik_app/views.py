@@ -67,7 +67,8 @@ def home(request):
         randomextra = choice(extraquestions)
     else:
         randomextra = ""
-    comingevents = Event.objects.all().order_by('start')[:5]
+    dt = datetime.datetime.now()
+    comingevents = Event.objects.filter('start' > dt).order_by('start')[:5]
 
     return render(request, 'k8qik_app/home.html', {"recent_events": recent_events, 'swapitems': swapitems, 'randomtech': randomtech, 'randomgeneral': randomgeneral, 'randomextra': randomextra, "comingevents": comingevents})
 
