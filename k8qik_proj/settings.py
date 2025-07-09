@@ -277,7 +277,6 @@ ACCOUNT_ADAPTER = 'myproject.myapp.adapter.CustomAccountAdapter'
 # allow signups.
 ACCOUNT_ALLOW_SIGNUPS = False
 
-
 FETCH_USER_INFO = True
 EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
