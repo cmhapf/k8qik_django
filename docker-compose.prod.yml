@@ -12,7 +12,8 @@ services:
       - .env
 
   k8qik-web:
-    image: "${WEB_IMAGE}"
+#    image: "${WEB_IMAGE}"
+    image: "ghcr.io/cmhapf/k8qik_django/web:latest"
     command: gunicorn --bind 0.0.0.0:8000 k8qik_proj.wsgi:application
     volumes:
       - static_volume:/usr/src/app/staticfiles
@@ -21,7 +22,8 @@ services:
       - 8000:8000
     env_file: .env
   nginx:
-    image: "${NGINX_IMAGE}"
+#    image: "${NGINX_IMAGE}"
+    image: "ghcr.io/cmhapf/k8qik_django/nginx:latest"
     volumes:
       - static_volume:/usr/src/app/staticfiles
       - media_volume:/usr/src/app/mediafiles

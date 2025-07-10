@@ -272,7 +272,7 @@ SOCIALACCOUNT_STORE_TOKENS = True
 SOCIALACCOUNT_AUTO_SIGNUP = False
 SOCIALACCOUNT_LOGIN_ON_GET = True
 # Point to custom account adapter.
-ACCOUNT_ADAPTER = 'myproject.myapp.adapter.CustomAccountAdapter'
+# ACCOUNT_ADAPTER = 'k8qik_django.k8qik_app.adapter.CustomAccountAdapter'
 # A custom variable we created to tell the CustomAccountAdapter whether to
 # allow signups.
 ACCOUNT_ALLOW_SIGNUPS = False
