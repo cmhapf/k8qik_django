@@ -268,6 +268,15 @@ ACCOUNT_LOGIN_METHODS = {"username", "email"}
 ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED = True
 SOCIALACCOUNT_STORE_TOKENS = True
 
+# Changes in July 6
+SOCIALACCOUNT_AUTO_SIGNUP = False
+SOCIALACCOUNT_LOGIN_ON_GET = True
+# Point to custom account adapter.
+ACCOUNT_ADAPTER = 'myproject.myapp.adapter.CustomAccountAdapter'
+# A custom variable we created to tell the CustomAccountAdapter whether to
+# allow signups.
+ACCOUNT_ALLOW_SIGNUPS = False
+
 FETCH_USER_INFO = True
 EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
