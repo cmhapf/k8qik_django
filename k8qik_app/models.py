@@ -108,7 +108,7 @@ class Equipment(models.Model):
         verbose_name_plural = "Equipment"
 
 ###################################
-# Event Photos
+# Event Photos   ##
 ###################################
 
 
