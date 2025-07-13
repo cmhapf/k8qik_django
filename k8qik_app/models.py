@@ -99,16 +99,16 @@ class RagChewer(models.Model):
 
 
 class Equipment(models.Model):
-    name = models.CharField(max_length=25)
+    name = models.CharField(max_length=100)
     create_date = models.DateField()
     photo = models.ImageField(upload_to='uploads/equipment/')
-    description = models.TextField(max_length=200)
+    description = models.TextField(max_length=5000)
 
     class Meta:
         verbose_name_plural = "Equipment"
 
 ###################################
-# Event Photos
+# Event Photos   ##
 ###################################
 
 

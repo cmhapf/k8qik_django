@@ -6,6 +6,7 @@ services:
     image: certbot/dns-linode
     volumes:
       - /data/certbot/conf:/etc/letsencrypt
+
     command: "certonly
               --duplicate
               -n
@@ -14,5 +15,5 @@ services:
               -m webmaster@k8qik.org
               --dns-linode
               --dns-linode-credentials  /etc/letsencrypt/linode.ini
-              --dns-linode-propagation-seconds 240
-              -d \"*.w8alt.xyz\" -d w8alt.xyz"
+              --dns-linode-propagation-seconds 500
+              -d k8qik.org"
